@@ -809,11 +809,13 @@
       </div>
       <nav>
         <a href="#services">सेवाएं व रेट</a>
-        <a href="#booking">खर्च कैलकुलेटर व बुकिंग</a>
+        <a href="#booking">ऑनलाइन बुकिंग</a>
         <a href="#team">टीम व हेल्पर</a>
         <button class="nav-btn" onclick="openPanel('price')">रेट लिस्ट एडिट करें</button>
         <button class="nav-btn admin-btn" onclick="openPanel('admin')">एडमिन व हेल्पर पैनल</button>
-        <button class="nav-btn call-pill" onclick="openPhoneModal()">नंबर सेट करें</button>
+        <button class="nav-btn" id="adminLoginNavBtn" onclick="document.getElementById('adminLoginModal').classList.add('open')">🔐 एडमिन लॉगिन</button>
+        <button class="nav-btn" id="adminLogoutNavBtn" style="display:none;background:#b91c1c;border-color:#fca5a5;" onclick="adminLogout()">🚪 लॉगआउट</button>
+        <button class="nav-btn call-pill" id="phoneSetNavBtn" style="display:none;" onclick="openPhoneModal()">नंबर सेट करें</button>
       </nav>
     </div>
   </header>
@@ -884,37 +886,17 @@
     </div>
   </section>
 
-  <!-- Estimate Calculator & Booking Form -->
+  <!-- Online Booking Form -->
   <section id="booking">
     <div class="container">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">अनुमानित खर्च कैलकुलेटर व ऑनलाइन बुकिंग</h2>
-          <p class="sec-sub">काम चुनें, मात्रा डालें और बुकिंग रसीद बनाकर सीधे WhatsApp पर भेजें।</p>
+          <h2 class="sec-title">ऑनलाइन बुकिंग</h2>
+          <p class="sec-sub">अपनी जानकारी भरकर काम की बुकिंग करें और रसीद WhatsApp पर भेजें।</p>
         </div>
       </div>
 
-      <div class="two-col">
-        <!-- Calculator -->
-        <div class="card">
-          <h3 style="color:var(--navy); font-weight:800; margin-bottom:10px;">🧮 अनुमानित खर्च कैलकुलेटर</h3>
-          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
-            नोट: यह लेबर/सर्विस का शुरुआती अनुमान है; अतिरिक्त सामान या विशेष साइट स्थिति के अनुसार अंतिम दर तय हो सकती है।
-          </p>
-          <div id="calculatorItems"></div>
-          <div class="calc-total-box">
-            <div>
-              <div style="font-size:0.82rem; opacity:0.85;">अनुमानित कुल राशि</div>
-              <div id="calcSummaryText" style="font-size:0.82rem; color:#cbd5e1;">0 आइटम चुने गए</div>
-            </div>
-            <div class="amt">₹<span id="calcTotalAmount">0</span></div>
-          </div>
-          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="applyEstimateToForm()">बुकिंग फ़ॉर्म में जोड़ें</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="clearCalculator()">साफ़ करें</button>
-          </div>
-        </div>
-
+      <div class="two-col" style="grid-template-columns:1fr; max-width:760px; margin:0 auto;">
         <!-- Booking Form -->
         <div class="card">
           <h3 style="color:var(--navy); font-weight:800; margin-bottom:10px;">📝 काम की बुकिंग करें</h3>
@@ -958,7 +940,7 @@
                 </div>
               </div>
               <div class="form-group full">
-                <label for="workDetails">काम का विवरण व अनुमानित खर्च</label>
+                <label for="workDetails">काम का विवरण</label>
                 <textarea id="workDetails" rows="3" placeholder="काम की समस्या या जानकारी लिखें..."></textarea>
               </div>
             </div>
@@ -1016,7 +998,7 @@
         <button class="panel-tab active" data-tab="price" onclick="switchPanelTab('price')">💰 रेट लिस्ट एडिट</button>
         <button class="panel-tab" data-tab="admin" onclick="switchPanelTab('admin')">🛡️ एडमिन व बुकिंग</button>
         <button class="panel-tab" data-tab="helpers" onclick="switchPanelTab('helpers')">👷 हेल्पर / मेंबर</button>
-        <button class="panel-tab" data-tab="server" onclick="switchPanelTab('server')">💾 सर्वर बैकअप व कोड</button>
+        <button class="panel-tab" data-tab="server" onclick="switchPanelTab('server')">💾 डेटा बैकअप</button>
       </div>
 
       <!-- Tab 1: Price List Editor -->
@@ -1118,17 +1100,16 @@
 
       <!-- Tab 4: Server Backup & Source Code -->
       <div id="panel-server" class="panel-section">
-        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;">
-          अपना डेटा JSON बैकअप के रूप में डाउनलोड/इम्पोर्ट करें या अपनी पूरी <code>index.html</code> कोडिंग कॉपी/डाउनलोड करें।
-        </p>
+        <div class="card" style="background:#ecfdf5;border:1px solid #86efac;margin-bottom:14px;padding:14px;">
+          <h4 style="color:#166534;font-weight:800;margin-bottom:6px;">एक बार वेबसाइट अपलोड करें — आगे का डेटा यहीं से जोड़ें</h4>
+          <p style="font-size:0.9rem;color:#14532d;line-height:1.6;">मोबाइल नंबर, हेल्पर/टीम मेंबर, सेवाएँ और उनके रेट इस एडमिन पैनल से जोड़ें, बदलें या हटाएँ। बदलाव Firebase में सेव होंगे और वेबसाइट पर अपने-आप दिखेंगे। इन जानकारियों के लिए index.html की कोडिंग बदलने या नई फाइल अपलोड करने की जरूरत नहीं है।</p>
+        </div>
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;">डेटा का बैकअप अपने पास रखने या जरूरत पड़ने पर वापस लाने के लिए:</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
           <button type="button" class="btn btn-navy btn-sm" onclick="exportBackupJSON()">⬇️ डेटा बैकअप (JSON) डाउनलोड</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('importJsonInput').click()">⬆️ JSON बैकअप रिस्टोर</button>
           <input type="file" id="importJsonInput" accept="application/json" style="display:none;" onchange="importBackupJSON(event)" />
-          <button type="button" class="btn btn-primary btn-sm" onclick="copySourceCode()">📋 index.html कोड कॉपी करें</button>
-          <button type="button" class="btn btn-whatsapp btn-sm" onclick="downloadSourceHTML()">💾 index.html डाउनलोड करें</button>
         </div>
-        <code id="sourceCodeViewer" class="source-box"></code>
       </div>
     </div>
   </div>
@@ -1395,67 +1376,6 @@
       document.getElementById("custName").focus();
     }
 
-    function renderCalculator() {
-      const container = document.getElementById("calculatorItems");
-      container.innerHTML = state.rates.map((item, idx) => `
-        <div class="calc-item">
-          <label class="item-title">
-            <input type="checkbox" class="calc-chk" data-idx="${idx}" onchange="recalcEstimate()" />
-            <span>${escapeHTML(item.name)} <strong style="color:var(--saffron-dark);">₹${Number(item.price || 0)}</strong>/${escapeHTML(item.unit)}</span>
-          </label>
-          <input type="number" min="1" value="1" class="qty-input calc-qty" data-idx="${idx}" oninput="recalcEstimate()" />
-        </div>
-      `).join("");
-      recalcEstimate();
-    }
-
-    function recalcEstimate() {
-      let total = 0;
-      let count = 0;
-      const checks = document.querySelectorAll(".calc-chk");
-      checks.forEach(chk => {
-        const idx = Number(chk.dataset.idx);
-        const qtyEl = document.querySelector(`.calc-qty[data-idx="${idx}"]`);
-        const qty = Math.max(1, Number(qtyEl && qtyEl.value ? qtyEl.value : 1));
-        if (chk.checked && state.rates[idx]) {
-          total += Number(state.rates[idx].price || 0) * qty;
-          count += 1;
-        }
-      });
-      document.getElementById("calcTotalAmount").textContent = total.toLocaleString("hi-IN");
-      document.getElementById("calcSummaryText").textContent = count > 0 ? `${count} काम चुने गए` : "0 आइटम चुने गए";
-    }
-
-    function clearCalculator() {
-      document.querySelectorAll(".calc-chk").forEach(c => { c.checked = false; });
-      document.querySelectorAll(".calc-qty").forEach(q => { q.value = 1; });
-      recalcEstimate();
-    }
-
-    function applyEstimateToForm() {
-      const lines = [];
-      let total = 0;
-      document.querySelectorAll(".calc-chk").forEach(chk => {
-        if (!chk.checked) return;
-        const idx = Number(chk.dataset.idx);
-        const qty = Math.max(1, Number(document.querySelector(`.calc-qty[data-idx="${idx}"]`).value || 1));
-        const item = state.rates[idx];
-        if (!item) return;
-        const sub = Number(item.price || 0) * qty;
-        total += sub;
-        lines.push(`• ${item.name} (${qty} ${item.unit}) = ₹${sub}`);
-      });
-      if (!lines.length) {
-        showToast("पहले कम से कम एक काम चुनें");
-        return;
-      }
-      const box = document.getElementById("workDetails");
-      const existing = box.value.trim();
-      const estBlock = `अनुमानित काम:\n${lines.join("\n")}\nअनुमानित कुल राशि: ₹${total}`;
-      box.value = existing ? `${existing}\n\n${estBlock}` : estBlock;
-      showToast("अनुमानित खर्च बुकिंग फ़ॉर्म में जुड़ गया");
-    }
-
     function setVillage(v) {
       const inp = document.getElementById("custAddress");
       if (!inp.value.includes(v)) {
@@ -1714,7 +1634,6 @@
       localStorage.setItem(STORAGE_KEYS.rates, JSON.stringify(state.rates));
       window.firebaseSync?.savePublic();
       renderServicesGrid();
-      renderCalculator();
       showToast("सभी नए रेट सेव और अपडेट हो गए");
     }
 
@@ -1724,7 +1643,6 @@
       window.firebaseSync?.savePublic();
       renderEditRateTable();
       renderServicesGrid();
-      renderCalculator();
       showToast("डिफ़ॉल्ट रेट सूची रीसेट कर दी गई");
     }
 
@@ -1763,8 +1681,7 @@
       if (window.firebaseSync && window.firebaseSync.isAdmin()) window.firebaseSync.saveBookings(state.bookings); }
           applyPhoneUI();
           renderServicesGrid();
-          renderCalculator();
-          renderPublicTeam();
+              renderPublicTeam();
           renderHelpersTable();
           renderAdminBookings();
           renderEditRateTable();
@@ -1799,6 +1716,18 @@
       document.getElementById("adminLoginModal").classList.remove("open");
     }
 
+    async function adminLogout() {
+      if (!window.firebaseSync) { showToast("Firebase अभी लोड हो रहा है"); return; }
+      try {
+        await window.firebaseSync.logout();
+        closeModal();
+        closeAdminLogin();
+        showToast("आप लॉगआउट हो गए हैं");
+      } catch (err) {
+        showToast("लॉगआउट नहीं हुआ: " + (err?.message || "कृपया दोबारा कोशिश करें"));
+      }
+    }
+
     async function firebaseAdminLogin() {
       const email = document.getElementById("adminEmail").value.trim();
       const password = document.getElementById("adminPassword").value;
@@ -1824,7 +1753,6 @@
       renderEditRateTable();
       renderAdminBookings();
       renderHelpersTable();
-      document.getElementById("sourceCodeViewer").textContent = getFullHTML();
       switchPanelTab(tabName || "price");
       document.getElementById("mainModal").classList.add("open");
     }
@@ -1838,9 +1766,7 @@
       document.querySelectorAll(".panel-section").forEach(s => s.classList.remove("active"));
       const sec = document.getElementById("panel-" + tabName);
       if (sec) sec.classList.add("active");
-      if (tabName === "server") {
-        document.getElementById("sourceCodeViewer").textContent = getFullHTML();
-      }
+
     }
 
     function escapeHTML(str) {
@@ -1859,7 +1785,6 @@
     window.state = state;
     window.applyPhoneUI = applyPhoneUI;
     window.renderServicesGrid = renderServicesGrid;
-    window.renderCalculator = renderCalculator;
     window.renderPublicTeam = renderPublicTeam;
     window.renderHelpersTable = renderHelpersTable;
     window.renderAdminBookings = renderAdminBookings;
@@ -1867,7 +1792,6 @@
     applyPhoneUI();
     applyPhotoUI();
     renderServicesGrid();
-    renderCalculator();
     renderPublicTeam();
     renderHelpersTable();
     renderAdminBookings();
@@ -1876,7 +1800,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, set, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyD6ERCd-1_fCJsDDIcDpycN2ZY2pvyTy18",
@@ -1892,6 +1816,8 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
     const auth = getAuth(app);
+    // Keep the admin session on this browser until the user explicitly logs out.
+    await setPersistence(auth, browserLocalPersistence);
     const ADMIN_UID = "s7kInqpT6hd9Y6UcqwlA86GrhXf1";
     let adminUser = null;
     let bookingsListenerStarted = false;
@@ -1922,7 +1848,6 @@
       window.__cloudApplying = false;
       window.applyPhoneUI?.();
       window.renderServicesGrid?.();
-      window.renderCalculator?.();
       window.renderPublicTeam?.();
       window.renderHelpersTable?.();
       window.renderAdminBookings?.();
@@ -1939,6 +1864,13 @@
 
     onAuthStateChanged(auth, user => {
       adminUser = (user && user.uid === ADMIN_UID) ? user : null;
+      const loginBtn = document.getElementById("adminLoginNavBtn");
+      const logoutBtn = document.getElementById("adminLogoutNavBtn");
+      const phoneSetBtn = document.getElementById("phoneSetNavBtn");
+      if (loginBtn) loginBtn.style.display = adminUser ? "none" : "inline-flex";
+      if (logoutBtn) logoutBtn.style.display = adminUser ? "inline-flex" : "none";
+      // Number-setting control is visible only for the authorized admin session.
+      if (phoneSetBtn) phoneSetBtn.style.display = adminUser ? "inline-flex" : "none";
       if (user && user.uid !== ADMIN_UID) {
         signOut(auth).catch(console.error);
         console.warn("Unauthorized Firebase account signed out.");
@@ -1988,7 +1920,7 @@
         if (!snap.exists()) await set(publicRef, {
           phone: window.state.phone,
           rates: window.state.rates,
-          helpers: window.state.helpers.map(({id,name,role,status}) => ({id,name,role,status})),
+          helpers: window.state.helpers.map(({id,name,phone,role,status}) => ({id,name,phone,role,status})),
           photo: window.state.photo || ""
         });
         const helperSnap = await get(helpersRef);
@@ -2000,7 +1932,8 @@
           await set(publicRef, {
             phone: window.state.phone,
             rates: window.state.rates,
-            helpers: window.state.helpers.map(({id,name,phone,role,status}) => ({id,name,phone,role,status}))
+            helpers: window.state.helpers.map(({id,name,phone,role,status}) => ({id,name,phone,role,status})),
+            photo: window.state.photo || ""
           });
         } catch (e) { console.error(e); window.showToast?.("Cloud सेव नहीं हुआ; Firebase Rules जाँचें"); }
       },
