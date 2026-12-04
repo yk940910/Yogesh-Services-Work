@@ -2006,7 +2006,11 @@
     const auth = getAuth(app);
     const storage = getStorage(app);
     // Keep the admin session on this browser until the user explicitly logs out.
-    await setPersistence(auth, browserLocalPersistence);
+    // Do not block the page's Firebase setup while persistence is being initialized.
+    setPersistence(auth, browserLocalPersistence).catch(error => {
+      console.error("Firebase persistence setup failed:", error);
+      window.firebasePersistenceError = error?.message || String(error);
+    });
     const ADMIN_UID = "s7kInqpT6hd9Y6UcqwlA86GrhXf1";
     let adminUser = null;
     let bookingsListenerStarted = false;
