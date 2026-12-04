@@ -1652,16 +1652,8 @@
     /* Team & Helpers */
     function renderPublicTeam() {
       const grid = document.getElementById("publicTeamGrid");
-      const adminCard = `
-        <div class="member-card" style="border-top:4px solid var(--saffron);">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong>${escapeHTML(state.ownerName || "योगेश कुमार सैनी")}</strong>
-            <span class="status-badge st-active">मुख्य एडमिन</span>
-          </div>
-          <div style="font-size:0.85rem; color:var(--muted);">इलेक्ट्रिकल, प्लंबिंग व वेल्डिंग (8+ वर्ष)</div>
-          <div style="font-size:0.84rem;">📍 ${escapeHTML(state.businessAddress || "बास नरबद, नारायणपुर")}</div>
-        </div>
-      `;
+      // टीम सेक्शन में कोई डिफॉल्ट/एडमिन नाम नहीं दिखेगा।
+      const adminCard = "";
       const helperCards = state.helpers.map(h => {
         const badgeCls = h.status.includes("सक्रिय") ? "st-active" : "st-offline";
         return `
@@ -1675,7 +1667,7 @@
           </div>
         `;
       }).join("");
-      grid.innerHTML = adminCard + helperCards;
+      grid.innerHTML = adminCard + (helperCards || `<div class="member-card" style="text-align:center;color:var(--muted);">टीम की जानकारी जल्द जोड़ी जाएगी।</div>`);
     }
 
     function renderHelpersTable() {
