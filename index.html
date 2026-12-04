@@ -123,27 +123,6 @@
       font-weight: 700;
     }
 
-    .corner-login-btn {
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 500;
-      padding: 10px 16px;
-      border: 1px solid #93c5fd;
-      border-radius: 999px;
-      background: #1d4ed8;
-      color: #fff;
-      font-weight: 800;
-      font-size: .88rem;
-      box-shadow: 0 5px 18px rgba(0,0,0,.22);
-      cursor: pointer;
-    }
-    .corner-login-btn:hover { background: #1e40af; }
-    @media (max-width: 600px) {
-      .corner-login-btn { top: 8px; right: 8px; padding: 8px 12px; font-size: .78rem; }
-      header .nav-wrap { padding-top: 48px; }
-    }
-
     /* Hero */
     .hero {
       background: linear-gradient(135deg, #091a30 0%, #153966 58%, #1e4d8c 100%);
@@ -820,9 +799,6 @@
   </style>
 </head>
 <body>
-
-  <!-- Fixed corner admin login button -->
-  <button class="corner-login-btn" type="button" onclick="openAdminLogin()">🔐 Admin Login</button>
 
   <!-- Header -->
   <header>
@@ -1819,16 +1795,6 @@
       showToast("index.html फ़ाइल डाउनलोड हो गई");
     }
 
-    function openAdminLogin() {
-      window.pendingAdminTab = "admin";
-      if (window.firebaseSync && window.firebaseSync.isAdmin()) {
-        openPanel("admin");
-        return;
-      }
-      document.getElementById("adminLoginModal").classList.add("open");
-      setTimeout(() => document.getElementById("adminEmail")?.focus(), 100);
-    }
-
     function closeAdminLogin() {
       document.getElementById("adminLoginModal").classList.remove("open");
     }
@@ -1840,11 +1806,6 @@
       errorEl.textContent = "";
       if (!email || !password) { errorEl.textContent = "ईमेल और PIN/पासवर्ड दोनों भरें।"; return; }
       try {
-        if (!window.firebaseSync || typeof window.firebaseSync.login !== "function") {
-          throw new Error(window.firebaseLoadError
-            ? "Firebase लोड नहीं हुआ: " + window.firebaseLoadError
-            : "Firebase अभी उपलब्ध नहीं है। पेज रिफ्रेश करके 3-5 सेकंड बाद फिर कोशिश करें।");
-        }
         await window.firebaseSync.login(email, password);
         closeAdminLogin();
         openPanel(window.pendingAdminTab || "admin");
@@ -1913,16 +1874,9 @@
   </script>
 
   <script type="module">
-    (async function initializeFirebaseServices() {
-      try {
-        const [appSdk, dbSdk, authSdk] = await Promise.all([
-          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
-          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js"),
-          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
-        ]);
-        const { initializeApp } = appSdk;
-        const { getDatabase, ref, set, push, onValue } = dbSdk;
-        const { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } = authSdk;
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyD6ERCd-1_fCJsDDIcDpycN2ZY2pvyTy18",
@@ -1938,6 +1892,7 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
     const auth = getAuth(app);
+    const ADMIN_UID = "s7kInqpT6hd9Y6UcqwlA86GrhXf1";
     let adminUser = null;
     let bookingsListenerStarted = false;
 
@@ -1983,8 +1938,13 @@
     }, error => console.error("Firebase public data read failed:", error));
 
     onAuthStateChanged(auth, user => {
-      adminUser = user || null;
-      if (user) {
+      adminUser = (user && user.uid === ADMIN_UID) ? user : null;
+      if (user && user.uid !== ADMIN_UID) {
+        signOut(auth).catch(console.error);
+        console.warn("Unauthorized Firebase account signed out.");
+        return;
+      }
+      if (adminUser) {
         onValue(helpersRef, snapshot => {
           if (snapshot.exists()) {
             window.state.helpers = snapshot.val() || [];
@@ -1997,7 +1957,7 @@
           }
         }, error => console.error("Firebase private helpers read failed:", error));
       }
-      if (user && !bookingsListenerStarted) {
+      if (adminUser && !bookingsListenerStarted) {
         bookingsListenerStarted = true;
         onValue(bookingsRef, snapshot => {
           const value = snapshot.val() || {};
@@ -2013,10 +1973,15 @@
     });
 
     window.firebaseSync = {
-      isAdmin: () => !!adminUser,
+      isAdmin: () => !!adminUser && adminUser.uid === ADMIN_UID,
       login: async (email, password) => {
-        await signInWithEmailAndPassword(auth, email, password);
-        if (!adminUser) adminUser = auth.currentUser;
+        const credential = await signInWithEmailAndPassword(auth, email, password);
+        if (!credential.user || credential.user.uid !== ADMIN_UID) {
+          await signOut(auth);
+          adminUser = null;
+          throw new Error("यह ईमेल एडमिन अकाउंट नहीं है।");
+        }
+        adminUser = credential.user;
         // Initialize shared public data on first login if it has not been created yet.
         const { get } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
         const snap = await get(publicRef);
@@ -2049,6 +2014,11 @@
           window.showToast?.("बुकिंग लोकल सेव हुई, Cloud में नहीं। Firebase Rules जाँचें।");
         }
       },
+      saveHelpers: async () => {
+        if (!adminUser || adminUser.uid !== ADMIN_UID) return;
+        try { await set(helpersRef, window.state.helpers); }
+        catch (e) { console.error(e); window.showToast?.("हेल्पर Cloud में सेव नहीं हुए"); }
+      },
       saveBookings: async list => {
         if (!adminUser) return;
         try {
@@ -2074,11 +2044,6 @@
         window.firebaseSync.savePublic();
       }
     };
-      } catch (error) {
-        console.error("Firebase initialization failed:", error);
-        window.firebaseLoadError = error?.message || String(error);
-      }
-    })();
   </script>
 
 </body>
