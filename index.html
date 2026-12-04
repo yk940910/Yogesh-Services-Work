@@ -1840,6 +1840,11 @@
       errorEl.textContent = "";
       if (!email || !password) { errorEl.textContent = "ईमेल और PIN/पासवर्ड दोनों भरें।"; return; }
       try {
+        if (!window.firebaseSync || typeof window.firebaseSync.login !== "function") {
+          throw new Error(window.firebaseLoadError
+            ? "Firebase लोड नहीं हुआ: " + window.firebaseLoadError
+            : "Firebase अभी उपलब्ध नहीं है। पेज रिफ्रेश करके 3-5 सेकंड बाद फिर कोशिश करें।");
+        }
         await window.firebaseSync.login(email, password);
         closeAdminLogin();
         openPanel(window.pendingAdminTab || "admin");
@@ -1908,9 +1913,16 @@
   </script>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    (async function initializeFirebaseServices() {
+      try {
+        const [appSdk, dbSdk, authSdk] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
+        ]);
+        const { initializeApp } = appSdk;
+        const { getDatabase, ref, set, push, onValue } = dbSdk;
+        const { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } = authSdk;
 
     const firebaseConfig = {
       apiKey: "AIzaSyD6ERCd-1_fCJsDDIcDpycN2ZY2pvyTy18",
@@ -2062,6 +2074,11 @@
         window.firebaseSync.savePublic();
       }
     };
+      } catch (error) {
+        console.error("Firebase initialization failed:", error);
+        window.firebaseLoadError = error?.message || String(error);
+      }
+    })();
   </script>
 
 </body>
