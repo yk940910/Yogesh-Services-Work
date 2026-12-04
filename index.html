@@ -755,7 +755,7 @@
     <div class="nav-wrap">
       <div class="brand">
         <span class="brand-badge">8+ वर्ष अनुभव</span>
-        <span>योगेश सर्विस | इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग</span>
+        <span id="siteBrandName">योगेश सर्विस | इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग</span>
       </div>
       <nav>
         <a href="#services">सेवाएं व रेट</a>
@@ -775,7 +775,7 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="hero-tag">मोहल्ला नरगड़ी, वार्ड नं. 5, बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर (कोटपूतली-बहरोड़), पिन 301024</span>
+        <span class="hero-tag" id="siteHeroAddress">मोहल्ला नरगड़ी, वार्ड नं. 5, बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर (कोटपूतली-बहरोड़), पिन 301024</span>
         <h1>योगेश इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग सेवाएं</h1>
         <p class="lead">
           घरेलू वायरिंग, एमसीबी/पैनल, इन्वर्टर व बैटरी सर्विसिंग, नल/टंकी/मोटर/पाइपलाइन प्लंबिंग और आर्क वेल्डिंग (गेट, ग्रिल, टिन शेड व लोहे के काम) के लिए भरोसेमंद, साफ और टिकाऊ सेवा।
@@ -799,7 +799,7 @@
           <img id="profilePhotoImg" src="assets/profile.png" alt="योगेश कुमार सैनी प्रोफाइल फोटो" onerror="this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 200 200%22><rect fill=%22%23153966%22 width=%22200%22 height=%22200%22/><circle cx=%22100%22 cy=%2276%22 r=%2236%22 fill=%22%23eab308%22/><path d=%22M36 175c0-35 29-56 64-56s64 21 64 56%22 fill=%22%23ea580c%22/></svg>')" />
         </div>
         <span class="verified-pill">मुख्य एडमिन व प्रोप्राइटर • 8+ वर्ष अनुभव</span>
-        <div class="profile-name">योगेश कुमार सैनी</div>
+        <div class="profile-name" id="siteOwnerName">योगेश कुमार सैनी</div>
         <div class="profile-role">इलेक्ट्रीशियन, प्लंबर एवं आर्क वेल्डर</div>
         <div class="skill-badges">
           <span>वायरिंग व इन्वर्टर</span>
@@ -963,8 +963,8 @@
   <!-- Footer -->
   <footer>
     <div class="container">
-      <p style="font-weight:700; color:#fff; margin-bottom:4px;">योगेश इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग सेवाएं</p>
-      <p>मोहल्ला नरगड़ी, वार्ड नं. 5, बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर, जिला कोटपूतली-बहरोड़, राजस्थान - 301024</p>
+      <p id="siteFooterBusiness" style="font-weight:700; color:#fff; margin-bottom:4px;">योगेश इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग सेवाएं</p>
+      <p id="siteFooterAddress">मोहल्ला नरगड़ी, वार्ड नं. 5, बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर, जिला कोटपूतली-बहरोड़, राजस्थान - 301024</p>
       <p style="margin-top:6px; font-size:0.82rem; color:#94a3b8;">© 2026 योगेश सर्विसेज • मुख्य एडमिन व सर्वर कंट्रोल: योगेश कुमार सैनी</p>
     </div>
   </footer>
@@ -1088,6 +1088,14 @@
           <h3 style="color:var(--navy);margin-bottom:10px;">वेबसाइट की मुख्य सेटिंग</h3>
           <div class="form-grid" style="opacity:1;transform:none;pointer-events:auto;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
             <div class="form-group">
+              <label for="settingsOwnerName">आपका नाम</label>
+              <input id="settingsOwnerName" type="text" placeholder="पूरा नाम">
+            </div>
+            <div class="form-group" style="grid-column:1/-1;">
+              <label for="settingsAddress">आपका पूरा व्यवसाय / दुकान का पता</label>
+              <textarea id="settingsAddress" rows="2" placeholder="मोहल्ला, गांव, तहसील, जिला, राज्य और पिन कोड"></textarea>
+            </div>
+            <div class="form-group">
               <label for="settingsPhone">मोबाइल / WhatsApp नंबर</label>
               <input id="settingsPhone" type="tel" maxlength="12" placeholder="10 अंकों का नंबर">
             </div>
@@ -1180,6 +1188,8 @@
       bookings: "yogesh_srv_bookings_v1",
       upi: "yogesh_srv_upi_v1",
       payee: "yogesh_srv_payee_v1",
+      ownerName: "yogesh_srv_owner_name_v1",
+      businessAddress: "yogesh_srv_business_address_v1",
       gallery: "yogesh_srv_gallery_v1"
     };
 
@@ -1211,6 +1221,8 @@
       bookings: loadJSON(STORAGE_KEYS.bookings, []),
       upi: localStorage.getItem(STORAGE_KEYS.upi) || "8058933778@ibl",
       payee: localStorage.getItem(STORAGE_KEYS.payee) || "योगेश इलेक्ट्रिक",
+      ownerName: localStorage.getItem(STORAGE_KEYS.ownerName) || "योगेश कुमार सैनी",
+      businessAddress: localStorage.getItem(STORAGE_KEYS.businessAddress) || "मोहल्ला नरगड़ी, वार्ड नं. 5, बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर, जिला कोटपूतली-बहरोड़, राजस्थान - 301024",
       gallery: loadJSON(STORAGE_KEYS.gallery, []),
       activeCat: "all"
     };
@@ -1566,21 +1578,40 @@
       }
     }
 
-    function saveWebsiteSettings() {
+    async function saveWebsiteSettings() {
       if (!window.firebaseSync?.isAdmin()) { showToast("सेटिंग बदलने के लिए एडमिन लॉगिन करें"); return; }
       const phone = cleanPhone(document.getElementById("settingsPhone").value);
       const upi = document.getElementById("settingsUpi").value.trim();
       const payee = document.getElementById("settingsPayee").value.trim();
+      const ownerName = document.getElementById("settingsOwnerName").value.trim();
+      const businessAddress = document.getElementById("settingsAddress").value.trim();
       if (phone.length !== 10) { showToast("सही 10 अंकों का मोबाइल नंबर डालें"); return; }
       if (!upi || !upi.includes("@")) { showToast("सही UPI ID डालें"); return; }
+      if (!ownerName || !businessAddress) { showToast("अपना नाम और पूरा पता भरें"); return; }
       state.phone = phone; state.upi = upi; state.payee = payee || "योगेश इलेक्ट्रिक";
+      state.ownerName = ownerName; state.businessAddress = businessAddress;
       localStorage.setItem(STORAGE_KEYS.phone, phone);
       localStorage.setItem(STORAGE_KEYS.upi, state.upi);
       localStorage.setItem(STORAGE_KEYS.payee, state.payee);
-      applyPhoneUI();
-      window.firebaseSync.savePublic();
+      localStorage.setItem(STORAGE_KEYS.ownerName, state.ownerName);
+      localStorage.setItem(STORAGE_KEYS.businessAddress, state.businessAddress);
+      applyPhoneUI(); applyBusinessIdentityUI();
+      await window.firebaseSync.savePublic();
       updateUpiDisplay();
-      showToast("वेबसाइट सेटिंग सेव हो गई");
+      showToast("आपका नाम और पता वेबसाइट पर सेव हो गया");
+    }
+
+    function applyBusinessIdentityUI() {
+      const name = state.ownerName || "योगेश कुमार सैनी";
+      const address = state.businessAddress || "बास नरबद, नारायणपुर";
+      const business = `${name} | इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग सेवाएं`;
+      const brand = document.getElementById("siteBrandName"); if (brand) brand.textContent = business;
+      const owner = document.getElementById("siteOwnerName"); if (owner) owner.textContent = name;
+      const heroAddress = document.getElementById("siteHeroAddress"); if (heroAddress) heroAddress.textContent = address;
+      const footerBusiness = document.getElementById("siteFooterBusiness"); if (footerBusiness) footerBusiness.textContent = business;
+      const footerAddress = document.getElementById("siteFooterAddress"); if (footerAddress) footerAddress.textContent = address;
+      const title = document.querySelector("title"); if (title) title.textContent = `${name} | इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग सेवाएं`;
+      renderPublicTeam();
     }
 
     function updateUpiDisplay() {
@@ -1594,11 +1625,11 @@
       const adminCard = `
         <div class="member-card" style="border-top:4px solid var(--saffron);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong>योगेश कुमार सैनी</strong>
+            <strong>${escapeHTML(state.ownerName || "योगेश कुमार सैनी")}</strong>
             <span class="status-badge st-active">मुख्य एडमिन</span>
           </div>
           <div style="font-size:0.85rem; color:var(--muted);">इलेक्ट्रिकल, प्लंबिंग व वेल्डिंग (8+ वर्ष)</div>
-          <div style="font-size:0.84rem;">📍 बास नरबद, नारायणपुर</div>
+          <div style="font-size:0.84rem;">📍 ${escapeHTML(state.businessAddress || "बास नरबद, नारायणपुर")}</div>
         </div>
       `;
       const helperCards = state.helpers.map(h => {
@@ -1901,6 +1932,8 @@
       renderAdminBookings();
       renderHelpersTable();
       document.getElementById("settingsPhone").value = state.phone;
+      document.getElementById("settingsOwnerName").value = state.ownerName || "योगेश कुमार सैनी";
+      document.getElementById("settingsAddress").value = state.businessAddress || "";
       document.getElementById("settingsUpi").value = state.upi || "8058933778@ibl";
       document.getElementById("settingsPayee").value = state.payee || "योगेश इलेक्ट्रिक";
       renderGallery();
@@ -1934,6 +1967,7 @@
 
     // Init
     window.state = state;
+    window.applyBusinessIdentityUI = applyBusinessIdentityUI;
     window.applyPhoneUI = applyPhoneUI;
     window.renderServicesGrid = renderServicesGrid;
     window.renderPublicTeam = renderPublicTeam;
@@ -2002,6 +2036,8 @@
       }
       if (typeof data.upi === "string") window.state.upi = data.upi;
       if (typeof data.payee === "string") window.state.payee = data.payee;
+      if (typeof data.ownerName === "string") window.state.ownerName = data.ownerName;
+      if (typeof data.businessAddress === "string") window.state.businessAddress = data.businessAddress;
       if (Array.isArray(data.gallery)) window.state.gallery = data.gallery;
       window.__cloudApplying = false;
       window.applyPhoneUI?.();
@@ -2011,6 +2047,7 @@
       window.renderAdminBookings?.();
       window.renderGallery?.();
       window.updateUpiDisplay?.();
+      window.applyBusinessIdentityUI?.();
     }
 
     onValue(publicRef, snapshot => {
@@ -2084,6 +2121,8 @@
           photo: window.state.photo || "",
           upi: window.state.upi || "8058933778@ibl",
           payee: window.state.payee || "योगेश इलेक्ट्रिक",
+          ownerName: window.state.ownerName || "योगेश कुमार सैनी",
+          businessAddress: window.state.businessAddress || "बास नरबद, नारायणपुर",
           gallery: window.state.gallery || []
         });
         const helperSnap = await get(helpersRef);
@@ -2099,6 +2138,8 @@
             photo: window.state.photo || "",
             upi: window.state.upi || "8058933778@ibl",
             payee: window.state.payee || "योगेश इलेक्ट्रिक",
+            ownerName: window.state.ownerName || "योगेश कुमार सैनी",
+            businessAddress: window.state.businessAddress || "बास नरबद, नारायणपुर",
             gallery: window.state.gallery || []
           });
         } catch (e) { console.error(e); window.showToast?.("Cloud सेव नहीं हुआ; Firebase Rules जाँचें"); }
