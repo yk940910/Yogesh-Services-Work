@@ -1114,7 +1114,11 @@
           <h3 style="color:var(--navy);margin-bottom:8px;">📷 गैलरी में फोटो जोड़ें</h3>
           <p style="font-size:.85rem;color:var(--muted);margin-bottom:8px;">फोटो Firebase Storage में अपलोड होगी और सभी विज़िटर को दिखाई देगी।</p>
           <input type="file" id="galleryUploadInput" accept="image/*" multiple>
-          <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="uploadGalleryPhotos()">फोटो अपलोड करें</button>
+          <button type="button" id="galleryUploadButton" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="uploadGalleryPhotos()">फोटो अपलोड करें</button>
+          <div id="galleryUploadProgressWrap" style="display:none;margin-top:12px;">
+            <div style="display:flex;justify-content:space-between;gap:10px;font-size:.85rem;margin-bottom:5px;"><strong id="galleryUploadStatus">अपलोड शुरू हो रहा है…</strong><strong id="galleryUploadPercent">0%</strong></div>
+            <progress id="galleryUploadProgress" value="0" max="100" style="width:100%;height:16px;accent-color:#16a34a;"></progress>
+          </div>
           <div id="adminGalleryList" style="margin-top:14px;"></div>
         </div>
       </div>
@@ -1207,17 +1211,14 @@
       { id: "w3", cat: "welding", name: "टिन शेड / लोहे का फ्रेम कार्य", price: 30, unit: "वर्ग फ़ीट" }
     ];
 
-    const DEFAULT_HELPERS = [
-      { id: "h1", name: "विकास सैनी", phone: "9800000001", role: "इलेक्ट्रिकल हेल्पर", status: "सक्रिय (उपलब्ध)" },
-      { id: "h2", name: "दीपक शर्मा", phone: "9800000002", role: "प्लंबिंग हेल्पर", status: "सक्रिय (उपलब्ध)" },
-      { id: "h3", name: "राहुल यादव", phone: "9800000003", role: "वेल्डिंग हेल्पर", status: "सक्रिय (उपलब्ध)" }
-    ];
+    // शुरुआत में टीम खाली रहेगी; एडमिन बाद में सदस्य जोड़ेगा।
+    const DEFAULT_HELPERS = [];
 
     let state = {
       phone: localStorage.getItem(STORAGE_KEYS.phone) || "9999999999",
       photo: localStorage.getItem(STORAGE_KEYS.photo) || "",
       rates: loadJSON(STORAGE_KEYS.rates, DEFAULT_RATES),
-      helpers: loadJSON(STORAGE_KEYS.helpers, DEFAULT_HELPERS),
+      helpers: [],
       bookings: loadJSON(STORAGE_KEYS.bookings, []),
       upi: localStorage.getItem(STORAGE_KEYS.upi) || "8058933778@ibl",
       payee: localStorage.getItem(STORAGE_KEYS.payee) || "योगेश इलेक्ट्रिक",
@@ -1542,22 +1543,51 @@
       if (!window.firebaseSync?.isAdmin()) { showToast("फोटो अपलोड करने के लिए एडमिन लॉगिन करें"); return; }
       const input = document.getElementById("galleryUploadInput");
       const files = Array.from(input.files || []);
+      const wrap = document.getElementById("galleryUploadProgressWrap");
+      const bar = document.getElementById("galleryUploadProgress");
+      const percent = document.getElementById("galleryUploadPercent");
+      const status = document.getElementById("galleryUploadStatus");
+      const button = document.getElementById("galleryUploadButton");
       if (!files.length) { showToast("पहले फोटो चुनें"); return; }
       try {
         for (const file of files) {
-          if (!file.type.startsWith("image/")) continue;
-          const caption = file.name.replace(/\.[^.]+$/, "");
-          const uploaded = await window.firebaseSync.uploadGalleryImage(file, caption);
+          if (!file.type.startsWith("image/")) throw new Error("कृपया JPG, PNG या WEBP फोटो चुनें।");
+          if (file.size > 10 * 1024 * 1024) throw new Error("फोटो 10 MB से बड़ी है। छोटी फोटो चुनें।");
+        }
+        wrap.style.display = "block";
+        button.disabled = true;
+        button.textContent = "अपलोड हो रहा है…";
+        let completedBytes = 0;
+        const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          status.textContent = `फोटो ${i + 1}/${files.length}: ${file.name}`;
+          const uploaded = await window.firebaseSync.uploadGalleryImage(file, file.name.replace(/\.[^.]+$/, ""), (loaded, total) => {
+            const overall = totalBytes ? Math.round(((completedBytes + loaded) / totalBytes) * 100) : 0;
+            bar.value = overall;
+            percent.textContent = overall + "%";
+          });
           state.gallery.push(uploaded);
+          completedBytes += file.size;
+          bar.value = Math.round((completedBytes / totalBytes) * 100);
+          percent.textContent = bar.value + "%";
         }
         await window.firebaseSync.savePublic();
         localStorage.setItem(STORAGE_KEYS.gallery, JSON.stringify(state.gallery));
         renderGallery();
         input.value = "";
+        status.textContent = "सभी फोटो अपलोड हो गईं";
+        bar.value = 100; percent.textContent = "100%";
         showToast("गैलरी फोटो अपलोड हो गई");
       } catch (err) {
-        console.error(err);
-        showToast("फोटो अपलोड नहीं हुई। Firebase Storage Rules जाँचें।");
+        console.error("Gallery upload failed:", err);
+        status.textContent = "अपलोड पूरा नहीं हुआ";
+        const code = err?.code ? String(err.code) : "unknown";
+        const message = err?.message ? String(err.message) : "अज्ञात समस्या";
+        showToast("अपलोड फेल: " + code + " — " + message);
+      } finally {
+        button.disabled = false;
+        button.textContent = "फोटो अपलोड करें";
       }
     }
 
@@ -1987,7 +2017,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, set, push, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-    import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+    import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
@@ -2030,10 +2060,9 @@
         window.state.rates = data.rates;
         localStorage.setItem("yogesh_srv_rates_v1", JSON.stringify(data.rates));
       }
-      if (Array.isArray(data.helpers)) {
-        window.state.helpers = data.helpers;
-        localStorage.setItem("yogesh_srv_helpers_v1", JSON.stringify(data.helpers));
-      }
+      // पुराने डेमो टीम नाम लोड न करें; नई टीम एडमिन खुद जोड़ेगा।
+      window.state.helpers = [];
+      localStorage.setItem("yogesh_srv_helpers_v1", "[]");
       if (typeof data.photo === "string") {
         window.state.photo = data.photo;
         if (data.photo) document.getElementById("profilePhotoImg").src = data.photo;
@@ -2080,15 +2109,14 @@
       }
       if (adminUser) {
         onValue(helpersRef, snapshot => {
-          if (snapshot.exists()) {
-            window.state.helpers = snapshot.val() || [];
-            window.__cloudApplying = true;
-            localStorage.setItem("yogesh_srv_helpers_v1", JSON.stringify(window.state.helpers));
-            window.__cloudApplying = false;
-            window.renderPublicTeam?.();
-            window.renderHelpersTable?.();
-            window.renderAdminBookings?.();
-          }
+          // पुरानी टीम सूची हटाई जा चुकी है; खाली सूची ही रखें।
+          window.state.helpers = [];
+          window.__cloudApplying = true;
+          localStorage.setItem("yogesh_srv_helpers_v1", "[]");
+          window.__cloudApplying = false;
+          window.renderPublicTeam?.();
+          window.renderHelpersTable?.();
+          window.renderAdminBookings?.();
         }, error => console.error("Firebase private helpers read failed:", error));
       }
       if (adminUser && !bookingsListenerStarted) {
@@ -2116,6 +2144,10 @@
           throw new Error("यह ईमेल एडमिन अकाउंट नहीं है।");
         }
         adminUser = credential.user;
+        // पुराने डेमो हेल्पर/टीम नाम Firebase से भी हटाएँ।
+        window.state.helpers = [];
+        localStorage.setItem("yogesh_srv_helpers_v1", "[]");
+        await remove(helpersRef);
         // Initialize shared public data on first login if it has not been created yet.
         const snap = await get(publicRef);
         if (!snap.exists()) await set(publicRef, {
@@ -2186,12 +2218,17 @@
         const snap = await get(ref(db, "public/tracking/" + bookingId + "/" + trackingPin));
         return snap.exists() ? snap.val() : null;
       },
-      uploadGalleryImage: async (file, caption) => {
+      uploadGalleryImage: async (file, caption, onProgress) => {
         if (!adminUser || adminUser.uid !== ADMIN_UID) throw new Error("Admin only");
         const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
         const path = "gallery/" + Date.now() + "_" + safeName;
         const target = storageRef(storage, path);
-        await uploadBytes(target, file, {contentType: file.type});
+        const task = uploadBytesResumable(target, file, {contentType: file.type});
+        await new Promise((resolve, reject) => {
+          task.on("state_changed", snapshot => {
+            if (typeof onProgress === "function") onProgress(snapshot.bytesTransferred, snapshot.totalBytes);
+          }, reject, resolve);
+        });
         return {path, url: await getDownloadURL(target), caption};
       },
       deleteGalleryImage: async path => {
