@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>योगेश इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग सेवाएं | बास नरबद व नारायणपुर</title>
+  <title>योगेश सर्विसेज | आधुनिक सेवा पोर्टल v3.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -746,6 +746,54 @@
         grid-template-columns: 1fr;
       }
     }
+
+
+    /* VERSION 3.0 — fresh emerald / indigo visual system */
+    :root{--navy:#10233f;--navy-2:#174c68;--saffron:#0f9f83;--saffron-dark:#087f6b;--gold:#f5b942;--bg:#f3f7fb;--card:#ffffff;--text:#17263b;--muted:#64748b;--border:#dbe5ef;--green:#087f5b;--shadow:0 18px 45px rgba(16,35,63,.10)}
+    body{background:radial-gradient(ellipse at 10% 0%,rgba(15,159,131,.08),transparent 34%),linear-gradient(180deg,#f7fafc 0%,#edf3f8 100%);color:#17263b}
+    header{background:rgba(10,29,51,.94);border-bottom:0;box-shadow:0 8px 28px rgba(8,24,44,.18)}
+    .nav-wrap{padding-top:13px;padding-bottom:13px}
+    .brand{font-size:1.08rem;letter-spacing:.1px}
+    .brand-badge{background:linear-gradient(135deg,#36d6b0,#f5c15c);color:#092b35;border-radius:999px;padding:6px 12px}
+    nav a,.nav-btn{border-radius:999px;padding:8px 13px;border-color:rgba(255,255,255,.16);transition:transform .2s,background .2s,box-shadow .2s}
+    nav a:hover,.nav-btn:hover{transform:translateY(-2px);background:#0f9f83;border-color:#0f9f83;box-shadow:0 8px 18px rgba(15,159,131,.22)}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 18%,rgba(58,214,176,.28),transparent 28%),linear-gradient(125deg,#0b1d34 0%,#123e59 55%,#087f75 100%);border:0;padding:58px 16px 64px}
+    .hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.10);border-radius:50%;right:-130px;bottom:-260px;box-shadow:0 0 0 36px rgba(255,255,255,.025),0 0 0 72px rgba(255,255,255,.02);pointer-events:none}
+    .hero-tag{background:rgba(25,190,155,.16);border-color:rgba(104,240,205,.5);color:#b8ffeb;border-radius:999px;padding:7px 14px}
+    .hero h1{letter-spacing:-.6px;text-shadow:0 3px 18px rgba(0,0,0,.16)}
+    .hl-chip{border-radius:999px!important;backdrop-filter:blur(8px)}
+    .btn{border-radius:13px!important;font-weight:800;box-shadow:0 7px 16px rgba(16,35,63,.10);transition:transform .18s,box-shadow .18s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(16,35,63,.16)}
+    .btn-primary{background:linear-gradient(135deg,#0f9f83,#087f75)!important;border-color:#0f9f83!important}
+    .btn-whatsapp{background:linear-gradient(135deg,#16a36d,#087f5b)!important;border-color:#16a36d!important}
+    .btn-navy{background:linear-gradient(135deg,#193e64,#10233f)!important}
+    .card,.service-card,.modal-card,.price-card,.team-card{border:1px solid rgba(203,216,230,.8);border-radius:20px!important;box-shadow:var(--shadow)!important}
+    .card{padding:20px}
+    .sec-title{letter-spacing:-.35px}
+    .sec-head{margin-bottom:22px}
+    input,select,textarea{border:1px solid #d6e1ec!important;border-radius:12px!important;background:#fbfdff!important;min-height:44px;transition:border-color .18s,box-shadow .18s}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:#0f9f83!important;box-shadow:0 0 0 3px rgba(15,159,131,.13)!important}
+    .modal-backdrop{backdrop-filter:blur(8px);background:rgba(7,19,35,.68)}
+    .modal-card{border-radius:22px!important;overflow:hidden}
+    .modal-head{background:linear-gradient(120deg,#10233f,#087f75);color:white;padding:17px 20px}
+    .panel-tabs{gap:8px;padding:12px 0}
+    .panel-tab{border-radius:999px!important;padding:9px 14px!important}
+    .panel-tab.active{background:#0f9f83!important;color:#fff!important;border-color:#0f9f83!important}
+    table{border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px;width:100%}
+    thead th{background:#eaf4f4;color:#174c55}
+    tbody tr:nth-child(even){background:#f8fbfd}
+    tbody td,thead th{padding:11px 12px}
+    footer{background:linear-gradient(120deg,#0b1d34,#123e59 65%,#087f75);border-top:4px solid #36d6b0}
+    #adminBookingsBody tr:hover{background:#eefaf6}
+    .admin-booking-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px;border:1px solid #d8eee8;border-radius:16px;background:linear-gradient(120deg,#f0fbf7,#f2f7ff)}
+    .admin-booking-count{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 10px;border-radius:999px;background:#0f9f83;color:#fff;font-weight:900;margin-left:6px}
+    .booking-view-btn{display:none!important;background:linear-gradient(135deg,#f5c15c,#eaa52a)!important;color:#10233f!important;border-color:#f5c15c!important;font-weight:900!important}
+    .booking-view-btn[style*="inline-flex"]{display:inline-flex!important}
+    .password-wrap{display:flex;gap:8px;align-items:stretch}
+    .password-wrap input{flex:1;min-width:0}
+    .password-toggle{border:1px solid #d6e1ec;background:#edf5f7;color:#174c55;border-radius:12px;padding:0 13px;font-weight:800;cursor:pointer}
+    @media(max-width:760px){.hero{padding:42px 12px 48px}.nav-wrap{align-items:flex-start}.brand{max-width:100%}nav{width:100%;gap:6px}nav a,.nav-btn{font-size:.78rem;padding:7px 10px}.card{padding:15px}.admin-booking-toolbar{align-items:flex-start}}
+
   </style>
 </head>
 <body>
@@ -762,6 +810,7 @@
         <a href="#booking">ऑनलाइन बुकिंग</a>
         <a href="#team">टीम व हेल्पर</a>
         <button class="nav-btn admin-btn" onclick="openPanel('price')">रेट लिस्ट एडिट करें</button>
+        <button class="nav-btn admin-btn booking-view-btn" id="bookingViewNavBtn" onclick="openPanel('admin')">📋 बुकिंग देखें <span id="navBookingCount" class="admin-booking-count">0</span></button>
         <button class="nav-btn admin-btn" onclick="openPanel('admin')">एडमिन व हेल्पर पैनल</button>
         <button class="nav-btn admin-btn" onclick="openPanel('settings')">⚙️ वेबसाइट सेटिंग</button>
         <button class="nav-btn" id="adminLoginNavBtn" onclick="document.getElementById('adminLoginModal').classList.add('open')">🔐 एडमिन लॉगिन</button>
@@ -1025,9 +1074,12 @@
 
       <!-- Tab 2: Admin & Bookings -->
       <div id="panel-admin" class="panel-section">
-        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;">
-          <strong>मुख्य एडमिन:</strong> योगेश कुमार सैनी | यहाँ आने वाली बुकिंग देखें, हेल्पर असाइन करें और स्थिति अपडेट करें।
-        </p>
+        <div class="admin-booking-toolbar">
+          <div><strong>📥 ग्राहक की सभी बुकिंग</strong><br><small style="color:var(--muted)">यह सूची केवल एडमिन लॉगिन के बाद दिखाई देती है।</small></div>
+          <div><span>कुल बुकिंग</span><span id="adminBookingCount" class="admin-booking-count">0</span>
+            <button type="button" class="btn btn-primary btn-sm" style="margin-left:8px" onclick="refreshAdminBookings()">↻ बुकिंग रिफ्रेश करें</button>
+          </div>
+        </div>
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -1170,11 +1222,11 @@
       </p>
       <div class="form-group">
         <label for="adminEmail">एडमिन ईमेल</label>
-        <input type="text" id="adminEmail" autocomplete="username" placeholder="आपका Firebase admin email">
+        <input type="text" id="adminEmail" autocomplete="username" value="YK940910@gmail.com" placeholder="आपका Firebase admin email">
       </div>
       <div class="form-group">
         <label for="adminPassword">Admin PIN / Password</label>
-        <input type="password" id="adminPassword" autocomplete="current-password" placeholder="कम से कम 6 अक्षर">
+        <div class="password-wrap"><input type="password" id="adminPassword" autocomplete="current-password" placeholder="अपना Firebase पासवर्ड डालें"><button class="password-toggle" type="button" onclick="toggleAdminPassword()">दिखाएं</button></div>
       </div>
       <button type="button" class="btn btn-primary" style="width:100%;" onclick="firebaseAdminLogin()">लॉगिन करें</button>
       <p id="adminLoginError" style="color:#b91c1c;font-size:.82rem;margin-top:10px;"></p>
@@ -1715,6 +1767,11 @@
 
     function renderAdminBookings() {
       const tbody = document.getElementById("adminBookingsBody");
+      const total = Array.isArray(state.bookings) ? state.bookings.length : 0;
+      const countPanel = document.getElementById("adminBookingCount");
+      const countNav = document.getElementById("navBookingCount");
+      if (countPanel) countPanel.textContent = total;
+      if (countNav) countNav.textContent = total;
       if (!state.bookings.length) {
         tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">अभी कोई बुकिंग सेव नहीं है</td></tr>`;
         return;
@@ -1912,6 +1969,29 @@
       showToast("index.html फ़ाइल डाउनलोड हो गई");
     }
 
+    function toggleAdminPassword() {
+      const field = document.getElementById("adminPassword");
+      const button = document.querySelector(".password-toggle");
+      if (!field) return;
+      const show = field.type === "password";
+      field.type = show ? "text" : "password";
+      if (button) button.textContent = show ? "छिपाएं" : "दिखाएं";
+    }
+
+    async function refreshAdminBookings() {
+      if (!window.firebaseSync?.isAdmin()) { showToast("बुकिंग देखने के लिए एडमिन लॉगिन करें"); return; }
+      const body = document.getElementById("adminBookingsBody");
+      if (body) body.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:20px">बुकिंग लोड हो रही हैं…</td></tr>';
+      try {
+        if (window.firebaseSync.getBookings) await window.firebaseSync.getBookings();
+        else renderAdminBookings();
+        showToast("बुकिंग सूची अपडेट हो गई");
+      } catch (err) {
+        console.error("Booking refresh failed:", err);
+        if (body) body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#b91c1c;padding:20px">बुकिंग लोड नहीं हुईं। Firebase Database Rules और इंटरनेट जाँचें।</td></tr>';
+      }
+    }
+
     function closeAdminLogin() {
       document.getElementById("adminLoginModal").classList.remove("open");
     }
@@ -1952,6 +2032,7 @@
       }
       renderEditRateTable();
       renderAdminBookings();
+      if (tabName === "admin") refreshAdminBookings();
       renderHelpersTable();
       document.getElementById("settingsPhone").value = state.phone;
       document.getElementById("settingsOwnerName").value = state.ownerName || "योगेश कुमार सैनी";
@@ -1995,6 +2076,8 @@
     window.renderPublicTeam = renderPublicTeam;
     window.renderHelpersTable = renderHelpersTable;
     window.renderAdminBookings = renderAdminBookings;
+    window.refreshAdminBookings = refreshAdminBookings;
+    window.toggleAdminPassword = toggleAdminPassword;
     window.showToast = showToast;
     applyPhoneUI();
     applyPhotoUI();
@@ -2128,6 +2211,17 @@
 
     window.firebaseSync = {
       isAdmin: () => !!adminUser && adminUser.uid === ADMIN_UID,
+      getBookings: async () => {
+        if (!adminUser || adminUser.uid !== ADMIN_UID) throw new Error("Admin only");
+        const snap = await get(bookingsRef);
+        const value = snap.val() || {};
+        window.state.bookings = Object.entries(value)
+          .map(([key, booking]) => ({...booking, firebaseKey:key}))
+          .sort((a,b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        localStorage.setItem("yogesh_srv_bookings_v1", JSON.stringify(window.state.bookings));
+        window.renderAdminBookings?.();
+        return window.state.bookings;
+      },
       login: async (email, password) => {
         const credential = await signInWithEmailAndPassword(auth, email, password);
         if (!credential.user || credential.user.uid !== ADMIN_UID) {
