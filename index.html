@@ -2091,7 +2091,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, push, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, set, push, onValue, get, remove, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
@@ -2112,17 +2112,45 @@
     const storage = getStorage(app);
     // Keep the admin session on this browser until the user explicitly logs out.
     // Do not block the page's Firebase setup while persistence is being initialized.
-    setPersistence(auth, browserLocalPersistence).catch(error => {
+    const persistenceReady = setPersistence(auth, browserLocalPersistence).catch(error => {
       console.error("Firebase persistence setup failed:", error);
       window.firebasePersistenceError = error?.message || String(error);
+      return false;
     });
     const ADMIN_UID = "s7kInqpT6hd9Y6UcqwlA86GrhXf1";
     let adminUser = null;
-    let bookingsListenerStarted = false;
+    let stopBookingsListener = null;
+    let stopHelpersListener = null;
 
     const publicRef = ref(db, "public/site");
     const bookingsRef = ref(db, "private/bookings");
     const helpersRef = ref(db, "private/helpers");
+
+    // Admin-only data is kept in memory only while an authorized admin is signed in.
+    // This does not delete any records from Firebase.
+    function clearAdminOnlyState() {
+      if (typeof stopBookingsListener === "function") stopBookingsListener();
+      if (typeof stopHelpersListener === "function") stopHelpersListener();
+      stopBookingsListener = null;
+      stopHelpersListener = null;
+
+      if (window.state) {
+        window.state.bookings = [];
+      }
+
+      window.__cloudApplying = true;
+      localStorage.removeItem("yogesh_srv_bookings_v1");
+      window.__cloudApplying = false;
+
+      window.renderAdminBookings?.();
+      window.renderHelpersTable?.();
+      window.renderPublicTeam?.();
+
+      const passwordInput = document.getElementById("adminPassword");
+      const loginError = document.getElementById("adminLoginError");
+      if (passwordInput) passwordInput.value = "";
+      if (loginError) loginError.textContent = "";
+    }
 
     function applyPublicData(data) {
       if (!data || !window.state) return;
@@ -2135,9 +2163,11 @@
         window.state.rates = data.rates;
         localStorage.setItem("yogesh_srv_rates_v1", JSON.stringify(data.rates));
       }
-      // पुराने डेमो टीम नाम लोड न करें; नई टीम एडमिन खुद जोड़ेगा।
-      window.state.helpers = [];
-      localStorage.setItem("yogesh_srv_helpers_v1", "[]");
+      // टीम सार्वजनिक जानकारी है; Firebase से सेव टीम सूची वापस दिखाएँ।
+      if (Array.isArray(data.helpers)) {
+        window.state.helpers = data.helpers;
+        localStorage.setItem("yogesh_srv_helpers_v1", JSON.stringify(data.helpers));
+      }
       if (typeof data.photo === "string") {
         window.state.photo = data.photo;
         if (data.photo) document.getElementById("profilePhotoImg").src = data.photo;
@@ -2175,28 +2205,23 @@
       document.querySelectorAll(".admin-btn").forEach(btn => btn.style.display = adminUser ? "inline-flex" : "none");
       if (loginBtn) loginBtn.style.display = adminUser ? "none" : "inline-flex";
       if (logoutBtn) logoutBtn.style.display = adminUser ? "inline-flex" : "none";
-      // Number-setting control is visible only for the authorized admin session.
       if (phoneSetBtn) phoneSetBtn.style.display = adminUser ? "inline-flex" : "none";
+
       if (user && user.uid !== ADMIN_UID) {
         signOut(auth).catch(console.error);
         console.warn("Unauthorized Firebase account signed out.");
         return;
       }
-      if (adminUser) {
-        onValue(helpersRef, snapshot => {
-          // पुरानी टीम सूची हटाई जा चुकी है; खाली सूची ही रखें।
-          window.state.helpers = [];
-          window.__cloudApplying = true;
-          localStorage.setItem("yogesh_srv_helpers_v1", "[]");
-          window.__cloudApplying = false;
-          window.renderPublicTeam?.();
-          window.renderHelpersTable?.();
-          window.renderAdminBookings?.();
-        }, error => console.error("Firebase private helpers read failed:", error));
+
+      if (!adminUser) {
+        clearAdminOnlyState();
+        closeModal();
+        closeAdminLogin();
+        return;
       }
-      if (adminUser && !bookingsListenerStarted) {
-        bookingsListenerStarted = true;
-        onValue(bookingsRef, snapshot => {
+
+      if (!stopBookingsListener) {
+        stopBookingsListener = onValue(bookingsRef, snapshot => {
           const value = snapshot.val() || {};
           window.state.bookings = Object.entries(value)
             .map(([key, booking]) => ({...booking, firebaseKey: key}))
@@ -2223,6 +2248,8 @@
         return window.state.bookings;
       },
       login: async (email, password) => {
+        // Avoid racing sign-in against Firebase's browser-session persistence setup.
+        await persistenceReady;
         const credential = await signInWithEmailAndPassword(auth, email, password);
         if (!credential.user || credential.user.uid !== ADMIN_UID) {
           await signOut(auth);
@@ -2230,10 +2257,6 @@
           throw new Error("यह ईमेल एडमिन अकाउंट नहीं है।");
         }
         adminUser = credential.user;
-        // पुराने डेमो हेल्पर/टीम नाम Firebase से भी हटाएँ।
-        window.state.helpers = [];
-        localStorage.setItem("yogesh_srv_helpers_v1", "[]");
-        await remove(helpersRef);
         // Initialize shared public data on first login if it has not been created yet.
         const snap = await get(publicRef);
         if (!snap.exists()) await set(publicRef, {
@@ -2247,8 +2270,9 @@
           businessAddress: window.state.businessAddress || "बास नरबद, नारायणपुर",
           gallery: window.state.gallery || []
         });
-        const helperSnap = await get(helpersRef);
-        if (!helperSnap.exists()) await set(helpersRef, window.state.helpers);
+        else if (!Array.isArray(snap.val()?.helpers)) {
+          await update(publicRef, { helpers: window.state.helpers || [] });
+        }
       },
       savePublic: async () => {
         if (!adminUser || window.__cloudApplying) return;
@@ -2281,8 +2305,7 @@
       },
       saveHelpers: async () => {
         if (!adminUser || adminUser.uid !== ADMIN_UID) return;
-        try { await set(helpersRef, window.state.helpers); }
-        catch (e) { console.error(e); window.showToast?.("हेल्पर Cloud में सेव नहीं हुए"); }
+        await window.firebaseSync.savePublic();
       },
       saveBookings: async list => {
         if (!adminUser) return;
@@ -2321,7 +2344,14 @@
         if (!adminUser || adminUser.uid !== ADMIN_UID) throw new Error("Admin only");
         await deleteObject(storageRef(storage, path));
       },
-      logout: () => signOut(auth)
+      logout: async () => {
+        // Sign out at Firebase first, then immediately clear all admin-only client state.
+        await signOut(auth);
+        adminUser = null;
+        clearAdminOnlyState();
+        closeModal();
+        closeAdminLogin();
+      }
     };
 
     // Sync ordinary localStorage updates (phone, rates, helpers) after this module loads.
