@@ -1076,8 +1076,12 @@
       <div id="panel-admin" class="panel-section">
         <div class="admin-booking-toolbar">
           <div><strong>📥 ग्राहक की सभी बुकिंग</strong><br><small style="color:var(--muted)">यह सूची केवल एडमिन लॉगिन के बाद दिखाई देती है।</small></div>
-          <div><span>कुल बुकिंग</span><span id="adminBookingCount" class="admin-booking-count">0</span>
-            <button type="button" class="btn btn-primary btn-sm" style="margin-left:8px" onclick="refreshAdminBookings()">↻ बुकिंग रिफ्रेश करें</button>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span>कुल बुकिंग</span><span id="adminBookingCount" class="admin-booking-count">0</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="setBookingView('all')">सभी बुकिंग</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="setBookingView('active')">नई / जारी</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="setBookingView('completed')">✅ पूरी हुई बुकिंग</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="refreshAdminBookings()">↻ रिफ्रेश</button>
           </div>
         </div>
         <div style="overflow-x:auto;">
@@ -1765,48 +1769,75 @@
       showToast("मेंबर हटा दिया गया");
     }
 
+    let adminBookingView = "all";
+    function isBookingCompleted(b) {
+      return ["काम पूरा हुआ ✅", "पूरा हुआ", "काम पूरा हुआ"].includes(String(b.status || ""));
+    }
+    function setBookingView(view) {
+      adminBookingView = ["all", "active", "completed"].includes(view) ? view : "all";
+      renderAdminBookings();
+    }
+    function completeBooking(idx, completed) {
+      const booking = state.bookings[idx];
+      if (!booking) return;
+      booking.status = completed ? "काम पूरा हुआ ✅" :
+        (booking.assignedHelper ? "हेल्पर को सौंपा गया" : "नई बुकिंग");
+      booking.completedAt = completed ? new Date().toISOString() : null;
+      localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(state.bookings));
+      if (window.firebaseSync && window.firebaseSync.isAdmin()) {
+        window.firebaseSync.saveBookings(state.bookings);
+      }
+      renderAdminBookings();
+      showToast(completed ? "बुकिंग पूरी हुई — Cloud में सेव हो रही है" : "बुकिंग फिर से जारी कर दी गई");
+    }
+
     function renderAdminBookings() {
       const tbody = document.getElementById("adminBookingsBody");
-      const total = Array.isArray(state.bookings) ? state.bookings.length : 0;
+      const all = Array.isArray(state.bookings) ? state.bookings : [];
+      const total = all.length;
       const countPanel = document.getElementById("adminBookingCount");
       const countNav = document.getElementById("navBookingCount");
       if (countPanel) countPanel.textContent = total;
       if (countNav) countNav.textContent = total;
-      if (!state.bookings.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">अभी कोई बुकिंग सेव नहीं है</td></tr>`;
+      const visible = all.map((b, i) => ({b, i})).filter(({b}) =>
+        adminBookingView === "completed" ? isBookingCompleted(b) :
+        adminBookingView === "active" ? !isBookingCompleted(b) : true
+      );
+      if (!visible.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">${adminBookingView === "completed" ? "अभी कोई पूरी हुई बुकिंग नहीं है" : "अभी कोई बुकिंग सेव नहीं है"}</td></tr>`;
         return;
       }
       const helperOpts = `<option value="">-- हेल्पर चुनें --</option>` + state.helpers.map(h =>
         `<option value="${escapeAttr(h.name)}">${escapeHTML(h.name)} (${escapeHTML(h.role)})</option>`
       ).join("");
 
-      tbody.innerHTML = state.bookings.map((b, i) => {
-        const stCls = b.status === "पूरा हुआ" ? "st-done" : (b.status === "हेल्पर को सौंपा गया" ? "st-assigned" : "st-new");
+      tbody.innerHTML = visible.map(({b, i}) => {
+        const done = isBookingCompleted(b);
+        const stCls = done ? "st-done" : (b.status === "हेल्पर को सौंपा गया" ? "st-assigned" : "st-new");
         return `
           <tr>
             <td><strong>${escapeHTML(b.name)}</strong><br><small>${escapeHTML(b.phone)}</small><br><small style="color:var(--muted);">${escapeHTML(b.createdAt || "")}</small></td>
             <td><strong>${escapeHTML(b.category)}</strong><br><small>${escapeHTML(b.address)}</small></td>
             <td><small><strong>समय:</strong> ${escapeHTML(b.time)}</small><br><small>${escapeHTML(b.details || "-")}</small></td>
             <td>
-              <select onchange="assignHelper(${i}, this.value)">
-                ${helperOpts.replace(`value="${escapeAttr(b.assignedHelper)}"`, `value="${escapeAttr(b.assignedHelper)}" selected`)}
+              <select ${done ? "disabled" : ""} onchange="assignHelper(${i}, this.value)">
+                ${helperOpts.replace(`value="${escapeAttr(b.assignedHelper || "")}"`, `value="${escapeAttr(b.assignedHelper || "")}" selected`)}
               </select>
             </td>
             <td>
-              <span class="status-badge ${stCls}" style="margin-bottom:4px;">${escapeHTML(b.status)}</span>
-              <select onchange="updateBookingStatus(${i}, this.value)">
-                <option value="नई बुकिंग" ${b.status === "नई बुकिंग" ? "selected" : ""}>नई बुकिंग</option>
-                <option value="हेल्पर को सौंपा गया" ${b.status === "हेल्पर को सौंपा गया" ? "selected" : ""}>हेल्पर को सौंपा गया</option>
-                <option value="पूरा हुआ" ${b.status === "पूरा हुआ" ? "selected" : ""}>पूरा हुआ</option>
-              </select>
+              <span class="status-badge ${stCls}" style="margin-bottom:6px;">${escapeHTML(done ? "काम पूरा हुआ ✅" : (b.status || "नई बुकिंग"))}</span><br>
+              ${done
+                ? `<button type="button" class="btn btn-outline btn-sm" onclick="completeBooking(${i}, false)">↩️ वापस जारी करें</button>`
+                : `<button type="button" class="btn btn-primary btn-sm" onclick="completeBooking(${i}, true)">✅ बुकिंग पूरी करें</button>`}
             </td>
-            <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteBooking(${i})">हटाएं</button></td>
+            <td>${done ? `<small style="color:#15803d;font-weight:700;">रिकॉर्ड सुरक्षित</small>` : `<button type="button" class="btn btn-danger btn-sm" onclick="deleteBooking(${i})">हटाएं</button>`}</td>
           </tr>
         `;
       }).join("");
     }
 
     function assignHelper(idx, helperName) {
+      if (!state.bookings[idx] || isBookingCompleted(state.bookings[idx])) return;
       state.bookings[idx].assignedHelper = helperName;
       if (helperName && state.bookings[idx].status === "नई बुकिंग") {
         state.bookings[idx].status = "हेल्पर को सौंपा गया";
@@ -1818,6 +1849,7 @@
     }
 
     function updateBookingStatus(idx, st) {
+      if (!state.bookings[idx]) return;
       state.bookings[idx].status = st;
       localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(state.bookings));
       if (window.firebaseSync && window.firebaseSync.isAdmin()) window.firebaseSync.saveBookings(state.bookings);
@@ -1826,6 +1858,11 @@
     }
 
     function deleteBooking(idx) {
+      if (!state.bookings[idx]) return;
+      if (isBookingCompleted(state.bookings[idx])) {
+        showToast("पूरी हुई बुकिंग का रिकॉर्ड सुरक्षित है; इसे हटाया नहीं जा सकता");
+        return;
+      }
       state.bookings.splice(idx, 1);
       localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(state.bookings));
       if (window.firebaseSync && window.firebaseSync.isAdmin()) window.firebaseSync.saveBookings(state.bookings);
@@ -2091,7 +2128,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, push, onValue, get, remove, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, set, push, onValue, get, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
@@ -2136,10 +2173,12 @@
 
       if (window.state) {
         window.state.bookings = [];
+        window.state.helpers = [];
       }
 
       window.__cloudApplying = true;
       localStorage.removeItem("yogesh_srv_bookings_v1");
+      localStorage.setItem("yogesh_srv_helpers_v1", "[]");
       window.__cloudApplying = false;
 
       window.renderAdminBookings?.();
@@ -2163,11 +2202,9 @@
         window.state.rates = data.rates;
         localStorage.setItem("yogesh_srv_rates_v1", JSON.stringify(data.rates));
       }
-      // टीम सार्वजनिक जानकारी है; Firebase से सेव टीम सूची वापस दिखाएँ।
-      if (Array.isArray(data.helpers)) {
-        window.state.helpers = data.helpers;
-        localStorage.setItem("yogesh_srv_helpers_v1", JSON.stringify(data.helpers));
-      }
+      // पुराने डेमो टीम नाम लोड न करें; नई टीम एडमिन खुद जोड़ेगा।
+      window.state.helpers = [];
+      localStorage.setItem("yogesh_srv_helpers_v1", "[]");
       if (typeof data.photo === "string") {
         window.state.photo = data.photo;
         if (data.photo) document.getElementById("profilePhotoImg").src = data.photo;
@@ -2220,6 +2257,17 @@
         return;
       }
 
+      if (!stopHelpersListener) {
+        stopHelpersListener = onValue(helpersRef, snapshot => {
+          window.state.helpers = [];
+          window.__cloudApplying = true;
+          localStorage.setItem("yogesh_srv_helpers_v1", "[]");
+          window.__cloudApplying = false;
+          window.renderPublicTeam?.();
+          window.renderHelpersTable?.();
+          window.renderAdminBookings?.();
+        }, error => console.error("Firebase private helpers read failed:", error));
+      }
       if (!stopBookingsListener) {
         stopBookingsListener = onValue(bookingsRef, snapshot => {
           const value = snapshot.val() || {};
@@ -2257,6 +2305,10 @@
           throw new Error("यह ईमेल एडमिन अकाउंट नहीं है।");
         }
         adminUser = credential.user;
+        // पुराने डेमो हेल्पर/टीम नाम Firebase से भी हटाएँ।
+        window.state.helpers = [];
+        localStorage.setItem("yogesh_srv_helpers_v1", "[]");
+        await remove(helpersRef);
         // Initialize shared public data on first login if it has not been created yet.
         const snap = await get(publicRef);
         if (!snap.exists()) await set(publicRef, {
@@ -2270,9 +2322,8 @@
           businessAddress: window.state.businessAddress || "बास नरबद, नारायणपुर",
           gallery: window.state.gallery || []
         });
-        else if (!Array.isArray(snap.val()?.helpers)) {
-          await update(publicRef, { helpers: window.state.helpers || [] });
-        }
+        const helperSnap = await get(helpersRef);
+        if (!helperSnap.exists()) await set(helpersRef, window.state.helpers);
       },
       savePublic: async () => {
         if (!adminUser || window.__cloudApplying) return;
@@ -2305,7 +2356,8 @@
       },
       saveHelpers: async () => {
         if (!adminUser || adminUser.uid !== ADMIN_UID) return;
-        await window.firebaseSync.savePublic();
+        try { await set(helpersRef, window.state.helpers); }
+        catch (e) { console.error(e); window.showToast?.("हेल्पर Cloud में सेव नहीं हुए"); }
       },
       saveBookings: async list => {
         if (!adminUser) return;
