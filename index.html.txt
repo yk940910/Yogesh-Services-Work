@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>योगेश इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग सेवाएं | बास नरबद व नारायणपुर</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0c2340;
+      --navy-2: #153966;
+      --saffron: #ea580c;
+      --saffron-dark: #c2410c;
+      --gold: #eab308;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --shadow: 0 10px 25px -5px rgba(12, 35, 64, 0.12), 0 4px 10px -6px rgba(12, 35, 64, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12, 35, 64, 0.97);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 3px solid var(--saffron);
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--saffron), var(--gold));
+      color: #0c2340;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    nav a, .nav-btn {
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    nav a:hover, .nav-btn:hover {
+      background: var(--saffron);
+      border-color: var(--saffron);
+      color: #fff;
+    }
+
+    .nav-btn.admin-btn {
+      background: #1d4ed8;
+      border-color: #60a5fa;
+    }
+
+    .nav-btn.call-pill {
+      background: var(--saffron);
+      border-color: #fdba74;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #091a30 0%, #153966 58%, #1e4d8c 100%);
+      color: #fff;
+      padding: 36px 16px 46px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(234, 88, 12, 0.25);
+      border: 1px solid #fb923c;
+      color: #fed7aa;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.6vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .hero p.lead {
+      font-size: 1rem;
+      color: #e2e8f0;
+      margin-bottom: 18px;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .hl-chip {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--saffron);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--saffron-dark);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background: #15803d;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-2);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy);
+      background: #f8fafc;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.83rem;
+      border-radius: 8px;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    /* Profile Card */
+    .profile-card {
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border-top: 5px solid var(--gold);
+    }
+
+    .avatar-ring {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--gold), var(--saffron), var(--navy));
+      box-shadow: 0 8px 20px rgba(12, 35, 64, 0.22);
+      position: relative;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 50%;
+      background: #e2e8f0;
+      display: block;
+    }
+
+    .verified-pill {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .profile-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .profile-role {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .skill-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .skill-badges span {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .sec-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy);
+      position: relative;
+      padding-bottom: 6px;
+    }
+
+    .sec-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 58px;
+      height: 4px;
+      background: var(--saffron);
+      border-radius: 2px;
+    }
+
+    .sec-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Services Tabs & Cards */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .service-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .service-box h3 {
+      font-size: 1.18rem;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .rate-list-mini {
+      list-style: none;
+      margin: 8px 0 12px;
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+
+    .rate-list-mini li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.9rem;
+    }
+
+    .price-pill {
+      background: #fff7ed;
+      color: var(--saffron-dark);
+      border: 1px solid #fdba74;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    /* Calculator & Booking Split */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .calc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+    }
+
+    .calc-item label.item-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .qty-input {
+      width: 64px;
+      padding: 5px 7px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-family: inherit;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .calc-total-box {
+      margin-top: 14px;
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .calc-total-box .amt {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* Form Elements */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--saffron);
+    }
+
+    .quick-villages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .village-chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .village-chip:hover {
+      background: var(--saffron);
+      color: #fff;
+      border-color: var(--saffron);
+    }
+
+    /* Receipt Box */
+    .receipt-box {
+      margin-top: 16px;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 14px;
+      display: none;
+    }
+
+    .receipt-box.show {
+      display: block;
+    }
+
+    .receipt-pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: #14532d;
+      margin-bottom: 10px;
+    }
+
+    /* Team / Helpers Grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .member-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .st-active { background: var(--green-bg); color: var(--green); }
+    .st-offline { background: #e2e8f0; color: #334155; }
+    .st-assigned { background: var(--amber-bg); color: var(--amber); }
+    .st-done { background: var(--green-bg); color: var(--green); }
+    .st-new { background: #dbeafe; color: #1d4ed8; }
+
+    /* Modal / Panels */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h2 {
+      font-size: 1.25rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .close-x {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .panel-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .panel-tab {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .panel-tab.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .panel-section {
+      display: none;
+    }
+
+    .panel-section.active {
+      display: block;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    code.source-box {
+      display: block;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.78rem;
+      max-height: 340px;
+      overflow: auto;
+      white-space: pre;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 24px 16px;
+      margin-top: 30px;
+      border-top: 4px solid var(--saffron);
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 300;
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border-left: 4px solid var(--gold);
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .two-col {
+        grid-template-columns: 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <span class="brand-badge">8+ वर्ष अनुभव</span>
+        <span>योगेश सर्विस | इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग</span>
+      </div>
+      <nav>
+        <a href="#services">सेवाएं व रेट</a>
+        <a href="#booking">खर्च कैलकुलेटर व बुकिंग</a>
+        <a href="#team">टीम व हेल्पर</a>
+        <button class="nav-btn" onclick="openPanel('price')">रेट लिस्ट एडिट करें</button>
+        <button class="nav-btn admin-btn" onclick="openPanel('admin')">एडमिन व हेल्पर पैनल</button>
+        <button class="nav-btn call-pill" onclick="openPhoneModal()">नंबर सेट करें</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag">मोहल्ला नरगड़ी, वार्ड नं. 5, बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर (कोटपूतली-बहरोड़), पिन 301024</span>
+        <h1>योगेश इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग सेवाएं</h1>
+        <p class="lead">
+          घरेलू वायरिंग, एमसीबी/पैनल, इन्वर्टर व बैटरी सर्विसिंग, नल/टंकी/मोटर/पाइपलाइन प्लंबिंग और आर्क वेल्डिंग (गेट, ग्रिल, टिन शेड व लोहे के काम) के लिए भरोसेमंद, साफ और टिकाऊ सेवा।
+        </p>
+        <div class="hero-highlights">
+          <div class="hl-chip">⚡ इलेक्ट्रिकल कार्य</div>
+          <div class="hl-chip">🚰 प्लंबिंग व मोटर</div>
+          <div class="hl-chip">🔥 300A आर्क वेल्डिंग</div>
+          <div class="hl-chip">📍 बास नरबद व आसपास</div>
+        </div>
+        <div class="btn-row">
+          <a href="#booking" class="btn btn-primary">अभी ऑनलाइन बुकिंग करें</a>
+          <a id="heroCallLink" href="tel:+919999999999" class="btn btn-outline">📞 कॉल करें (<span id="displayPhoneText">+91 9999999999</span>)</a>
+          <a id="heroWaLink" href="https://wa.me/919999999999" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp बुकिंग</a>
+        </div>
+      </div>
+
+      <!-- Proprietor Profile Card -->
+      <div class="profile-card">
+        <div class="avatar-ring">
+          <img id="profilePhotoImg" src="assets/profile.png" alt="योगेश कुमार सैनी प्रोफाइल फोटो" onerror="this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 200 200%22><rect fill=%22%23153966%22 width=%22200%22 height=%22200%22/><circle cx=%22100%22 cy=%2276%22 r=%2236%22 fill=%22%23eab308%22/><path d=%22M36 175c0-35 29-56 64-56s64 21 64 56%22 fill=%22%23ea580c%22/></svg>')" />
+        </div>
+        <span class="verified-pill">मुख्य एडमिन व प्रोप्राइटर • 8+ वर्ष अनुभव</span>
+        <div class="profile-name">योगेश कुमार सैनी</div>
+        <div class="profile-role">इलेक्ट्रीशियन, प्लंबर एवं आर्क वेल्डर</div>
+        <div class="skill-badges">
+          <span>वायरिंग व इन्वर्टर</span>
+          <span>नल व टंकी</span>
+          <span>आर्क वेल्डिंग</span>
+        </div>
+        <input type="file" id="photoFileInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-navy btn-sm" onclick="document.getElementById('photoFileInput').click()">📷 फ़ोटो बदलें / अपलोड करें</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetPhoto()">रीसेट</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Live Price List -->
+  <section id="services">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">हमारी सेवाएं व रेट लिस्ट</h2>
+          <p class="sec-sub">आप "रेट लिस्ट एडिट करें" से किसी भी काम का रेट, नाम या इकाई अपने हिसाब से बदल सकते हैं।</p>
+        </div>
+        <button class="btn btn-navy btn-sm" onclick="openPanel('price')">✏️ रेट लिस्ट एडिट करें</button>
+      </div>
+
+      <div class="filter-tabs" id="categoryTabs">
+        <button class="tab-btn active" data-cat="all" onclick="setCategory('all')">सभी सेवाएं</button>
+        <button class="tab-btn" data-cat="electrical" onclick="setCategory('electrical')">⚡ इलेक्ट्रिकल</button>
+        <button class="tab-btn" data-cat="plumbing" onclick="setCategory('plumbing')">🚰 प्लंबिंग</button>
+        <button class="tab-btn" data-cat="welding" onclick="setCategory('welding')">🔥 वेल्डिंग</button>
+      </div>
+
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Estimate Calculator & Booking Form -->
+  <section id="booking">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">अनुमानित खर्च कैलकुलेटर व ऑनलाइन बुकिंग</h2>
+          <p class="sec-sub">काम चुनें, मात्रा डालें और बुकिंग रसीद बनाकर सीधे WhatsApp पर भेजें।</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- Calculator -->
+        <div class="card">
+          <h3 style="color:var(--navy); font-weight:800; margin-bottom:10px;">🧮 अनुमानित खर्च कैलकुलेटर</h3>
+          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
+            नोट: यह लेबर/सर्विस का शुरुआती अनुमान है; अतिरिक्त सामान या विशेष साइट स्थिति के अनुसार अंतिम दर तय हो सकती है।
+          </p>
+          <div id="calculatorItems"></div>
+          <div class="calc-total-box">
+            <div>
+              <div style="font-size:0.82rem; opacity:0.85;">अनुमानित कुल राशि</div>
+              <div id="calcSummaryText" style="font-size:0.82rem; color:#cbd5e1;">0 आइटम चुने गए</div>
+            </div>
+            <div class="amt">₹<span id="calcTotalAmount">0</span></div>
+          </div>
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="applyEstimateToForm()">बुकिंग फ़ॉर्म में जोड़ें</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="clearCalculator()">साफ़ करें</button>
+          </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="card">
+          <h3 style="color:var(--navy); font-weight:800; margin-bottom:10px;">📝 काम की बुकिंग करें</h3>
+          <form id="bookingForm" onsubmit="submitBooking(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="custName">आपका नाम *</label>
+                <input type="text" id="custName" required placeholder="जैसे: रमेश कुमार" />
+              </div>
+              <div class="form-group">
+                <label for="custPhone">मोबाइल नंबर *</label>
+                <input type="tel" id="custPhone" required placeholder="10 अंकों का नंबर" />
+              </div>
+              <div class="form-group">
+                <label for="workCategory">काम का प्रकार *</label>
+                <select id="workCategory" required>
+                  <option value="इलेक्ट्रिकल कार्य">इलेक्ट्रिकल कार्य</option>
+                  <option value="प्लंबिंग कार्य">प्लंबिंग कार्य</option>
+                  <option value="वेल्डिंग व फेब्रिकेशन">वेल्डिंग व फेब्रिकेशन</option>
+                  <option value="संयुक्त / अन्य कार्य">संयुक्त / अन्य कार्य</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="preferredTime">पसंदीदा समय</label>
+                <select id="preferredTime">
+                  <option value="जितनी जल्दी हो सके (तुरंत)">जितनी जल्दी हो सके (तुरंत)</option>
+                  <option value="सुबह (8 AM - 12 PM)">सुबह (8 AM - 12 PM)</option>
+                  <option value="दोपहर (12 PM - 4 PM)">दोपहर (12 PM - 4 PM)</option>
+                  <option value="शाम (4 PM - 8 PM)">शाम (4 PM - 8 PM)</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="custAddress">गांव / मोहल्ला व पूरा पता *</label>
+                <input type="text" id="custAddress" required placeholder="जैसे: बास नरबद, वार्ड 5, नारायणपुर" />
+                <div class="quick-villages">
+                  <span class="village-chip" onclick="setVillage('बास नरबद')">बास नरबद</span>
+                  <span class="village-chip" onclick="setVillage('पृथ्वीपुरा')">पृथ्वीपुरा</span>
+                  <span class="village-chip" onclick="setVillage('चतरपुरा')">चतरपुरा</span>
+                  <span class="village-chip" onclick="setVillage('नारायणपुर')">नारायणपुर</span>
+                  <span class="village-chip" onclick="setVillage('कोटपूतली-बहरोड़')">कोटपूतली-बहरोड़</span>
+                </div>
+              </div>
+              <div class="form-group full">
+                <label for="workDetails">काम का विवरण व अनुमानित खर्च</label>
+                <textarea id="workDetails" rows="3" placeholder="काम की समस्या या जानकारी लिखें..."></textarea>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary">बुकिंग रसीद बनाएं व सेव करें</button>
+              <button type="button" class="btn btn-whatsapp" onclick="sendFormDirectToWhatsApp()">सीधे WhatsApp भेजें</button>
+            </div>
+          </form>
+
+          <div id="receiptBox" class="receipt-box">
+            <div style="font-weight:800; color:#166534; margin-bottom:6px;">✅ बुकिंग रसीद तैयार है</div>
+            <pre id="receiptText" class="receipt-pre"></pre>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a id="receiptWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">WhatsApp पर भेजें</a>
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyReceipt()">रसीद कॉपी करें</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team & Helpers Section -->
+  <section id="team">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">हमारी टीम व हेल्पर</h2>
+          <p class="sec-sub">मुख्य एडमिन योगेश कुमार सैनी के साथ जुड़े हुए हेल्पर और टीम सदस्य।</p>
+        </div>
+        <button class="btn btn-navy btn-sm" onclick="openPanel('admin')">👥 हेल्पर जोड़ें / मैनेज करें</button>
+      </div>
+      <div class="team-grid" id="publicTeamGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p style="font-weight:700; color:#fff; margin-bottom:4px;">योगेश इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग सेवाएं</p>
+      <p>मोहल्ला नरगड़ी, वार्ड नं. 5, बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर, जिला कोटपूतली-बहरोड़, राजस्थान - 301024</p>
+      <p style="margin-top:6px; font-size:0.82rem; color:#94a3b8;">© 2026 योगेश सर्विसेज • मुख्य एडमिन व सर्वर कंट्रोल: योगेश कुमार सैनी</p>
+    </div>
+  </footer>
+
+  <!-- Main Admin / Price / Code Modal -->
+  <div id="mainModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modalTitle">कंट्रोल पैनल</h2>
+        <button class="close-x" onclick="closeModal()">✕</button>
+      </div>
+
+      <div class="panel-tabs">
+        <button class="panel-tab active" data-tab="price" onclick="switchPanelTab('price')">💰 रेट लिस्ट एडिट</button>
+        <button class="panel-tab" data-tab="admin" onclick="switchPanelTab('admin')">🛡️ एडमिन व बुकिंग</button>
+        <button class="panel-tab" data-tab="helpers" onclick="switchPanelTab('helpers')">👷 हेल्पर / मेंबर</button>
+        <button class="panel-tab" data-tab="server" onclick="switchPanelTab('server')">💾 सर्वर बैकअप व कोड</button>
+      </div>
+
+      <!-- Tab 1: Price List Editor -->
+      <div id="panel-price" class="panel-section active">
+        <div class="card" style="background:#f8fafc; margin-bottom:14px;">
+          <h4 style="color:var(--navy); font-weight:800; margin-bottom:8px;">+ नया काम / रेट जोड़ें</h4>
+          <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+            <select id="newRateCat">
+              <option value="electrical">इलेक्ट्रिकल</option>
+              <option value="plumbing">प्लंबिंग</option>
+              <option value="welding">वेल्डिंग</option>
+            </select>
+            <input type="text" id="newRateName" placeholder="काम का नाम" />
+            <input type="number" id="newRatePrice" placeholder="रेट (₹)" min="0" />
+            <input type="text" id="newRateUnit" placeholder="इकाई (जैसे: विज़िट, फ़ीट)" />
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="addRateItem()">सूची में जोड़ें</button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>श्रेणी</th>
+                <th>काम का नाम</th>
+                <th>रेट (₹)</th>
+                <th>इकाई</th>
+                <th>हटाएं</th>
+              </tr>
+            </thead>
+            <tbody id="editRateTableBody"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-whatsapp" onclick="saveRateChanges()">सभी रेट सेव करें</button>
+          <button type="button" class="btn btn-outline" onclick="resetDefaultRates()">डिफ़ॉल्ट रेट रीसेट करें</button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Admin & Bookings -->
+      <div id="panel-admin" class="panel-section">
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;">
+          <strong>मुख्य एडमिन:</strong> योगेश कुमार सैनी | यहाँ आने वाली बुकिंग देखें, हेल्पर असाइन करें और स्थिति अपडेट करें।
+        </p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>ग्राहक व फोन</th>
+                <th>काम व पता</th>
+                <th>समय व विवरण</th>
+                <th>हेल्पर असाइन</th>
+                <th>स्थिति</th>
+                <th>हटाएं</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Helpers / Members -->
+      <div id="panel-helpers" class="panel-section">
+        <div class="card" style="background:#f8fafc; margin-bottom:14px;">
+          <h4 style="color:var(--navy); font-weight:800; margin-bottom:8px;">+ नया हेल्पर / टीम मेंबर जोड़ें</h4>
+          <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
+            <input type="text" id="helperName" placeholder="हेल्पर का नाम *" />
+            <input type="tel" id="helperPhone" placeholder="मोबाइल नंबर *" />
+            <select id="helperRole">
+              <option value="इलेक्ट्रिकल हेल्पर">इलेक्ट्रिकल हेल्पर</option>
+              <option value="प्लंबिंग हेल्पर">प्लंबिंग हेल्पर</option>
+              <option value="वेल्डिंग हेल्पर">वेल्डिंग हेल्पर</option>
+              <option value="फील्ड कोऑर्डिनेटर">फील्ड कोऑर्डिनेटर</option>
+            </select>
+            <select id="helperStatus">
+              <option value="सक्रिय (उपलब्ध)">सक्रिय (उपलब्ध)</option>
+              <option value="ऑफलाइन">ऑफलाइन</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="addHelper()">मेंबर जोड़ें</button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>नाम</th>
+                <th>मोबाइल</th>
+                <th>भूमिका</th>
+                <th>स्थिति</th>
+                <th>हटाएं</th>
+              </tr>
+            </thead>
+            <tbody id="helpersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 4: Server Backup & Source Code -->
+      <div id="panel-server" class="panel-section">
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;">
+          अपना डेटा JSON बैकअप के रूप में डाउनलोड/इम्पोर्ट करें या अपनी पूरी <code>index.html</code> कोडिंग कॉपी/डाउनलोड करें।
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <button type="button" class="btn btn-navy btn-sm" onclick="exportBackupJSON()">⬇️ डेटा बैकअप (JSON) डाउनलोड</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('importJsonInput').click()">⬆️ JSON बैकअप रिस्टोर</button>
+          <input type="file" id="importJsonInput" accept="application/json" style="display:none;" onchange="importBackupJSON(event)" />
+          <button type="button" class="btn btn-primary btn-sm" onclick="copySourceCode()">📋 index.html कोड कॉपी करें</button>
+          <button type="button" class="btn btn-whatsapp btn-sm" onclick="downloadSourceHTML()">💾 index.html डाउनलोड करें</button>
+        </div>
+        <code id="sourceCodeViewer" class="source-box"></code>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phone Number Modal -->
+  <div id="phoneModal" class="modal-backdrop" onclick="if(event.target===this) closePhoneModal()">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-head">
+        <h2>अपना मोबाइल / WhatsApp नंबर सेट करें</h2>
+        <button class="close-x" onclick="closePhoneModal()">✕</button>
+      </div>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;">
+        यहाँ अपना 10 अंकों का चालू नंबर डालें (बिना 0 या +91 के)। वेबसाइट के सभी कॉल और WhatsApp बटन तुरंत अपडेट हो जाएंगे।
+      </p>
+      <div class="form-group">
+        <label for="adminPhoneInput">10 अंकों का मोबाइल नंबर</label>
+        <input type="tel" id="adminPhoneInput" maxlength="12" placeholder="जैसे: 9829000000" />
+      </div>
+      <button type="button" class="btn btn-primary" onclick="savePhoneNumber()">नंबर सेव करें</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEYS = {
+      phone: "yogesh_srv_phone_v1",
+      photo: "yogesh_srv_photo_v1",
+      rates: "yogesh_srv_rates_v1",
+      helpers: "yogesh_srv_helpers_v1",
+      bookings: "yogesh_srv_bookings_v1"
+    };
+
+    const DEFAULT_RATES = [
+      { id: "e1", cat: "electrical", name: "सामान्य घरेलू फॉल्ट / विज़िट जांच", price: 150, unit: "विज़िट" },
+      { id: "e2", cat: "electrical", name: "स्विच बोर्ड / सॉकेट / फैन फिटिंग", price: 120, unit: "पॉइंट" },
+      { id: "e3", cat: "electrical", name: "इन्वर्टर व बैटरी कनेक्शन / सर्विस", price: 250, unit: "सेट" },
+      { id: "e4", cat: "electrical", name: "MCB बॉक्स / डिस्ट्रीब्यूशन पैनल कार्य", price: 350, unit: "बॉक्स" },
+      { id: "p1", cat: "plumbing", name: "नल / टैप / वॉश बेसिन फिटिंग या मरम्मत", price: 150, unit: "पॉइंट" },
+      { id: "p2", cat: "plumbing", name: "छत की पानी टंकी फिटिंग / फ्लोट वॉल्व", price: 400, unit: "टंकी" },
+      { id: "p3", cat: "plumbing", name: "पानी की मोटर / समर्सिबल लाइन कनेक्शन", price: 350, unit: "कार्य" },
+      { id: "p4", cat: "plumbing", name: "पाइपलाइन लीकेज सुधार", price: 200, unit: "जगह" },
+      { id: "w1", cat: "welding", name: "आर्क वेल्डिंग टांका / जॉइंट मरम्मत", price: 100, unit: "जॉइंट" },
+      { id: "w2", cat: "welding", name: "गेट / ग्रिल / कूलर स्टैंड वेल्डिंग", price: 250, unit: "कार्य" },
+      { id: "w3", cat: "welding", name: "टिन शेड / लोहे का फ्रेम कार्य", price: 30, unit: "वर्ग फ़ीट" }
+    ];
+
+    const DEFAULT_HELPERS = [
+      { id: "h1", name: "विकास सैनी", phone: "9800000001", role: "इलेक्ट्रिकल हेल्पर", status: "सक्रिय (उपलब्ध)" },
+      { id: "h2", name: "दीपक शर्मा", phone: "9800000002", role: "प्लंबिंग हेल्पर", status: "सक्रिय (उपलब्ध)" },
+      { id: "h3", name: "राहुल यादव", phone: "9800000003", role: "वेल्डिंग हेल्पर", status: "सक्रिय (उपलब्ध)" }
+    ];
+
+    let state = {
+      phone: localStorage.getItem(STORAGE_KEYS.phone) || "9999999999",
+      photo: localStorage.getItem(STORAGE_KEYS.photo) || "",
+      rates: loadJSON(STORAGE_KEYS.rates, DEFAULT_RATES),
+      helpers: loadJSON(STORAGE_KEYS.helpers, DEFAULT_HELPERS),
+      bookings: loadJSON(STORAGE_KEYS.bookings, []),
+      activeCat: "all"
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+      } catch {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function cleanPhone(num) {
+      const digits = String(num || "").replace(/\D/g, "");
+      if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+      return digits || "9999999999";
+    }
+
+    function applyPhoneUI() {
+      const p = cleanPhone(state.phone);
+      state.phone = p;
+      document.getElementById("displayPhoneText").textContent = "+91 " + p;
+      document.getElementById("heroCallLink").href = "tel:+91" + p;
+      document.getElementById("heroWaLink").href = "https://wa.me/91" + p;
+      document.getElementById("adminPhoneInput").value = p;
+    }
+
+    function openPhoneModal() {
+      document.getElementById("adminPhoneInput").value = state.phone;
+      document.getElementById("phoneModal").classList.add("open");
+    }
+
+    function closePhoneModal() {
+      document.getElementById("phoneModal").classList.remove("open");
+    }
+
+    function savePhoneNumber() {
+      const val = cleanPhone(document.getElementById("adminPhoneInput").value);
+      if (val.length < 10) {
+        showToast("कृपया सही 10 अंकों का मोबाइल नंबर डालें");
+        return;
+      }
+      state.phone = val;
+      localStorage.setItem(STORAGE_KEYS.phone, val);
+      applyPhoneUI();
+      closePhoneModal();
+      showToast("मोबाइल व WhatsApp नंबर अपडेट हो गया");
+    }
+
+    function applyPhotoUI() {
+      const img = document.getElementById("profilePhotoImg");
+      if (state.photo) {
+        img.src = state.photo;
+      }
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const image = new Image();
+        image.onload = function () {
+          const canvas = document.createElement("canvas");
+          const maxSide = 480;
+          let w = image.width;
+          let h = image.height;
+          if (w > h && w > maxSide) {
+            h = Math.round((h * maxSide) / w);
+            w = maxSide;
+          } else if (h >= w && h > maxSide) {
+            w = Math.round((w * maxSide) / h);
+            h = maxSide;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(image, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+          try {
+            localStorage.setItem(STORAGE_KEYS.photo, dataUrl);
+            state.photo = dataUrl;
+            document.getElementById("profilePhotoImg").src = dataUrl;
+            showToast("प्रोफाइल फ़ोटो सेट और सेव हो गई");
+          } catch {
+            document.getElementById("profilePhotoImg").src = dataUrl;
+            showToast("फ़ोटो सेट हो गई (ब्राउज़र स्टोरेज सीमा के कारण अस्थायी)");
+          }
+        };
+        image.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetPhoto() {
+      localStorage.removeItem(STORAGE_KEYS.photo);
+      state.photo = "";
+      document.getElementById("profilePhotoImg").src = "assets/profile.png";
+      showToast("डिफ़ॉल्ट फ़ोटो रीसेट कर दी गई");
+    }
+
+    function catLabel(cat) {
+      if (cat === "electrical") return "इलेक्ट्रिकल";
+      if (cat === "plumbing") return "प्लंबिंग";
+      if (cat === "welding") return "वेल्डिंग";
+      return cat;
+    }
+
+    function setCategory(cat) {
+      state.activeCat = cat;
+      document.querySelectorAll("#categoryTabs .tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderServicesGrid();
+    }
+
+    function renderServicesGrid() {
+      const grid = document.getElementById("servicesGrid");
+      const cats = state.activeCat === "all" ? ["electrical", "plumbing", "welding"] : [state.activeCat];
+      const meta = {
+        electrical: { title: "⚡ इलेक्ट्रिकल सेवाएं", desc: "वायरिंग, स्विचबोर्ड, इन्वर्टर-बैटरी व MCB कार्य", formVal: "इलेक्ट्रिकल कार्य" },
+        plumbing: { title: "🚰 प्लंबिंग सेवाएं", desc: "नल, छत टंकी, मोटर व पाइपलाइन लीकेज सुधार", formVal: "प्लंबिंग कार्य" },
+        welding: { title: "🔥 आर्क वेल्डिंग व फेब्रिकेशन", desc: "गेट, ग्रिल, टिन शेड व लोहे के काम की वेल्डिंग", formVal: "वेल्डिंग व फेब्रिकेशन" }
+      };
+
+      grid.innerHTML = cats.map(c => {
+        const items = state.rates.filter(r => r.cat === c);
+        const listHtml = items.map(item => `
+          <li>
+            <span>${escapeHTML(item.name)} <small style="color:var(--muted);">(${escapeHTML(item.unit)})</small></span>
+            <span class="price-pill">₹${Number(item.price || 0)}</span>
+          </li>
+        `).join("");
+
+        return `
+          <div class="service-box">
+            <div>
+              <h3>${meta[c].title}</h3>
+              <p style="font-size:0.86rem; color:var(--muted);">${meta[c].desc}</p>
+              <ul class="rate-list-mini">${listHtml || "<li><span>कोई आइटम नहीं</span></li>"}</ul>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="quickBookCategory('${meta[c].formVal}')">
+              ${catLabel(c)} काम बुक करें →
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function quickBookCategory(val) {
+      document.getElementById("workCategory").value = val;
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("custName").focus();
+    }
+
+    function renderCalculator() {
+      const container = document.getElementById("calculatorItems");
+      container.innerHTML = state.rates.map((item, idx) => `
+        <div class="calc-item">
+          <label class="item-title">
+            <input type="checkbox" class="calc-chk" data-idx="${idx}" onchange="recalcEstimate()" />
+            <span>${escapeHTML(item.name)} <strong style="color:var(--saffron-dark);">₹${Number(item.price || 0)}</strong>/${escapeHTML(item.unit)}</span>
+          </label>
+          <input type="number" min="1" value="1" class="qty-input calc-qty" data-idx="${idx}" oninput="recalcEstimate()" />
+        </div>
+      `).join("");
+      recalcEstimate();
+    }
+
+    function recalcEstimate() {
+      let total = 0;
+      let count = 0;
+      const checks = document.querySelectorAll(".calc-chk");
+      checks.forEach(chk => {
+        const idx = Number(chk.dataset.idx);
+        const qtyEl = document.querySelector(`.calc-qty[data-idx="${idx}"]`);
+        const qty = Math.max(1, Number(qtyEl && qtyEl.value ? qtyEl.value : 1));
+        if (chk.checked && state.rates[idx]) {
+          total += Number(state.rates[idx].price || 0) * qty;
+          count += 1;
+        }
+      });
+      document.getElementById("calcTotalAmount").textContent = total.toLocaleString("hi-IN");
+      document.getElementById("calcSummaryText").textContent = count > 0 ? `${count} काम चुने गए` : "0 आइटम चुने गए";
+    }
+
+    function clearCalculator() {
+      document.querySelectorAll(".calc-chk").forEach(c => { c.checked = false; });
+      document.querySelectorAll(".calc-qty").forEach(q => { q.value = 1; });
+      recalcEstimate();
+    }
+
+    function applyEstimateToForm() {
+      const lines = [];
+      let total = 0;
+      document.querySelectorAll(".calc-chk").forEach(chk => {
+        if (!chk.checked) return;
+        const idx = Number(chk.dataset.idx);
+        const qty = Math.max(1, Number(document.querySelector(`.calc-qty[data-idx="${idx}"]`).value || 1));
+        const item = state.rates[idx];
+        if (!item) return;
+        const sub = Number(item.price || 0) * qty;
+        total += sub;
+        lines.push(`• ${item.name} (${qty} ${item.unit}) = ₹${sub}`);
+      });
+      if (!lines.length) {
+        showToast("पहले कम से कम एक काम चुनें");
+        return;
+      }
+      const box = document.getElementById("workDetails");
+      const existing = box.value.trim();
+      const estBlock = `अनुमानित काम:\n${lines.join("\n")}\nअनुमानित कुल राशि: ₹${total}`;
+      box.value = existing ? `${existing}\n\n${estBlock}` : estBlock;
+      showToast("अनुमानित खर्च बुकिंग फ़ॉर्म में जुड़ गया");
+    }
+
+    function setVillage(v) {
+      const inp = document.getElementById("custAddress");
+      if (!inp.value.includes(v)) {
+        inp.value = inp.value.trim() ? `${inp.value.trim()}, ${v}` : `${v}, तहसील नारायणपुर, कोटपूतली-बहरोड़`;
+      }
+    }
+
+    function buildReceiptText(data) {
+      return [
+        "🛠️ *नई बुकिंग — योगेश सर्विस*",
+        "--------------------------------",
+        `👤 नाम: ${data.name}`,
+        `📞 मोबाइल: ${data.phone}`,
+        `🔧 श्रेणी: ${data.category}`,
+        `📍 पता: ${data.address}`,
+        `⏰ समय: ${data.time}`,
+        `📝 विवरण: ${data.details || "सामान्य कार्य"}`,
+        "--------------------------------",
+        "प्रोप्राइटर: योगेश कुमार सैनी (बास नरबद, नारायणपुर)"
+      ].join("\n");
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const data = {
+        id: "BK-" + Date.now().toString().slice(-6),
+        name: document.getElementById("custName").value.trim(),
+        phone: document.getElementById("custPhone").value.trim(),
+        category: document.getElementById("workCategory").value,
+        address: document.getElementById("custAddress").value.trim(),
+        time: document.getElementById("preferredTime").value,
+        details: document.getElementById("workDetails").value.trim(),
+        assignedHelper: "",
+        status: "नई बुकिंग",
+        createdAt: new Date().toLocaleString("hi-IN")
+      };
+
+      state.bookings.unshift(data);
+      localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(state.bookings));
+      renderAdminBookings();
+
+      const text = buildReceiptText(data);
+      document.getElementById("receiptText").textContent = text;
+      document.getElementById("receiptWaBtn").href = `https://wa.me/91${cleanPhone(state.phone)}?text=${encodeURIComponent(text)}`;
+      document.getElementById("receiptBox").classList.add("show");
+      showToast("बुकिंग सेव और रसीद तैयार हो गई");
+    }
+
+    function sendFormDirectToWhatsApp() {
+      const name = document.getElementById("custName").value.trim() || "ग्राहक";
+      const phone = document.getElementById("custPhone").value.trim() || "नहीं दिया";
+      const category = document.getElementById("workCategory").value;
+      const address = document.getElementById("custAddress").value.trim() || "बास नरबद / नारायणपुर";
+      const time = document.getElementById("preferredTime").value;
+      const details = document.getElementById("workDetails").value.trim();
+      const text = buildReceiptText({ name, phone, category, address, time, details });
+      window.open(`https://wa.me/91${cleanPhone(state.phone)}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+
+    function copyReceipt() {
+      const txt = document.getElementById("receiptText").textContent;
+      navigator.clipboard.writeText(txt).then(() => showToast("रसीद कॉपी हो गई"));
+    }
+
+    /* Team & Helpers */
+    function renderPublicTeam() {
+      const grid = document.getElementById("publicTeamGrid");
+      const adminCard = `
+        <div class="member-card" style="border-top:4px solid var(--saffron);">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>योगेश कुमार सैनी</strong>
+            <span class="status-badge st-active">मुख्य एडमिन</span>
+          </div>
+          <div style="font-size:0.85rem; color:var(--muted);">इलेक्ट्रिकल, प्लंबिंग व वेल्डिंग (8+ वर्ष)</div>
+          <div style="font-size:0.84rem;">📍 बास नरबद, नारायणपुर</div>
+        </div>
+      `;
+      const helperCards = state.helpers.map(h => {
+        const badgeCls = h.status.includes("सक्रिय") ? "st-active" : "st-offline";
+        return `
+          <div class="member-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>${escapeHTML(h.name)}</strong>
+              <span class="status-badge ${badgeCls}">${escapeHTML(h.status)}</span>
+            </div>
+            <div style="font-size:0.85rem; color:var(--muted);">${escapeHTML(h.role)}</div>
+            <div style="font-size:0.84rem;">📞 ${escapeHTML(h.phone)}</div>
+          </div>
+        `;
+      }).join("");
+      grid.innerHTML = adminCard + helperCards;
+    }
+
+    function renderHelpersTable() {
+      const tbody = document.getElementById("helpersTableBody");
+      tbody.innerHTML = state.helpers.map((h, i) => `
+        <tr>
+          <td>${escapeHTML(h.name)}</td>
+          <td>${escapeHTML(h.phone)}</td>
+          <td>${escapeHTML(h.role)}</td>
+          <td>${escapeHTML(h.status)}</td>
+          <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteHelper(${i})">हटाएं</button></td>
+        </tr>
+      `).join("") || `<tr><td colspan="5" style="text-align:center;">कोई हेल्पर नहीं जुड़ा है</td></tr>`;
+    }
+
+    function addHelper() {
+      const name = document.getElementById("helperName").value.trim();
+      const phone = document.getElementById("helperPhone").value.trim();
+      const role = document.getElementById("helperRole").value;
+      const status = document.getElementById("helperStatus").value;
+      if (!name || !phone) {
+        showToast("कृपया हेल्पर का नाम और मोबाइल नंबर भरें");
+        return;
+      }
+      state.helpers.push({ id: "h_" + Date.now(), name, phone, role, status });
+      localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers));
+      document.getElementById("helperName").value = "";
+      document.getElementById("helperPhone").value = "";
+      renderPublicTeam();
+      renderHelpersTable();
+      renderAdminBookings();
+      showToast("नया हेल्पर/मेंबर जुड़ गया");
+    }
+
+    function deleteHelper(idx) {
+      state.helpers.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers));
+      renderPublicTeam();
+      renderHelpersTable();
+      renderAdminBookings();
+      showToast("मेंबर हटा दिया गया");
+    }
+
+    function renderAdminBookings() {
+      const tbody = document.getElementById("adminBookingsBody");
+      if (!state.bookings.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">अभी कोई बुकिंग सेव नहीं है</td></tr>`;
+        return;
+      }
+      const helperOpts = `<option value="">-- हेल्पर चुनें --</option>` + state.helpers.map(h =>
+        `<option value="${escapeAttr(h.name)}">${escapeHTML(h.name)} (${escapeHTML(h.role)})</option>`
+      ).join("");
+
+      tbody.innerHTML = state.bookings.map((b, i) => {
+        const stCls = b.status === "पूरा हुआ" ? "st-done" : (b.status === "हेल्पर को सौंपा गया" ? "st-assigned" : "st-new");
+        return `
+          <tr>
+            <td><strong>${escapeHTML(b.name)}</strong><br><small>${escapeHTML(b.phone)}</small><br><small style="color:var(--muted);">${escapeHTML(b.createdAt || "")}</small></td>
+            <td><strong>${escapeHTML(b.category)}</strong><br><small>${escapeHTML(b.address)}</small></td>
+            <td><small><strong>समय:</strong> ${escapeHTML(b.time)}</small><br><small>${escapeHTML(b.details || "-")}</small></td>
+            <td>
+              <select onchange="assignHelper(${i}, this.value)">
+                ${helperOpts.replace(`value="${escapeAttr(b.assignedHelper)}"`, `value="${escapeAttr(b.assignedHelper)}" selected`)}
+              </select>
+            </td>
+            <td>
+              <span class="status-badge ${stCls}" style="margin-bottom:4px;">${escapeHTML(b.status)}</span>
+              <select onchange="updateBookingStatus(${i}, this.value)">
+                <option value="नई बुकिंग" ${b.status === "नई बुकिंग" ? "selected" : ""}>नई बुकिंग</option>
+                <option value="हेल्पर को सौंपा गया" ${b.status === "हेल्पर को सौंपा गया" ? "selected" : ""}>हेल्पर को सौंपा गया</option>
+                <option value="पूरा हुआ" ${b.status === "पूरा हुआ" ? "selected" : ""}>पूरा हुआ</option>
+              </select>
+            </td>
+            <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteBooking(${i})">हटाएं</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function assignHelper(idx, helperName) {
+      state.bookings[idx].assignedHelper = helperName;
+      if (helperName && state.bookings[idx].status === "नई बुकिंग") {
+        state.bookings[idx].status = "हेल्पर को सौंपा गया";
+      }
+      localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(state.bookings));
+      renderAdminBookings();
+      showToast(helperName ? `${helperName} को काम सौंपा गया` : "हेल्पर हटाया गया");
+    }
+
+    function updateBookingStatus(idx, st) {
+      state.bookings[idx].status = st;
+      localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(state.bookings));
+      renderAdminBookings();
+      showToast("बुकिंग स्थिति अपडेट हो गई");
+    }
+
+    function deleteBooking(idx) {
+      state.bookings.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(state.bookings));
+      renderAdminBookings();
+      showToast("बुकिंग रिकॉर्ड हटाया गया");
+    }
+
+    /* Rate Editor */
+    function renderEditRateTable() {
+      const tbody = document.getElementById("editRateTableBody");
+      tbody.innerHTML = state.rates.map((r, i) => `
+        <tr>
+          <td>
+            <select data-field="cat" data-idx="${i}">
+              <option value="electrical" ${r.cat === "electrical" ? "selected" : ""}>इलेक्ट्रिकल</option>
+              <option value="plumbing" ${r.cat === "plumbing" ? "selected" : ""}>प्लंबिंग</option>
+              <option value="welding" ${r.cat === "welding" ? "selected" : ""}>वेल्डिंग</option>
+            </select>
+          </td>
+          <td><input type="text" data-field="name" data-idx="${i}" value="${escapeAttr(r.name)}" /></td>
+          <td><input type="number" min="0" data-field="price" data-idx="${i}" value="${Number(r.price || 0)}" style="width:95px;" /></td>
+          <td><input type="text" data-field="unit" data-idx="${i}" value="${escapeAttr(r.unit)}" style="width:105px;" /></td>
+          <td><button type="button" class="btn btn-danger btn-sm" onclick="removeRateRow(${i})">✕</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function addRateItem() {
+      const cat = document.getElementById("newRateCat").value;
+      const name = document.getElementById("newRateName").value.trim();
+      const price = Number(document.getElementById("newRatePrice").value || 0);
+      const unit = document.getElementById("newRateUnit").value.trim() || "कार्य";
+      if (!name) {
+        showToast("कृपया काम का नाम लिखें");
+        return;
+      }
+      collectRateInputs();
+      state.rates.push({ id: "r_" + Date.now(), cat, name, price, unit });
+      document.getElementById("newRateName").value = "";
+      document.getElementById("newRatePrice").value = "";
+      document.getElementById("newRateUnit").value = "";
+      renderEditRateTable();
+      showToast("नया आइटम जुड़ गया (सेव करना न भूलें)");
+    }
+
+    function removeRateRow(idx) {
+      collectRateInputs();
+      state.rates.splice(idx, 1);
+      renderEditRateTable();
+    }
+
+    function collectRateInputs() {
+      document.querySelectorAll("#editRateTableBody [data-field]").forEach(el => {
+        const idx = Number(el.dataset.idx);
+        const field = el.dataset.field;
+        if (!state.rates[idx]) return;
+        state.rates[idx][field] = field === "price" ? Number(el.value || 0) : el.value;
+      });
+    }
+
+    function saveRateChanges() {
+      collectRateInputs();
+      localStorage.setItem(STORAGE_KEYS.rates, JSON.stringify(state.rates));
+      renderServicesGrid();
+      renderCalculator();
+      showToast("सभी नए रेट सेव और अपडेट हो गए");
+    }
+
+    function resetDefaultRates() {
+      state.rates = JSON.parse(JSON.stringify(DEFAULT_RATES));
+      localStorage.setItem(STORAGE_KEYS.rates, JSON.stringify(state.rates));
+      renderEditRateTable();
+      renderServicesGrid();
+      renderCalculator();
+      showToast("डिफ़ॉल्ट रेट सूची रीसेट कर दी गई");
+    }
+
+    /* Server Backup & Code */
+    function exportBackupJSON() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        phone: state.phone,
+        rates: state.rates,
+        helpers: state.helpers,
+        bookings: state.bookings
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "yogesh-services-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON बैकअप डाउनलोड हो गया");
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (data.phone) { state.phone = cleanPhone(data.phone); localStorage.setItem(STORAGE_KEYS.phone, state.phone); }
+          if (Array.isArray(data.rates)) { state.rates = data.rates; localStorage.setItem(STORAGE_KEYS.rates, JSON.stringify(state.rates)); }
+          if (Array.isArray(data.helpers)) { state.helpers = data.helpers; localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers)); }
+          if (Array.isArray(data.bookings)) { state.bookings = data.bookings; localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(state.bookings)); }
+          applyPhoneUI();
+          renderServicesGrid();
+          renderCalculator();
+          renderPublicTeam();
+          renderHelpersTable();
+          renderAdminBookings();
+          renderEditRateTable();
+          showToast("बैकअप सफलतापूर्वक रिस्टोर हो गया");
+        } catch {
+          showToast("अमान्य JSON फ़ाइल");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function getFullHTML() {
+      return "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    }
+
+    function copySourceCode() {
+      navigator.clipboard.writeText(getFullHTML()).then(() => showToast("पूरा index.html कोड कॉपी हो गया"));
+    }
+
+    function downloadSourceHTML() {
+      const blob = new Blob([getFullHTML()], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("index.html फ़ाइल डाउनलोड हो गई");
+    }
+
+    function openPanel(tabName) {
+      renderEditRateTable();
+      renderAdminBookings();
+      renderHelpersTable();
+      document.getElementById("sourceCodeViewer").textContent = getFullHTML();
+      switchPanelTab(tabName || "price");
+      document.getElementById("mainModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("mainModal").classList.remove("open");
+    }
+
+    function switchPanelTab(tabName) {
+      document.querySelectorAll(".panel-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".panel-section").forEach(s => s.classList.remove("active"));
+      const sec = document.getElementById("panel-" + tabName);
+      if (sec) sec.classList.add("active");
+      if (tabName === "server") {
+        document.getElementById("sourceCodeViewer").textContent = getFullHTML();
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    // Init
+    applyPhoneUI();
+    applyPhotoUI();
+    renderServicesGrid();
+    renderCalculator();
+    renderPublicTeam();
+    renderHelpersTable();
+    renderAdminBookings();
+  </script>
+</body>
+</html>
