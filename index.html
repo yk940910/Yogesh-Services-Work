@@ -112,6 +112,7 @@
     }
 
     .nav-btn.admin-btn {
+      display: none;
       background: #1d4ed8;
       border-color: #60a5fa;
     }
@@ -458,62 +459,11 @@
       white-space: nowrap;
     }
 
-    /* Calculator & Booking Split */
     .two-col {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: 1fr;
       gap: 22px;
       align-items: start;
-    }
-
-    .calc-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 10px;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      margin-bottom: 8px;
-      background: #f8fafc;
-    }
-
-    .calc-item label.item-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      flex: 1;
-    }
-
-    .qty-input {
-      width: 64px;
-      padding: 5px 7px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-family: inherit;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .calc-total-box {
-      margin-top: 14px;
-      background: var(--navy);
-      color: #fff;
-      padding: 14px 16px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .calc-total-box .amt {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--gold);
     }
 
     /* Form Elements */
@@ -811,8 +761,9 @@
         <a href="#services">सेवाएं व रेट</a>
         <a href="#booking">ऑनलाइन बुकिंग</a>
         <a href="#team">टीम व हेल्पर</a>
-        <button class="nav-btn" onclick="openPanel('price')">रेट लिस्ट एडिट करें</button>
+        <button class="nav-btn admin-btn" onclick="openPanel('price')">रेट लिस्ट एडिट करें</button>
         <button class="nav-btn admin-btn" onclick="openPanel('admin')">एडमिन व हेल्पर पैनल</button>
+        <button class="nav-btn admin-btn" onclick="openPanel('settings')">⚙️ वेबसाइट सेटिंग</button>
         <button class="nav-btn" id="adminLoginNavBtn" onclick="document.getElementById('adminLoginModal').classList.add('open')">🔐 एडमिन लॉगिन</button>
         <button class="nav-btn" id="adminLogoutNavBtn" style="display:none;background:#b91c1c;border-color:#fca5a5;" onclick="adminLogout()">🚪 लॉगआउट</button>
         <button class="nav-btn call-pill" id="phoneSetNavBtn" style="display:none;" onclick="openPhoneModal()">नंबर सेट करें</button>
@@ -958,6 +909,25 @@
               <button type="button" class="btn btn-outline btn-sm" onclick="copyReceipt()">रसीद कॉपी करें</button>
             </div>
           </div>
+          <div class="card" style="margin-top:16px;background:#eff6ff;">
+            <h3 style="color:var(--navy);margin-bottom:8px;">💳 UPI से ऑनलाइन भुगतान</h3>
+            <p style="font-size:.9rem;color:var(--muted);margin-bottom:8px;">बुकिंग बनने के बाद UPI ऐप से भुगतान कर सकते हैं। भुगतान की पुष्टि एडमिन UTR देखकर करेगा।</p>
+            <label for="paymentAmount">भुगतान राशि (₹)</label>
+            <input type="number" id="paymentAmount" min="1" step="1" placeholder="राशि दर्ज करें" />
+            <button type="button" class="btn btn-primary" style="margin-top:8px;" onclick="payViaUPI()">Google Pay / PhonePe / Paytm से भुगतान करें</button>
+            <p id="upiDisplay" style="font-size:.85rem;margin-top:8px;"></p>
+            <p style="font-size:.78rem;color:#92400e;margin-top:6px;">ध्यान दें: केवल UPI लिंक/QR से वेबसाइट भुगतान की पुष्टि अपने-आप नहीं कर सकती। UTR/स्क्रीनशॉट एडमिन को भेजें।</p>
+          </div>
+          <div class="card" style="margin-top:16px;">
+            <h3 style="color:var(--navy);margin-bottom:8px;">🔎 बुकिंग का स्टेटस देखें</h3>
+            <p style="font-size:.88rem;color:var(--muted);margin-bottom:8px;">अपनी रसीद पर मिले बुकिंग नंबर और ट्रैकिंग PIN से स्थिति देखें।</p>
+            <div class="form-grid" style="opacity:1;transform:none;pointer-events:auto;grid-template-columns:1fr 1fr;">
+              <input id="trackBookingId" placeholder="बुकिंग नंबर (जैसे BK-123456)" />
+              <input id="trackBookingPin" inputmode="numeric" placeholder="ट्रैकिंग PIN" />
+            </div>
+            <button type="button" class="btn btn-navy btn-sm" style="margin-top:8px;" onclick="trackBooking()">स्थिति देखें</button>
+            <p id="bookingTrackResult" style="margin-top:8px;font-weight:700;"></p>
+          </div>
         </div>
       </div>
     </div>
@@ -974,6 +944,19 @@
         <button class="btn btn-navy btn-sm" onclick="openPanel('admin')">👥 हेल्पर जोड़ें / मैनेज करें</button>
       </div>
       <div class="team-grid" id="publicTeamGrid"></div>
+    </div>
+  </section>
+
+  <!-- Public Photo Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">📸 काम की फोटो गैलरी</h2>
+          <p class="sec-sub">हमारे किए गए इलेक्ट्रिकल, प्लंबिंग और वेल्डिंग कार्यों की तस्वीरें।</p>
+        </div>
+      </div>
+      <div id="publicGallery" class="services-grid"></div>
     </div>
   </section>
 
@@ -998,6 +981,7 @@
         <button class="panel-tab active" data-tab="price" onclick="switchPanelTab('price')">💰 रेट लिस्ट एडिट</button>
         <button class="panel-tab" data-tab="admin" onclick="switchPanelTab('admin')">🛡️ एडमिन व बुकिंग</button>
         <button class="panel-tab" data-tab="helpers" onclick="switchPanelTab('helpers')">👷 हेल्पर / मेंबर</button>
+        <button class="panel-tab" data-tab="settings" onclick="switchPanelTab('settings')">⚙️ सेटिंग व गैलरी</button>
         <button class="panel-tab" data-tab="server" onclick="switchPanelTab('server')">💾 डेटा बैकअप</button>
       </div>
 
@@ -1098,7 +1082,36 @@
         </div>
       </div>
 
-      <!-- Tab 4: Server Backup & Source Code -->
+      <!-- Admin Settings and Gallery -->
+      <div id="panel-settings" class="panel-section">
+        <div class="card" style="margin-bottom:14px;">
+          <h3 style="color:var(--navy);margin-bottom:10px;">वेबसाइट की मुख्य सेटिंग</h3>
+          <div class="form-grid" style="opacity:1;transform:none;pointer-events:auto;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+            <div class="form-group">
+              <label for="settingsPhone">मोबाइल / WhatsApp नंबर</label>
+              <input id="settingsPhone" type="tel" maxlength="12" placeholder="10 अंकों का नंबर">
+            </div>
+            <div class="form-group">
+              <label for="settingsUpi">UPI ID</label>
+              <input id="settingsUpi" type="text" placeholder="name@bank">
+            </div>
+            <div class="form-group">
+              <label for="settingsPayee">UPI पर दिखने वाला नाम</label>
+              <input id="settingsPayee" type="text" placeholder="व्यापार का नाम">
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveWebsiteSettings()">सेटिंग सेव करें</button>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--navy);margin-bottom:8px;">📷 गैलरी में फोटो जोड़ें</h3>
+          <p style="font-size:.85rem;color:var(--muted);margin-bottom:8px;">फोटो Firebase Storage में अपलोड होगी और सभी विज़िटर को दिखाई देगी।</p>
+          <input type="file" id="galleryUploadInput" accept="image/*" multiple>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="uploadGalleryPhotos()">फोटो अपलोड करें</button>
+          <div id="adminGalleryList" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <!-- Tab 5: Server Backup & Source Code -->
       <div id="panel-server" class="panel-section">
         <div class="card" style="background:#ecfdf5;border:1px solid #86efac;margin-bottom:14px;padding:14px;">
           <h4 style="color:#166534;font-weight:800;margin-bottom:6px;">एक बार वेबसाइट अपलोड करें — आगे का डेटा यहीं से जोड़ें</h4>
@@ -1164,7 +1177,10 @@
       photo: "yogesh_srv_photo_v1",
       rates: "yogesh_srv_rates_v1",
       helpers: "yogesh_srv_helpers_v1",
-      bookings: "yogesh_srv_bookings_v1"
+      bookings: "yogesh_srv_bookings_v1",
+      upi: "yogesh_srv_upi_v1",
+      payee: "yogesh_srv_payee_v1",
+      gallery: "yogesh_srv_gallery_v1"
     };
 
     const DEFAULT_RATES = [
@@ -1193,6 +1209,9 @@
       rates: loadJSON(STORAGE_KEYS.rates, DEFAULT_RATES),
       helpers: loadJSON(STORAGE_KEYS.helpers, DEFAULT_HELPERS),
       bookings: loadJSON(STORAGE_KEYS.bookings, []),
+      upi: localStorage.getItem(STORAGE_KEYS.upi) || "8058933778@ibl",
+      payee: localStorage.getItem(STORAGE_KEYS.payee) || "योगेश इलेक्ट्रिक",
+      gallery: loadJSON(STORAGE_KEYS.gallery, []),
       activeCat: "all"
     };
 
@@ -1393,6 +1412,8 @@
         `📍 पता: ${data.address}`,
         `⏰ समय: ${data.time}`,
         `📝 विवरण: ${data.details || "सामान्य कार्य"}`,
+        `🆔 बुकिंग नंबर: ${data.id || ""}`,
+        `🔐 ट्रैकिंग PIN: ${data.trackingPin || ""}`,
         "--------------------------------",
         "प्रोप्राइटर: योगेश कुमार सैनी (बास नरबद, नारायणपुर)"
       ].join("\n");
@@ -1401,7 +1422,7 @@
     function submitBooking(e) {
       e.preventDefault();
       const data = {
-        id: "BK-" + Date.now().toString().slice(-6),
+        id: "BK-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
         name: document.getElementById("custName").value.trim(),
         phone: document.getElementById("custPhone").value.trim(),
         category: document.getElementById("workCategory").value,
@@ -1410,6 +1431,7 @@
         details: document.getElementById("workDetails").value.trim(),
         assignedHelper: "",
         status: "नई बुकिंग",
+        trackingPin: String(Math.floor(100000 + Math.random() * 900000)),
         createdAt: new Date().toLocaleString("hi-IN")
       };
 
@@ -1439,6 +1461,131 @@
     function copyReceipt() {
       const txt = document.getElementById("receiptText").textContent;
       navigator.clipboard.writeText(txt).then(() => showToast("रसीद कॉपी हो गई"));
+    }
+
+    function payViaUPI() {
+      const amount = Number(document.getElementById("paymentAmount").value);
+      if (!Number.isFinite(amount) || amount <= 0) {
+        showToast("पहले सही भुगतान राशि भरें");
+        return;
+      }
+      const upi = state.upi || "8058933778@ibl";
+      const payee = state.payee || "योगेश इलेक्ट्रिक";
+      const url = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(payee)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent("योगेश इलेक्ट्रिक सेवा भुगतान")}`;
+      window.location.href = url;
+    }
+
+    async function trackBooking() {
+      const id = document.getElementById("trackBookingId").value.trim().toUpperCase();
+      const pin = document.getElementById("trackBookingPin").value.trim();
+      const out = document.getElementById("bookingTrackResult");
+      out.textContent = "स्थिति जाँची जा रही है...";
+      if (!id || !pin) { out.textContent = "बुकिंग नंबर और PIN दोनों भरें।"; return; }
+      try {
+        if (!window.firebaseSync?.getBookingStatus) throw new Error("सर्वर अभी उपलब्ध नहीं है");
+        const record = await window.firebaseSync.getBookingStatus(id, pin);
+        if (!record) {
+          out.textContent = "बुकिंग नहीं मिली। नंबर और PIN जाँचें।";
+          return;
+        }
+        out.textContent = `वर्तमान स्थिति: ${record.status || "नई बुकिंग"}`;
+      } catch (err) {
+        out.textContent = "स्थिति नहीं मिल सकी। कुछ देर बाद फिर कोशिश करें।";
+        console.error(err);
+      }
+    }
+
+    async function shareGalleryPhoto(url, caption) {
+      const shareData = {title: "योगेश इलेक्ट्रिक", text: caption + " — योगेश इलेक्ट्रिक, बास नरबद", url};
+      try {
+        if (navigator.share) await navigator.share(shareData);
+        else window.open("https://wa.me/?text=" + encodeURIComponent(shareData.text + " " + url), "_blank", "noopener");
+      } catch (err) {
+        if (err?.name !== "AbortError") window.open("https://wa.me/?text=" + encodeURIComponent(shareData.text + " " + url), "_blank", "noopener");
+      }
+    }
+
+    function renderGallery() {
+      const publicBox = document.getElementById("publicGallery");
+      const adminBox = document.getElementById("adminGalleryList");
+      if (publicBox) {
+        publicBox.innerHTML = (state.gallery || []).map(item => `
+          <div class="service-card">
+            <img src="${escapeAttr(item.url)}" alt="${escapeAttr(item.caption || "काम की फोटो")}" style="width:100%;height:220px;object-fit:cover;border-radius:10px;">
+            <p style="margin-top:6px;font-weight:700;">${escapeHTML(item.caption || "हमारे काम की फोटो")}</p>
+            <button type="button" class="btn btn-whatsapp btn-sm" style="margin-top:8px;" onclick="shareGalleryPhoto(decodeURIComponent('${encodeURIComponent(item.url)}'),decodeURIComponent('${encodeURIComponent(item.caption || "हमारे काम की फोटो")}'))">शेयर करें</button>
+          </div>`).join("") || '<p style="color:var(--muted);">फोटो जल्द जोड़ी जाएंगी।</p>';
+      }
+      if (adminBox) {
+        adminBox.innerHTML = (state.gallery || []).map((item, i) => `
+          <div style="display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #e2e8f0;">
+            <img src="${escapeAttr(item.url)}" alt="" style="width:64px;height:52px;object-fit:cover;border-radius:6px;">
+            <span style="flex:1;">${escapeHTML(item.caption || "काम की फोटो")}</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="deleteGalleryPhoto(${i})">हटाएं</button>
+          </div>`).join("") || '<p>अभी कोई फोटो नहीं है।</p>';
+      }
+    }
+
+    async function uploadGalleryPhotos() {
+      if (!window.firebaseSync?.isAdmin()) { showToast("फोटो अपलोड करने के लिए एडमिन लॉगिन करें"); return; }
+      const input = document.getElementById("galleryUploadInput");
+      const files = Array.from(input.files || []);
+      if (!files.length) { showToast("पहले फोटो चुनें"); return; }
+      try {
+        for (const file of files) {
+          if (!file.type.startsWith("image/")) continue;
+          const caption = file.name.replace(/\.[^.]+$/, "");
+          const uploaded = await window.firebaseSync.uploadGalleryImage(file, caption);
+          state.gallery.push(uploaded);
+        }
+        await window.firebaseSync.savePublic();
+        localStorage.setItem(STORAGE_KEYS.gallery, JSON.stringify(state.gallery));
+        renderGallery();
+        input.value = "";
+        showToast("गैलरी फोटो अपलोड हो गई");
+      } catch (err) {
+        console.error(err);
+        showToast("फोटो अपलोड नहीं हुई। Firebase Storage Rules जाँचें।");
+      }
+    }
+
+    async function deleteGalleryPhoto(index) {
+      if (!window.firebaseSync?.isAdmin()) { showToast("केवल एडमिन फोटो हटा सकता है"); return; }
+      const item = state.gallery[index];
+      if (!item) return;
+      try {
+        await window.firebaseSync.deleteGalleryImage(item.path);
+        state.gallery.splice(index, 1);
+        localStorage.setItem(STORAGE_KEYS.gallery, JSON.stringify(state.gallery));
+        await window.firebaseSync.savePublic();
+        renderGallery();
+        showToast("फोटो गैलरी से हटा दी गई");
+      } catch (err) {
+        console.error(err);
+        showToast("फोटो हट नहीं पाई");
+      }
+    }
+
+    function saveWebsiteSettings() {
+      if (!window.firebaseSync?.isAdmin()) { showToast("सेटिंग बदलने के लिए एडमिन लॉगिन करें"); return; }
+      const phone = cleanPhone(document.getElementById("settingsPhone").value);
+      const upi = document.getElementById("settingsUpi").value.trim();
+      const payee = document.getElementById("settingsPayee").value.trim();
+      if (phone.length !== 10) { showToast("सही 10 अंकों का मोबाइल नंबर डालें"); return; }
+      if (!upi || !upi.includes("@")) { showToast("सही UPI ID डालें"); return; }
+      state.phone = phone; state.upi = upi; state.payee = payee || "योगेश इलेक्ट्रिक";
+      localStorage.setItem(STORAGE_KEYS.phone, phone);
+      localStorage.setItem(STORAGE_KEYS.upi, state.upi);
+      localStorage.setItem(STORAGE_KEYS.payee, state.payee);
+      applyPhoneUI();
+      window.firebaseSync.savePublic();
+      updateUpiDisplay();
+      showToast("वेबसाइट सेटिंग सेव हो गई");
+    }
+
+    function updateUpiDisplay() {
+      const el = document.getElementById("upiDisplay");
+      if (el) el.textContent = `UPI ID: ${state.upi || "8058933778@ibl"} • ${state.payee || "योगेश इलेक्ट्रिक"}`;
     }
 
     /* Team & Helpers */
@@ -1753,6 +1900,10 @@
       renderEditRateTable();
       renderAdminBookings();
       renderHelpersTable();
+      document.getElementById("settingsPhone").value = state.phone;
+      document.getElementById("settingsUpi").value = state.upi || "8058933778@ibl";
+      document.getElementById("settingsPayee").value = state.payee || "योगेश इलेक्ट्रिक";
+      renderGallery();
       switchPanelTab(tabName || "price");
       document.getElementById("mainModal").classList.add("open");
     }
@@ -1795,11 +1946,14 @@
     renderPublicTeam();
     renderHelpersTable();
     renderAdminBookings();
+    renderGallery();
+    updateUpiDisplay();
   </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, set, push, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
@@ -1816,6 +1970,7 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
     const auth = getAuth(app);
+    const storage = getStorage(app);
     // Keep the admin session on this browser until the user explicitly logs out.
     await setPersistence(auth, browserLocalPersistence);
     const ADMIN_UID = "s7kInqpT6hd9Y6UcqwlA86GrhXf1";
@@ -1845,12 +2000,17 @@
         window.state.photo = data.photo;
         if (data.photo) document.getElementById("profilePhotoImg").src = data.photo;
       }
+      if (typeof data.upi === "string") window.state.upi = data.upi;
+      if (typeof data.payee === "string") window.state.payee = data.payee;
+      if (Array.isArray(data.gallery)) window.state.gallery = data.gallery;
       window.__cloudApplying = false;
       window.applyPhoneUI?.();
       window.renderServicesGrid?.();
       window.renderPublicTeam?.();
       window.renderHelpersTable?.();
       window.renderAdminBookings?.();
+      window.renderGallery?.();
+      window.updateUpiDisplay?.();
     }
 
     onValue(publicRef, snapshot => {
@@ -1867,6 +2027,7 @@
       const loginBtn = document.getElementById("adminLoginNavBtn");
       const logoutBtn = document.getElementById("adminLogoutNavBtn");
       const phoneSetBtn = document.getElementById("phoneSetNavBtn");
+      document.querySelectorAll(".admin-btn").forEach(btn => btn.style.display = adminUser ? "inline-flex" : "none");
       if (loginBtn) loginBtn.style.display = adminUser ? "none" : "inline-flex";
       if (logoutBtn) logoutBtn.style.display = adminUser ? "inline-flex" : "none";
       // Number-setting control is visible only for the authorized admin session.
@@ -1915,13 +2076,15 @@
         }
         adminUser = credential.user;
         // Initialize shared public data on first login if it has not been created yet.
-        const { get } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
         const snap = await get(publicRef);
         if (!snap.exists()) await set(publicRef, {
           phone: window.state.phone,
           rates: window.state.rates,
           helpers: window.state.helpers.map(({id,name,phone,role,status}) => ({id,name,phone,role,status})),
-          photo: window.state.photo || ""
+          photo: window.state.photo || "",
+          upi: window.state.upi || "8058933778@ibl",
+          payee: window.state.payee || "योगेश इलेक्ट्रिक",
+          gallery: window.state.gallery || []
         });
         const helperSnap = await get(helpersRef);
         if (!helperSnap.exists()) await set(helpersRef, window.state.helpers);
@@ -1933,7 +2096,10 @@
             phone: window.state.phone,
             rates: window.state.rates,
             helpers: window.state.helpers.map(({id,name,phone,role,status}) => ({id,name,phone,role,status})),
-            photo: window.state.photo || ""
+            photo: window.state.photo || "",
+            upi: window.state.upi || "8058933778@ibl",
+            payee: window.state.payee || "योगेश इलेक्ट्रिक",
+            gallery: window.state.gallery || []
           });
         } catch (e) { console.error(e); window.showToast?.("Cloud सेव नहीं हुआ; Firebase Rules जाँचें"); }
       },
@@ -1941,6 +2107,9 @@
         try {
           const itemRef = push(bookingsRef);
           await set(itemRef, {...booking, createdAtMs: Date.now()});
+          await set(ref(db, "public/tracking/" + booking.id + "/" + booking.trackingPin), {
+            status: booking.status || "नई बुकिंग"
+          });
           window.showToast?.("बुकिंग Firebase पर भी सेव हो गई");
         } catch (e) {
           console.error(e);
@@ -1961,7 +2130,28 @@
             records[b.firebaseKey || b.id || ("booking_" + i)] = clean;
           });
           await set(bookingsRef, records);
+          for (const b of list) {
+            if (b.id && b.trackingPin) await set(ref(db, "public/tracking/" + b.id + "/" + b.trackingPin), {
+              status: b.status || "नई बुकिंग"
+            });
+          }
         } catch (e) { console.error(e); window.showToast?.("बुकिंग अपडेट Cloud में सेव नहीं हुआ"); }
+      },
+      getBookingStatus: async (bookingId, trackingPin) => {
+        const snap = await get(ref(db, "public/tracking/" + bookingId + "/" + trackingPin));
+        return snap.exists() ? snap.val() : null;
+      },
+      uploadGalleryImage: async (file, caption) => {
+        if (!adminUser || adminUser.uid !== ADMIN_UID) throw new Error("Admin only");
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const path = "gallery/" + Date.now() + "_" + safeName;
+        const target = storageRef(storage, path);
+        await uploadBytes(target, file, {contentType: file.type});
+        return {path, url: await getDownloadURL(target), caption};
+      },
+      deleteGalleryImage: async path => {
+        if (!adminUser || adminUser.uid !== ADMIN_UID) throw new Error("Admin only");
+        await deleteObject(storageRef(storage, path));
       },
       logout: () => signOut(auth)
     };
@@ -1973,7 +2163,7 @@
       if (window.__cloudApplying || !window.firebaseSync?.isAdmin?.()) return;
       if (key === "yogesh_srv_helpers_v1") {
         window.firebaseSync.saveHelpers();
-      } else if (["yogesh_srv_phone_v1","yogesh_srv_rates_v1","yogesh_srv_photo_v1"].includes(key)) {
+      } else if (["yogesh_srv_phone_v1","yogesh_srv_rates_v1","yogesh_srv_photo_v1","yogesh_srv_upi_v1","yogesh_srv_payee_v1","yogesh_srv_gallery_v1"].includes(key)) {
         window.firebaseSync.savePublic();
       }
     };
