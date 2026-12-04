@@ -123,6 +123,27 @@
       font-weight: 700;
     }
 
+    .corner-login-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 500;
+      padding: 10px 16px;
+      border: 1px solid #93c5fd;
+      border-radius: 999px;
+      background: #1d4ed8;
+      color: #fff;
+      font-weight: 800;
+      font-size: .88rem;
+      box-shadow: 0 5px 18px rgba(0,0,0,.22);
+      cursor: pointer;
+    }
+    .corner-login-btn:hover { background: #1e40af; }
+    @media (max-width: 600px) {
+      .corner-login-btn { top: 8px; right: 8px; padding: 8px 12px; font-size: .78rem; }
+      header .nav-wrap { padding-top: 48px; }
+    }
+
     /* Hero */
     .hero {
       background: linear-gradient(135deg, #091a30 0%, #153966 58%, #1e4d8c 100%);
@@ -799,6 +820,9 @@
   </style>
 </head>
 <body>
+
+  <!-- Fixed corner admin login button -->
+  <button class="corner-login-btn" type="button" onclick="openAdminLogin()">🔐 Admin Login</button>
 
   <!-- Header -->
   <header>
@@ -1793,6 +1817,16 @@
       a.click();
       URL.revokeObjectURL(url);
       showToast("index.html फ़ाइल डाउनलोड हो गई");
+    }
+
+    function openAdminLogin() {
+      window.pendingAdminTab = "admin";
+      if (window.firebaseSync && window.firebaseSync.isAdmin()) {
+        openPanel("admin");
+        return;
+      }
+      document.getElementById("adminLoginModal").classList.add("open");
+      setTimeout(() => document.getElementById("adminEmail")?.focus(), 100);
     }
 
     function closeAdminLogin() {
