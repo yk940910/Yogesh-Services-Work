@@ -6,6 +6,14 @@
       "site": {
         ".read": true,
         ".write": "auth != null && auth.uid === 's7kInqpT6hd9Y6UcqwlA86GrhXf1'"
+      },
+      "tracking": {
+        "$bookingId": {
+          "$pin": {
+            ".read": true,
+            ".write": "(!data.exists()) || (auth != null && auth.uid === 's7kInqpT6hd9Y6UcqwlA86GrhXf1')"
+          }
+        }
       }
     },
     "private": {
