@@ -774,7 +774,7 @@
     input,select,textarea{border:1px solid #d6e1ec!important;border-radius:12px!important;background:#fbfdff!important;min-height:44px;transition:border-color .18s,box-shadow .18s}
     input:focus,select:focus,textarea:focus{outline:none;border-color:#0f9f83!important;box-shadow:0 0 0 3px rgba(15,159,131,.13)!important}
     .modal-backdrop{backdrop-filter:blur(8px);background:rgba(7,19,35,.68)}
-    .modal-card{border-radius:22px!important;overflow-x:hidden!important;overflow-y:auto!important;max-height:90vh}
+    .modal-card{border-radius:22px!important;overflow:hidden}
     .modal-head{background:linear-gradient(120deg,#10233f,#087f75);color:white;padding:17px 20px}
     .panel-tabs{gap:8px;padding:12px 0}
     .panel-tab{border-radius:999px!important;padding:9px 14px!important}
@@ -810,7 +810,6 @@
         <a href="module-catalog/" aria-label="नए फीचर और मॉड्यूल खोलें">🧩 नए फीचर</a>
         <a href="#booking">ऑनलाइन बुकिंग</a>
         <a href="#team">टीम व हेल्पर</a>
-        <a href="#mediaHub">वीडियो / Ads</a>
         <button class="nav-btn admin-btn" onclick="openPanel('price')">रेट लिस्ट एडिट करें</button>
         <button class="nav-btn admin-btn booking-view-btn" id="bookingViewNavBtn" onclick="openPanel('admin')">📋 बुकिंग देखें <span id="navBookingCount" class="admin-booking-count">0</span></button>
         <button class="nav-btn admin-btn" onclick="openPanel('admin')">एडमिन व हेल्पर पैनल</button>
@@ -1016,11 +1015,13 @@
     </div>
   </section>
 
-
-  <!-- Admin-managed Ads & Social Media -->
-  <section id="mediaHub">
+  <!-- Admin-managed Ads and Social Links (Firebase) -->
+  <section id="mediaHub" style="padding:34px 0;background:#f6fafc;">
     <div class="container">
-      <div class="sec-head"><div><h2 class="sec-title">📺 वीडियो, सोशल मीडिया और विज्ञापन</h2><p class="sec-sub">हमारे वीडियो और सोशल मीडिया लिंक यहाँ देखें।</p></div></div>
+      <div class="section-heading" style="text-align:center;margin-bottom:18px;">
+        <h2>📢 विज्ञापन और सोशल मीडिया</h2>
+        <p>हमारे विज्ञापन, YouTube, Facebook और Instagram लिंक</p>
+      </div>
       <div id="publicMediaGrid" class="services-grid"><div class="card">लिंक जल्द जोड़े जाएंगे।</div></div>
     </div>
   </section>
@@ -1055,7 +1056,7 @@
         <button class="panel-tab" data-tab="helpers" onclick="switchPanelTab('helpers')">👷 हेल्पर / मेंबर</button>
         <button class="panel-tab" data-tab="settings" onclick="switchPanelTab('settings')">⚙️ सेटिंग व गैलरी</button>
         <button class="panel-tab" data-tab="server" onclick="switchPanelTab('server')">💾 डेटा बैकअप</button>
-        <button class="panel-tab" data-tab="media" onclick="switchPanelTab('media')">📢 Ads / सोशल मीडिया</button>
+        <button class="panel-tab" data-tab="media" onclick="switchPanelTab('media')">📢 Ads / सोशल लिंक</button>
       </div>
 
       <!-- Tab 1: Price List Editor -->
@@ -1206,34 +1207,29 @@
         </div>
       </div>
 
-
-      <!-- Admin-managed Ads and Social links -->
+      <!-- Tab 5: Server Backup & Source Code -->
       <div id="panel-media" class="panel-section">
         <div class="card" style="margin-bottom:14px;">
-          <h3 style="margin-bottom:8px;">📢 नया विज्ञापन जोड़ें</h3>
-          <p class="sec-sub">विज्ञापन की फोटो का सीधा URL, शीर्षक और खोलने का लिंक डालें।</p>
+          <h3>📢 विज्ञापन जोड़ें</h3>
           <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
             <input id="mediaAdTitle" type="text" placeholder="विज्ञापन का नाम / टाइटल">
-            <input id="mediaAdImage" type="url" placeholder="फोटो URL (https://...)">
-            <input id="mediaAdLink" type="url" placeholder="विज्ञापन खोलने का लिंक">
+            <input id="mediaAdUrl" type="url" placeholder="विज्ञापन का लिंक https://...">
+            <input id="mediaAdImage" type="url" placeholder="विज्ञापन फोटो URL (वैकल्पिक)">
           </div>
-          <button class="btn btn-primary btn-sm" type="button" onclick="addMediaItem('ad')">विज्ञापन जोड़ें</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="addMediaItem('ad')">विज्ञापन जोड़ें</button>
         </div>
         <div class="card" style="margin-bottom:14px;">
-          <h3 style="margin-bottom:8px;">▶️ YouTube / Facebook / Instagram लिंक जोड़ें</h3>
+          <h3>🔗 YouTube / Facebook / Instagram लिंक जोड़ें</h3>
           <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
-            <select id="mediaSocialType"><option value="youtube">YouTube वीडियो</option><option value="facebook">Facebook</option><option value="instagram">Instagram</option></select>
-            <input id="mediaSocialTitle" type="text" placeholder="वीडियो / पोस्ट का टाइटल">
-            <input id="mediaSocialLink" type="url" placeholder="वीडियो या पोस्ट URL">
-            <input id="mediaSocialImage" type="url" placeholder="थंबनेल फोटो URL (वैकल्पिक)">
+            <select id="mediaSocialType"><option value="youtube">YouTube</option><option value="facebook">Facebook</option><option value="instagram">Instagram</option></select>
+            <input id="mediaSocialTitle" type="text" placeholder="लिंक का नाम / टाइटल">
+            <input id="mediaSocialUrl" type="url" placeholder="वीडियो / पोस्ट लिंक https://...">
           </div>
-          <p style="font-size:.82rem;color:var(--muted);margin:6px 0;">YouTube का थंबनेल लिंक से अपने-आप निकलेगा। Facebook / Instagram के लिए थंबनेल फोटो URL डालें।</p>
-          <button class="btn btn-primary btn-sm" type="button" onclick="addMediaItem('social')">लिंक जोड़ें</button>
+          <p style="font-size:.82rem;color:var(--muted);">यहाँ सिर्फ लिंक और नाम दिखेंगे। वीडियो थंबनेल नहीं दिखाया जाएगा।</p>
+          <button type="button" class="btn btn-primary btn-sm" onclick="addMediaItem('social')">सोशल लिंक जोड़ें</button>
         </div>
-        <div class="card"><h3 style="margin-bottom:8px;">मौजूदा Ads और सोशल लिंक मैनेज करें</h3><div id="adminMediaList"></div></div>
+        <div class="card"><h3>मौजूदा लिंक और विज्ञापन</h3><div id="adminMediaList">लोड हो रहा है…</div></div>
       </div>
-
-      <!-- Tab 5: Server Backup & Source Code -->
       <div id="panel-server" class="panel-section">
         <div class="card" style="background:#ecfdf5;border:1px solid #86efac;margin-bottom:14px;padding:14px;">
           <h4 style="color:#166534;font-weight:800;margin-bottom:6px;">एक बार वेबसाइट अपलोड करें — आगे का डेटा यहीं से जोड़ें</h4>
@@ -2099,33 +2095,82 @@
       showToast("डिफ़ॉल्ट रेट सूची रीसेट कर दी गई");
     }
 
-    /* Admin-managed Ads and Social Media */
-    function youtubeId(url) {
-      try { const u = new URL(url); if (u.hostname.includes("youtu.be")) return u.pathname.split("/").filter(Boolean)[0] || ""; if (u.hostname.includes("youtube.com")) { if (u.searchParams.get("v")) return u.searchParams.get("v"); const a=u.pathname.split("/").filter(Boolean); const i=a.findIndex(x=>["embed","shorts","live"].includes(x)); return i>=0?(a[i+1]||""):""; } } catch {} return "";
-    }
-    function mediaThumb(item) { if (item.image) return item.image; const id=item.type==="youtube"?youtubeId(item.url||""):""; return id?"https://img.youtube.com/vi/"+encodeURIComponent(id)+"/hqdefault.jpg":""; }
+    // Ads and social links: only admin can add, edit, enable/disable or delete.
     function renderPublicMedia() {
-      const grid=document.getElementById("publicMediaGrid"); if(!grid)return;
-      const items=(state.mediaItems||[]).filter(x=>x&&x.active!==false);
-      if(!items.length){grid.innerHTML='<div class="card">लिंक और विज्ञापन जल्द जोड़े जाएंगे।</div>';return;}
-      grid.innerHTML=items.map(item=>{const thumb=mediaThumb(item);const title=escapeHTML(item.title||"वीडियो / लिंक");const label=item.type==="ad"?"विज्ञापन":item.type==="youtube"?"YouTube":item.type==="facebook"?"Facebook":"Instagram";return `<a class="card" href="${escapeAttr(item.url||"#")}" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;color:inherit;overflow:hidden;">${thumb?`<img src="${escapeAttr(thumb)}" alt="${title}" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:9px;">`:""}<div style="font-size:.75rem;color:var(--primary);font-weight:800;">${label}</div><div style="font-weight:800;margin-top:3px;">${title}</div><div style="font-size:.82rem;color:var(--muted);margin-top:5px;">देखें / खोलें ↗</div></a>`;}).join("");
+      const box = document.getElementById("publicMediaGrid");
+      if (!box) return;
+      const items = (state.mediaItems || []).filter(x => x && x.active !== false);
+      if (!items.length) { box.innerHTML = '<div class="card">अभी कोई विज्ञापन या सोशल लिंक उपलब्ध नहीं है।</div>'; return; }
+      box.innerHTML = items.map(item => {
+        const kind = item.type === "ad" ? "विज्ञापन" : item.type === "youtube" ? "YouTube" : item.type === "facebook" ? "Facebook" : "Instagram";
+        const title = escapeHTML(item.title || kind);
+        const image = item.type === "ad" && item.image ? `<img src="${escapeAttr(item.image)}" alt="${title}" loading="lazy" style="width:100%;max-height:170px;object-fit:cover;border-radius:12px;margin-bottom:8px;">` : "";
+        return `<a class="card" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;color:inherit;">${image}<small style="color:var(--primary);font-weight:800;">${kind}</small><h3 style="margin:5px 0;">${title}</h3><span>लिंक खोलें ↗</span></a>`;
+      }).join("");
     }
     function renderAdminMedia() {
-      const box=document.getElementById("adminMediaList");if(!box)return;
-      if(!window.firebaseSync?.isAdmin?.()){box.innerHTML="केवल एडमिन लॉगिन पर उपलब्ध";return;}
-      const items=state.mediaItems||[];if(!items.length){box.innerHTML='<p class="sec-sub">अभी कोई विज्ञापन या लिंक नहीं जोड़ा गया।</p>';return;}
-      box.innerHTML=items.map((item,i)=>`<div class="card" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0;"><div><strong>${escapeHTML(item.title||"बिना टाइटल")}</strong><div style="font-size:.8rem;color:var(--muted)">${escapeHTML(item.type||"")} · ${item.active===false?"बंद":"चालू"}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-outline btn-sm" onclick="toggleMediaItem(${i})">${item.active===false?"चालू करें":"बंद करें"}</button><button class="btn btn-danger btn-sm" onclick="deleteMediaItem(${i})">हटाएं</button></div></div>`).join("");
+      const box = document.getElementById("adminMediaList");
+      if (!box) return;
+      if (!window.firebaseSync?.isAdmin?.()) { box.textContent = "यह सुविधा सिर्फ एडमिन लॉगिन के बाद उपलब्ध है।"; return; }
+      const items = state.mediaItems || [];
+      if (!items.length) { box.innerHTML = "<p>अभी कोई लिंक या विज्ञापन नहीं जोड़ा गया।</p>"; return; }
+      box.innerHTML = items.map((x,i) => `<div class="card" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0;"><div><strong>${escapeHTML(x.title || "बिना नाम")}</strong><div><small>${escapeHTML(x.type)} · ${x.active === false ? "बंद" : "चालू"}</small></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-outline btn-sm" onclick="toggleMediaItem(${i})">${x.active === false ? "चालू करें" : "बंद करें"}</button><button class="btn btn-outline btn-sm" onclick="editMediaItem(${i})">नाम / लिंक बदलें</button><button class="btn btn-outline btn-sm" onclick="deleteMediaItem(${i})">हटाएं</button></div></div>`).join("");
     }
-    async function saveMediaItems(){if(!window.firebaseSync?.isAdmin?.()){showToast("यह सुविधा केवल एडमिन के लिए है");return false;}const ok=await window.firebaseSync.saveMedia(state.mediaItems||[]);if(ok){renderPublicMedia();renderAdminMedia();showToast("क्लाउड में सेव हो गया");}return !!ok;}
-    async function addMediaItem(kind){
-      if(!window.firebaseSync?.isAdmin?.()){showToast("सिर्फ एडमिन लिंक जोड़ सकता है");return;}
+    async function persistMediaItems() {
+      if (!window.firebaseSync?.isAdmin?.()) { showToast("सिर्फ एडमिन बदलाव कर सकता है"); return false; }
+      try {
+        const ok = await window.firebaseSync.saveMedia(state.mediaItems || []);
+        if (!ok) return false;
+        renderPublicMedia(); renderAdminMedia(); showToast("सभी बदलाव Firebase में सेव हो गए"); return true;
+      } catch(e) { showToast("Firebase सेव नहीं हुआ: " + (e?.message || e)); return false; }
+    }
+    async function addMediaItem(mode) {
+      if (!window.firebaseSync?.isAdmin?.()) { showToast("सिर्फ एडमिन लिंक जोड़ सकता है"); return; }
       let item;
-      if(kind==="ad") {const title=document.getElementById("mediaAdTitle").value.trim(),image=document.getElementById("mediaAdImage").value.trim(),url=document.getElementById("mediaAdLink").value.trim();if(!title||!image||!url){showToast("विज्ञापन का नाम, फोटो URL और लिंक भरें");return;}if(!/^https?:\/\//i.test(image)||!/^https?:\/\//i.test(url)){showToast("सही https URL डालें");return;}item={id:"m_"+Date.now(),type:"ad",title,image,url,active:true};["mediaAdTitle","mediaAdImage","mediaAdLink"].forEach(id=>document.getElementById(id).value="");}
-      else {const type=document.getElementById("mediaSocialType").value,title=document.getElementById("mediaSocialTitle").value.trim(),url=document.getElementById("mediaSocialLink").value.trim(),image=document.getElementById("mediaSocialImage").value.trim();if(!url||!/^https?:\/\//i.test(url)){showToast("सही वीडियो / पोस्ट लिंक डालें");return;}if(type!=="youtube"&&(!image||!/^https?:\/\//i.test(image))){showToast("Facebook / Instagram के लिए थंबनेल फोटो URL डालें");return;}item={id:"m_"+Date.now(),type,title:title||type.toUpperCase(),url,image,active:true};["mediaSocialTitle","mediaSocialLink","mediaSocialImage"].forEach(id=>document.getElementById(id).value="");}
-      state.mediaItems=[...(state.mediaItems||[]),item];await saveMediaItems();
+      if (mode === "ad") {
+        const title = document.getElementById("mediaAdTitle").value.trim();
+        const url = document.getElementById("mediaAdUrl").value.trim();
+        const image = document.getElementById("mediaAdImage").value.trim();
+        if (!title || !/^https?:\/\//i.test(url)) { showToast("विज्ञापन का नाम और सही https लिंक भरें"); return; }
+        if (image && !/^https?:\/\//i.test(image)) { showToast("फोटो का सही https URL डालें"); return; }
+        item = {id:"media_"+Date.now(),type:"ad",title,url,image,active:true};
+        ["mediaAdTitle","mediaAdUrl","mediaAdImage"].forEach(id => document.getElementById(id).value = "");
+      } else {
+        const type = document.getElementById("mediaSocialType").value;
+        const title = document.getElementById("mediaSocialTitle").value.trim() || type.toUpperCase();
+        const url = document.getElementById("mediaSocialUrl").value.trim();
+        if (!/^https?:\/\//i.test(url)) { showToast("सही https वीडियो / पोस्ट लिंक डालें"); return; }
+        item = {id:"media_"+Date.now(),type,title,url,active:true};
+        ["mediaSocialTitle","mediaSocialUrl"].forEach(id => document.getElementById(id).value = "");
+      }
+      state.mediaItems = [...(state.mediaItems || []), item];
+      if (!(await persistMediaItems())) state.mediaItems.pop();
     }
-    async function toggleMediaItem(i){if(!window.firebaseSync?.isAdmin?.()||!state.mediaItems?.[i])return;state.mediaItems[i].active=state.mediaItems[i].active===false;await saveMediaItems();}
-    async function deleteMediaItem(i){if(!window.firebaseSync?.isAdmin?.()||!confirm("क्या इसे हटाना चाहते हैं?"))return;state.mediaItems.splice(i,1);await saveMediaItems();}
+    async function toggleMediaItem(i) {
+      if (!window.firebaseSync?.isAdmin?.() || !state.mediaItems?.[i]) return;
+      state.mediaItems[i].active = state.mediaItems[i].active === false;
+      await persistMediaItems();
+    }
+    async function editMediaItem(i) {
+      if (!window.firebaseSync?.isAdmin?.() || !state.mediaItems?.[i]) return;
+      const item = state.mediaItems[i];
+      const title = prompt("नया नाम / टाइटल:", item.title || ""); if (title === null) return;
+      const url = prompt("नया https लिंक:", item.url || ""); if (url === null) return;
+      if (!/^https?:\/\//i.test(url.trim())) { showToast("सही https लिंक डालें"); return; }
+      const old = {...item}; item.title = title.trim(); item.url = url.trim();
+      if (!(await persistMediaItems())) state.mediaItems[i] = old;
+    }
+    async function deleteMediaItem(i) {
+      if (!window.firebaseSync?.isAdmin?.() || !state.mediaItems?.[i] || !confirm("क्या यह लिंक / विज्ञापन हटाना चाहते हैं?")) return;
+      const old = state.mediaItems.splice(i,1)[0];
+      if (!(await persistMediaItems())) state.mediaItems.splice(i,0,old);
+    }
+    window.renderPublicMedia = renderPublicMedia;
+    window.renderAdminMedia = renderAdminMedia;
+    window.addMediaItem = addMediaItem;
+    window.toggleMediaItem = toggleMediaItem;
+    window.editMediaItem = editMediaItem;
+    window.deleteMediaItem = deleteMediaItem;
 
     /* Server Backup & Code */
     function exportBackupJSON() {
@@ -2135,7 +2180,7 @@
         rates: state.rates,
         helpers: state.helpers,
         bookings: state.bookings,
-        mediaItems: state.mediaItems || []
+        photo: state.photo, upi: state.upi, payee: state.payee, ownerName: state.ownerName, businessAddress: state.businessAddress, gallery: state.gallery, mediaItems: state.mediaItems || []
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -2159,6 +2204,13 @@
       window.firebaseSync?.savePublic(); }
           if (Array.isArray(data.helpers)) { state.helpers = data.helpers; localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers));
       window.firebaseSync?.savePublic(); }
+          if (Array.isArray(data.gallery)) { state.gallery = data.gallery; localStorage.setItem(STORAGE_KEYS.gallery, JSON.stringify(state.gallery)); window.firebaseSync?.savePublic(); }
+          if (Array.isArray(data.mediaItems) && window.firebaseSync?.isAdmin?.()) { state.mediaItems = data.mediaItems; window.firebaseSync.saveMedia(state.mediaItems); }
+          if (typeof data.photo === "string") state.photo = data.photo;
+          if (typeof data.upi === "string") state.upi = data.upi;
+          if (typeof data.payee === "string") state.payee = data.payee;
+          if (typeof data.ownerName === "string") state.ownerName = data.ownerName;
+          if (typeof data.businessAddress === "string") state.businessAddress = data.businessAddress;
           if (Array.isArray(data.bookings)) { state.bookings = data.bookings; localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(state.bookings));
       if (window.firebaseSync && window.firebaseSync.isAdmin()) window.firebaseSync.saveBookings(state.bookings); }
           applyPhoneUI();
@@ -2280,6 +2332,7 @@
       document.querySelectorAll(".panel-section").forEach(s => s.classList.remove("active"));
       const sec = document.getElementById("panel-" + tabName);
       if (sec) sec.classList.add("active");
+      if (tabName === "media") renderAdminMedia();
 
     }
 
@@ -2302,11 +2355,6 @@
     window.renderServicesGrid = renderServicesGrid;
     window.renderPublicTeam = renderPublicTeam;
     window.renderHelpersTable = renderHelpersTable;
-    window.renderPublicMedia = renderPublicMedia;
-    window.renderAdminMedia = renderAdminMedia;
-    window.addMediaItem = addMediaItem;
-    window.toggleMediaItem = toggleMediaItem;
-    window.deleteMediaItem = deleteMediaItem;
     window.renderAdminBookings = renderAdminBookings;
     window.renderHelpersTable = renderHelpersTable;
     window.refreshAdminBookings = refreshAdminBookings;
@@ -2319,6 +2367,7 @@
     renderHelpersTable();
     renderAdminBookings();
     renderGallery();
+    renderPublicMedia();
     updateUpiDisplay();
   </script>
 
@@ -2558,9 +2607,15 @@
         } catch (e) { console.error("Firebase public save failed:", e); window.showToast?.("Cloud सेव नहीं हुआ: " + (e?.message || "Firebase error")); return false; }
       },
       saveMedia: async items => {
-        if (!adminUser || adminUser.uid !== ADMIN_UID) { window.showToast?.("Ads / सोशल मीडिया बदलने के लिए एडमिन लॉगिन जरूरी है"); return false; }
-        try { await set(ref(db, "public/site/mediaItems"), Array.isArray(items) ? items : []); return true; }
-        catch (e) { console.error("Firebase media save failed:", e); window.showToast?.("Ads / लिंक Cloud में सेव नहीं हुए: " + (e?.message || "Firebase Rules जाँचें")); return false; }
+        if (!adminUser || adminUser.uid !== ADMIN_UID) throw new Error("केवल एडमिन अनुमति है");
+        try {
+          await set(ref(db, "public/site/mediaItems"), Array.isArray(items) ? items : []);
+          return true;
+        } catch (e) {
+          console.error("Firebase media save failed", e);
+          window.showToast?.("Firebase में सेव नहीं हुआ: " + (e?.message || "Rules जाँचें"));
+          return false;
+        }
       },
       createBooking: async booking => {
         try {
