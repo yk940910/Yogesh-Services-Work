@@ -1093,7 +1093,8 @@
                 <th>समय व विवरण</th>
                 <th>हेल्पर असाइन</th>
                 <th>स्थिति</th>
-                <th>हटाएं</th>
+                <th>फोटो</th>
+                <th>एडिट / हटाएं</th>
               </tr>
             </thead>
             <tbody id="adminBookingsBody"></tbody>
@@ -1124,7 +1125,7 @@
               <small style="color:var(--muted);">फोटो वेबसाइट पर सभी को दिखेगी। छोटी/कंप्रेस फोटो चुनें।</small>
             </div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="addHelper()">मेंबर जोड़ें</button>
+          <button type="button" id="helperSaveBtn" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="addHelper()">मेंबर जोड़ें</button> <button type="button" id="helperCancelEditBtn" class="btn btn-secondary btn-sm" style="margin-top:8px;display:none;" onclick="cancelHelperEdit()">एडिट रद्द करें</button>
         </div>
 
         <div style="overflow-x:auto;">
@@ -1135,7 +1136,8 @@
                 <th>मोबाइल</th>
                 <th>भूमिका</th>
                 <th>स्थिति</th>
-                <th>हटाएं</th>
+                <th>फोटो</th>
+                <th>एडिट / हटाएं</th>
               </tr>
             </thead>
             <tbody id="helpersTableBody"></tbody>
@@ -1744,9 +1746,10 @@
           <td>${escapeHTML(h.phone)}</td>
           <td>${escapeHTML(h.role)}</td>
           <td>${escapeHTML(h.status)}</td>
-          <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteHelper(${i})">हटाएं</button></td>
+          <td>${h.photo ? '✅ लगी है' : 'बाद में लगा सकते हैं'}</td>
+          <td><button type="button" class="btn btn-primary btn-sm" onclick="editHelper(${i})">एडिट</button> <button type="button" class="btn btn-danger btn-sm" onclick="deleteHelper(${i})">हटाएं</button></td>
         </tr>
-      `).join("") || `<tr><td colspan="5" style="text-align:center;">कोई हेल्पर नहीं जुड़ा है</td></tr>`;
+      `).join("") || `<tr><td colspan="7" style="text-align:center;">कोई हेल्पर नहीं जुड़ा है</td></tr>`;
     }
 
     async function compressHelperPhoto(file) {
@@ -1769,41 +1772,66 @@
       return canvas.toDataURL("image/jpeg", 0.68);
     }
 
+    let editingHelperId = null;
+
+    function editHelper(idx) {
+      if (!window.firebaseSync?.isAdmin?.()) { showToast("एडिट करने के लिए Admin Login करें"); return; }
+      const h = state.helpers[idx]; if (!h) return;
+      editingHelperId = h.id;
+      document.getElementById("helperName").value = h.name || "";
+      document.getElementById("helperPhone").value = h.phone || "";
+      document.getElementById("helperRole").value = h.role || "इलेक्ट्रिकल हेल्पर";
+      document.getElementById("helperStatus").value = h.status || "सक्रिय (उपलब्ध)";
+      const photoInput = document.getElementById("helperPhotoFile"); if (photoInput) photoInput.value = "";
+      document.getElementById("helperSaveBtn").textContent = "मेंबर अपडेट करें";
+      document.getElementById("helperCancelEditBtn").style.display = "inline-block";
+      showToast("जानकारी बदलें। फोटो अभी न चुनें तो पुरानी फोटो बनी रहेगी; बाद में भी लगा सकते हैं।");
+      document.getElementById("helperName").scrollIntoView({behavior:"smooth",block:"center"});
+    }
+
+    function cancelHelperEdit() {
+      editingHelperId = null;
+      ["helperName","helperPhone"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("helperPhotoFile").value = "";
+      document.getElementById("helperSaveBtn").textContent = "मेंबर जोड़ें";
+      document.getElementById("helperCancelEditBtn").style.display = "none";
+    }
+
     async function addHelper() {
       const name = document.getElementById("helperName").value.trim();
       const phone = document.getElementById("helperPhone").value.trim();
       const role = document.getElementById("helperRole").value;
       const status = document.getElementById("helperStatus").value;
-      if (!name || !phone) {
-        showToast("कृपया हेल्पर का नाम और मोबाइल नंबर भरें");
-        return;
-      }
-      if (!window.firebaseSync?.isAdmin?.()) { showToast("मेंबर जोड़ने के लिए Admin Login करें"); return; }
-      let photo = "";
-      try { photo = await compressHelperPhoto(document.getElementById("helperPhotoFile")?.files?.[0]); }
+      if (!name || !phone) { showToast("कृपया हेल्पर का नाम और मोबाइल नंबर भरें"); return; }
+      if (!window.firebaseSync?.isAdmin?.()) { showToast("मेंबर बदलने के लिए Admin Login करें"); return; }
+      let selectedPhoto = "";
+      try { selectedPhoto = await compressHelperPhoto(document.getElementById("helperPhotoFile")?.files?.[0]); }
       catch (err) { showToast(err.message || "फोटो पढ़ी नहीं जा सकी"); return; }
-      state.helpers.push({ id: "h_" + Date.now(), name, phone, role, status, photo });
+      if (editingHelperId) {
+        const idx = state.helpers.findIndex(h => h.id === editingHelperId);
+        if (idx < 0) { showToast("मेंबर नहीं मिला"); cancelHelperEdit(); return; }
+        const old = state.helpers[idx];
+        state.helpers[idx] = {...old, name, phone, role, status, photo: selectedPhoto || old.photo || ""};
+      } else {
+        state.helpers.push({ id: "h_" + Date.now(), name, phone, role, status, photo: selectedPhoto || "" });
+      }
       state.publicTeam = state.helpers.map(({id,name,phone,role,status,photo}) => ({id,name,phone,role,status,photo: photo || ""}));
       localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers));
-      window.firebaseSync?.saveHelpers();
-      document.getElementById("helperName").value = "";
-      document.getElementById("helperPhone").value = "";
-      const helperPhotoInput = document.getElementById("helperPhotoFile"); if (helperPhotoInput) helperPhotoInput.value = "";
-      renderPublicTeam();
-      renderHelpersTable();
-      renderAdminBookings();
-      showToast("नया हेल्पर/मेंबर जुड़ गया");
+      const saved = await window.firebaseSync?.saveHelpers?.();
+      renderPublicTeam(); renderHelpersTable(); renderAdminBookings();
+      cancelHelperEdit();
+      showToast(saved === false ? "Cloud में सेव नहीं हुआ; Firebase नियम जाँचें" : "टीम मेंबर की जानकारी सेव हो गई");
     }
 
-    function deleteHelper(idx) {
+    async function deleteHelper(idx) {
+      if (!window.firebaseSync?.isAdmin?.()) { showToast("हटाने के लिए Admin Login करें"); return; }
+      if (!confirm("क्या इस टीम मेंबर को हटाना चाहते हैं?")) return;
       state.helpers.splice(idx, 1);
       state.publicTeam = state.helpers.map(({id,name,phone,role,status,photo}) => ({id,name,phone,role,status,photo: photo || ""}));
       localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers));
-      window.firebaseSync?.saveHelpers();
-      renderPublicTeam();
-      renderHelpersTable();
-      renderAdminBookings();
-      showToast("मेंबर हटा दिया गया");
+      const saved = await window.firebaseSync?.saveHelpers?.();
+      renderPublicTeam(); renderHelpersTable(); renderAdminBookings();
+      showToast(saved === false ? "Cloud में बदलाव सेव नहीं हुआ" : "मेंबर हटा दिया गया");
     }
 
     let adminBookingView = "all";
