@@ -748,6 +748,17 @@
     }
 
 
+
+    @media (max-width: 640px){
+      .modal-backdrop{align-items:flex-start;padding:8px;}
+      .modal-card{max-height:calc(100dvh - 16px);padding:14px!important;width:100%;}
+      .panel-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:10px 0;scrollbar-width:thin;}
+      .panel-tab{flex:0 0 auto;white-space:nowrap;}
+      #panel-helpers{padding-bottom:18px;}
+      #panel-helpers .card{padding:14px;}
+      #panel-helpers table{min-width:620px;}
+    }
+
     /* VERSION 3.0 — fresh emerald / indigo visual system */
     :root{--navy:#10233f;--navy-2:#174c68;--saffron:#0f9f83;--saffron-dark:#087f6b;--gold:#f5b942;--bg:#f3f7fb;--card:#ffffff;--text:#17263b;--muted:#64748b;--border:#dbe5ef;--green:#087f5b;--shadow:0 18px 45px rgba(16,35,63,.10)}
     body{background:radial-gradient(ellipse at 10% 0%,rgba(15,159,131,.08),transparent 34%),linear-gradient(180deg,#f7fafc 0%,#edf3f8 100%);color:#17263b}
@@ -774,9 +785,9 @@
     input,select,textarea{border:1px solid #d6e1ec!important;border-radius:12px!important;background:#fbfdff!important;min-height:44px;transition:border-color .18s,box-shadow .18s}
     input:focus,select:focus,textarea:focus{outline:none;border-color:#0f9f83!important;box-shadow:0 0 0 3px rgba(15,159,131,.13)!important}
     .modal-backdrop{backdrop-filter:blur(8px);background:rgba(7,19,35,.68)}
-    .modal-card{border-radius:22px!important;overflow:hidden}
+    .modal-card{border-radius:22px!important;overflow-x:hidden!important;overflow-y:auto!important;max-height:calc(100vh - 28px);overscroll-behavior:contain}
     .modal-head{background:linear-gradient(120deg,#10233f,#087f75);color:white;padding:17px 20px}
-    .panel-tabs{gap:8px;padding:12px 0}
+    .panel-tabs{gap:8px;padding:12px 0;position:sticky;top:0;z-index:5;background:#fff;flex-shrink:0}
     .panel-tab{border-radius:999px!important;padding:9px 14px!important}
     .panel-tab.active{background:#0f9f83!important;color:#fff!important;border-color:#0f9f83!important}
     table{border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px;width:100%}
@@ -1749,7 +1760,7 @@
           <td>${h.photo ? '✅ लगी है' : 'बाद में लगा सकते हैं'}</td>
           <td><button type="button" class="btn btn-primary btn-sm" onclick="editHelper(${i})">एडिट</button> <button type="button" class="btn btn-danger btn-sm" onclick="deleteHelper(${i})">हटाएं</button></td>
         </tr>
-      `).join("") || `<tr><td colspan="7" style="text-align:center;">कोई हेल्पर नहीं जुड़ा है</td></tr>`;
+      `).join("") || `<tr><td colspan="6" style="text-align:center;">कोई हेल्पर नहीं जुड़ा है</td></tr>`;
     }
 
     async function compressHelperPhoto(file) {
@@ -1777,6 +1788,8 @@
     function editHelper(idx) {
       if (!window.firebaseSync?.isAdmin?.()) { showToast("एडिट करने के लिए Admin Login करें"); return; }
       const h = state.helpers[idx]; if (!h) return;
+      // पुराने रिकॉर्ड में ID न हो तो इसी मेंबर को स्थायी ID दें, ताकि एडिट करने पर नया मेंबर न बने।
+      if (!h.id) h.id = "h_" + Date.now() + "_" + idx;
       editingHelperId = h.id;
       document.getElementById("helperName").value = h.name || "";
       document.getElementById("helperPhone").value = h.phone || "";
@@ -1820,7 +1833,7 @@
       const saved = await window.firebaseSync?.saveHelpers?.();
       renderPublicTeam(); renderHelpersTable(); renderAdminBookings();
       cancelHelperEdit();
-      showToast(saved === false ? "Cloud में सेव नहीं हुआ; Firebase नियम जाँचें" : "टीम मेंबर की जानकारी सेव हो गई");
+      showToast(saved === true ? "टीम मेंबर की जानकारी Cloud में सेव हो गई" : "जानकारी इस डिवाइस पर बदली, लेकिन Cloud में सेव नहीं हुई। इंटरनेट/Firebase जाँचें।");
     }
 
     async function deleteHelper(idx) {
@@ -1831,7 +1844,7 @@
       localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers));
       const saved = await window.firebaseSync?.saveHelpers?.();
       renderPublicTeam(); renderHelpersTable(); renderAdminBookings();
-      showToast(saved === false ? "Cloud में बदलाव सेव नहीं हुआ" : "मेंबर हटा दिया गया");
+      showToast(saved === true ? "मेंबर हटाकर Cloud में सेव कर दिया गया" : "मेंबर इस डिवाइस से हटाया, लेकिन Cloud में सेव नहीं हुआ। इंटरनेट/Firebase जाँचें।");
     }
 
     let adminBookingView = "all";
@@ -2326,9 +2339,10 @@
       if (!stopHelpersListener) {
         stopHelpersListener = onValue(helpersRef, snapshot => {
           const rawHelpers = snapshot.val();
-          window.state.helpers = Array.isArray(rawHelpers)
+          window.state.helpers = (Array.isArray(rawHelpers)
             ? rawHelpers.filter(Boolean)
-            : (rawHelpers && typeof rawHelpers === "object" ? Object.values(rawHelpers).filter(Boolean) : []);
+            : (rawHelpers && typeof rawHelpers === "object" ? Object.values(rawHelpers).filter(Boolean) : []))
+            .map((helper, index) => ({ ...helper, id: helper.id || ("h_legacy_" + index + "_" + Date.now()) }));
           window.__cloudApplying = true;
           localStorage.setItem("yogesh_srv_helpers_v1", JSON.stringify(window.state.helpers));
           window.__cloudApplying = false;
