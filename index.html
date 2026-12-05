@@ -825,7 +825,7 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="hero-tag" id="siteHeroAddress">मोहल्ला नरगड़ी, वार्ड नं. 5, बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर (कोटपूतली-बहरोड़), पिन 301024</span>
+        <span class="hero-tag" id="siteHeroAddress">बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर (कोटपूतली-बहरोड़), पिन 301024</span>
         <h1>योगेश इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग सेवाएं</h1>
         <p class="lead">
           घरेलू वायरिंग, एमसीबी/पैनल, इन्वर्टर व बैटरी सर्विसिंग, नल/टंकी/मोटर/पाइपलाइन प्लंबिंग और आर्क वेल्डिंग (गेट, ग्रिल, टिन शेड व लोहे के काम) के लिए भरोसेमंद, साफ और टिकाऊ सेवा।
@@ -857,7 +857,7 @@
           <span>आर्क वेल्डिंग</span>
         </div>
         <input type="file" id="photoFileInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
-        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <div id="profileAdminControls" class="admin-only-ui" style="display:none; gap:8px; justify-content:center; flex-wrap:wrap;">
           <button type="button" class="btn btn-navy btn-sm" onclick="document.getElementById('photoFileInput').click()">📷 फ़ोटो बदलें / अपलोड करें</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="resetPhoto()">रीसेट</button>
         </div>
@@ -931,7 +931,7 @@
               </div>
               <div class="form-group full">
                 <label for="custAddress">गांव / मोहल्ला व पूरा पता *</label>
-                <input type="text" id="custAddress" required placeholder="जैसे: बास नरबद, वार्ड 5, नारायणपुर" />
+                <input type="text" id="custAddress" required placeholder="जैसे: बास नरबद, नारायणपुर" />
                 <div class="quick-villages">
                   <span class="village-chip" onclick="setVillage('बास नरबद')">बास नरबद</span>
                   <span class="village-chip" onclick="setVillage('पृथ्वीपुरा')">पृथ्वीपुरा</span>
@@ -996,7 +996,7 @@
           <h2 class="sec-title">हमारी टीम व हेल्पर</h2>
           <p class="sec-sub">मुख्य एडमिन योगेश कुमार सैनी के साथ जुड़े हुए हेल्पर और टीम सदस्य।</p>
         </div>
-        <button class="btn btn-navy btn-sm" onclick="openPanel('admin')">👥 हेल्पर जोड़ें / मैनेज करें</button>
+        <button class="btn btn-navy btn-sm admin-only-ui" id="helperManagePublicBtn" style="display:none;" onclick="openPanel('helpers')">👥 हेल्पर जोड़ें / मैनेज करें</button>
       </div>
       <div class="team-grid" id="publicTeamGrid"></div>
     </div>
@@ -1019,7 +1019,7 @@
   <footer>
     <div class="container">
       <p id="siteFooterBusiness" style="font-weight:700; color:#fff; margin-bottom:4px;">योगेश इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग सेवाएं</p>
-      <p id="siteFooterAddress">मोहल्ला नरगड़ी, वार्ड नं. 5, बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर, जिला कोटपूतली-बहरोड़, राजस्थान - 301024</p>
+      <p id="siteFooterAddress">बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर, जिला कोटपूतली-बहरोड़, राजस्थान - 301024</p>
       <p style="margin-top:6px; font-size:0.82rem; color:#94a3b8;">© 2026 योगेश सर्विसेज • मुख्य एडमिन व सर्वर कंट्रोल: योगेश कुमार सैनी</p>
     </div>
   </footer>
@@ -1296,7 +1296,7 @@
       upi: localStorage.getItem(STORAGE_KEYS.upi) || "8058933778@ibl",
       payee: localStorage.getItem(STORAGE_KEYS.payee) || "योगेश इलेक्ट्रिक",
       ownerName: localStorage.getItem(STORAGE_KEYS.ownerName) || "योगेश कुमार सैनी",
-      businessAddress: localStorage.getItem(STORAGE_KEYS.businessAddress) || "मोहल्ला नरगड़ी, वार्ड नं. 5, बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर, जिला कोटपूतली-बहरोड़, राजस्थान - 301024",
+      businessAddress: localStorage.getItem(STORAGE_KEYS.businessAddress) || "बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर, जिला कोटपूतली-बहरोड़, राजस्थान - 301024",
       gallery: loadJSON(STORAGE_KEYS.gallery, []),
       activeCat: "all"
     };
@@ -2363,6 +2363,9 @@
       if (loginBtn) loginBtn.style.display = adminUser ? "none" : "inline-flex";
       if (logoutBtn) logoutBtn.style.display = adminUser ? "inline-flex" : "none";
       if (phoneSetBtn) phoneSetBtn.style.display = adminUser ? "inline-flex" : "none";
+      document.querySelectorAll(".admin-only-ui").forEach(el => {
+        el.style.display = adminUser ? (el.id === "profileAdminControls" ? "flex" : "inline-flex") : "none";
+      });
  
       if (user && user.uid !== ADMIN_UID) {
         signOut(auth).catch(console.error);
