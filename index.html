@@ -1488,7 +1488,7 @@
       ].join("\n");
     }
 
-    function submitBooking(e) {
+    async function submitBooking(e) {
       e.preventDefault();
       const data = {
         id: "BK-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
@@ -1506,14 +1506,14 @@
 
       state.bookings.unshift(data);
       localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(state.bookings));
-      if (window.firebaseSync) window.firebaseSync.createBooking(data);
+      const cloudSaved = window.firebaseSync ? await window.firebaseSync.createBooking(data) : false;
       renderAdminBookings();
 
       const text = buildReceiptText(data);
       document.getElementById("receiptText").textContent = text;
       document.getElementById("receiptWaBtn").href = `https://wa.me/91${cleanPhone(state.phone)}?text=${encodeURIComponent(text)}`;
       document.getElementById("receiptBox").classList.add("show");
-      showToast("बुकिंग सेव और रसीद तैयार हो गई");
+      showToast(cloudSaved ? "बुकिंग Cloud में सेव हो गई" : "बुकिंग इस डिवाइस पर सेव हुई; Cloud सेविंग नहीं हुई");
     }
 
     function sendFormDirectToWhatsApp() {
@@ -1750,7 +1750,7 @@
       }
       state.helpers.push({ id: "h_" + Date.now(), name, phone, role, status });
       localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers));
-      window.firebaseSync?.savePublic();
+      window.firebaseSync?.saveHelpers();
       document.getElementById("helperName").value = "";
       document.getElementById("helperPhone").value = "";
       renderPublicTeam();
@@ -1762,7 +1762,7 @@
     function deleteHelper(idx) {
       state.helpers.splice(idx, 1);
       localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers));
-      window.firebaseSync?.savePublic();
+      window.firebaseSync?.saveHelpers();
       renderPublicTeam();
       renderHelpersTable();
       renderAdminBookings();
@@ -1777,18 +1777,19 @@
       adminBookingView = ["all", "active", "completed"].includes(view) ? view : "all";
       renderAdminBookings();
     }
-    function completeBooking(idx, completed) {
+    async function completeBooking(idx, completed) {
       const booking = state.bookings[idx];
       if (!booking) return;
       booking.status = completed ? "काम पूरा हुआ ✅" :
         (booking.assignedHelper ? "हेल्पर को सौंपा गया" : "नई बुकिंग");
       booking.completedAt = completed ? new Date().toISOString() : null;
       localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(state.bookings));
+      let cloudSaved = false;
       if (window.firebaseSync && window.firebaseSync.isAdmin()) {
-        window.firebaseSync.saveBookings(state.bookings);
+        cloudSaved = await window.firebaseSync.saveBookings(state.bookings);
       }
       renderAdminBookings();
-      showToast(completed ? "बुकिंग पूरी हुई — Cloud में सेव हो रही है" : "बुकिंग फिर से जारी कर दी गई");
+      showToast(cloudSaved ? (completed ? "बुकिंग पूरी हुई और Cloud में सेव हो गई" : "बुकिंग फिर से जारी करके Cloud में सेव कर दी गई") : "स्थिति इस डिवाइस पर बदली; Cloud सेविंग की जाँच करें");
     }
 
     function renderAdminBookings() {
@@ -2128,7 +2129,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, push, onValue, get, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, set, push, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
@@ -2160,7 +2161,8 @@
     let stopHelpersListener = null;
 
     const publicRef = ref(db, "public/site");
-    const bookingsRef = ref(db, "private/bookings");
+    const bookingsRef = ref(db, "public/bookingRequests");
+    const legacyBookingsRef = ref(db, "private/bookings");
     const helpersRef = ref(db, "private/helpers");
 
     // Admin-only data is kept in memory only while an authorized admin is signed in.
@@ -2202,9 +2204,7 @@
         window.state.rates = data.rates;
         localStorage.setItem("yogesh_srv_rates_v1", JSON.stringify(data.rates));
       }
-      // पुराने डेमो टीम नाम लोड न करें; नई टीम एडमिन खुद जोड़ेगा।
-      window.state.helpers = [];
-      localStorage.setItem("yogesh_srv_helpers_v1", "[]");
+      // Helpers are private admin data. Never clear them while public settings load.
       if (typeof data.photo === "string") {
         window.state.photo = data.photo;
         if (data.photo) document.getElementById("profilePhotoImg").src = data.photo;
@@ -2259,9 +2259,12 @@
 
       if (!stopHelpersListener) {
         stopHelpersListener = onValue(helpersRef, snapshot => {
-          window.state.helpers = [];
+          const rawHelpers = snapshot.val();
+          window.state.helpers = Array.isArray(rawHelpers)
+            ? rawHelpers.filter(Boolean)
+            : (rawHelpers && typeof rawHelpers === "object" ? Object.values(rawHelpers).filter(Boolean) : []);
           window.__cloudApplying = true;
-          localStorage.setItem("yogesh_srv_helpers_v1", "[]");
+          localStorage.setItem("yogesh_srv_helpers_v1", JSON.stringify(window.state.helpers));
           window.__cloudApplying = false;
           window.renderPublicTeam?.();
           window.renderHelpersTable?.();
@@ -2305,16 +2308,21 @@
           throw new Error("यह ईमेल एडमिन अकाउंट नहीं है।");
         }
         adminUser = credential.user;
-        // पुराने डेमो हेल्पर/टीम नाम Firebase से भी हटाएँ।
-        window.state.helpers = [];
-        localStorage.setItem("yogesh_srv_helpers_v1", "[]");
-        await remove(helpersRef);
+        // One-time safe migration: retain older private bookings while moving them into the
+        // unified bookingRequests node used for new public submissions and admin updates.
+        const [oldBookingsSnap, newBookingsSnap] = await Promise.all([get(legacyBookingsRef), get(bookingsRef)]);
+        const oldBookings = oldBookingsSnap.val() || {};
+        const newBookings = newBookingsSnap.val() || {};
+        const mergedBookings = { ...oldBookings, ...newBookings };
+        if (Object.keys(mergedBookings).length && Object.keys(newBookings).length !== Object.keys(mergedBookings).length) {
+          await set(bookingsRef, mergedBookings);
+        }
+        // Preserve existing helper records. Initialize only when the cloud node is absent.
         // Initialize shared public data on first login if it has not been created yet.
         const snap = await get(publicRef);
         if (!snap.exists()) await set(publicRef, {
           phone: window.state.phone,
           rates: window.state.rates,
-          helpers: window.state.helpers.map(({id,name,phone,role,status}) => ({id,name,phone,role,status})),
           photo: window.state.photo || "",
           upi: window.state.upi || "8058933778@ibl",
           payee: window.state.payee || "योगेश इलेक्ट्रिक",
@@ -2323,7 +2331,10 @@
           gallery: window.state.gallery || []
         });
         const helperSnap = await get(helpersRef);
-        if (!helperSnap.exists()) await set(helpersRef, window.state.helpers);
+        if (!helperSnap.exists()) {
+          const localHelpers = Array.isArray(window.state.helpers) ? window.state.helpers : [];
+          await set(helpersRef, localHelpers);
+        }
       },
       savePublic: async () => {
         if (!adminUser || window.__cloudApplying) return;
@@ -2331,33 +2342,38 @@
           await set(publicRef, {
             phone: window.state.phone,
             rates: window.state.rates,
-            helpers: window.state.helpers.map(({id,name,phone,role,status}) => ({id,name,phone,role,status})),
-            photo: window.state.photo || "",
+              photo: window.state.photo || "",
             upi: window.state.upi || "8058933778@ibl",
             payee: window.state.payee || "योगेश इलेक्ट्रिक",
             ownerName: window.state.ownerName || "योगेश कुमार सैनी",
             businessAddress: window.state.businessAddress || "बास नरबद, नारायणपुर",
             gallery: window.state.gallery || []
           });
-        } catch (e) { console.error(e); window.showToast?.("Cloud सेव नहीं हुआ; Firebase Rules जाँचें"); }
+          return true;
+        } catch (e) { console.error("Firebase public save failed:", e); window.showToast?.("Cloud सेव नहीं हुआ: " + (e?.message || "Firebase error")); return false; }
       },
       createBooking: async booking => {
         try {
+          if (!booking || !booking.id || !booking.trackingPin) throw new Error("Booking ID या Tracking PIN नहीं मिला");
           const itemRef = push(bookingsRef);
           await set(itemRef, {...booking, createdAtMs: Date.now()});
           await set(ref(db, "public/tracking/" + booking.id + "/" + booking.trackingPin), {
             status: booking.status || "नई बुकिंग"
           });
-          window.showToast?.("बुकिंग Firebase पर भी सेव हो गई");
+          return true;
         } catch (e) {
-          console.error(e);
-          window.showToast?.("बुकिंग लोकल सेव हुई, Cloud में नहीं। Firebase Rules जाँचें।");
+          console.error("Firebase booking create failed:", e);
+          window.showToast?.("Cloud में बुकिंग सेव नहीं हुई: " + (e?.message || "Firebase Rules जाँचें"));
+          return false;
         }
       },
       saveHelpers: async () => {
-        if (!adminUser || adminUser.uid !== ADMIN_UID) return;
-        try { await set(helpersRef, window.state.helpers); }
-        catch (e) { console.error(e); window.showToast?.("हेल्पर Cloud में सेव नहीं हुए"); }
+        if (!adminUser || adminUser.uid !== ADMIN_UID) {
+          window.showToast?.("हेल्पर सेव करने के लिए एडमिन लॉगिन करें");
+          return false;
+        }
+        try { await set(helpersRef, window.state.helpers); return true; }
+        catch (e) { console.error("Firebase helper save failed:", e); window.showToast?.("हेल्पर Cloud में सेव नहीं हुए: " + (e?.message || "Firebase error")); return false; }
       },
       saveBookings: async list => {
         if (!adminUser) return;
@@ -2373,7 +2389,8 @@
               status: b.status || "नई बुकिंग"
             });
           }
-        } catch (e) { console.error(e); window.showToast?.("बुकिंग अपडेट Cloud में सेव नहीं हुआ"); }
+          return true;
+        } catch (e) { console.error("Firebase bookings save failed:", e); window.showToast?.("बुकिंग अपडेट Cloud में सेव नहीं हुआ: " + (e?.message || "Firebase Rules जाँचें")); return false; }
       },
       getBookingStatus: async (bookingId, trackingPin) => {
         const snap = await get(ref(db, "public/tracking/" + bookingId + "/" + trackingPin));
@@ -2413,7 +2430,7 @@
       if (window.__cloudApplying || !window.firebaseSync?.isAdmin?.()) return;
       if (key === "yogesh_srv_helpers_v1") {
         window.firebaseSync.saveHelpers();
-      } else if (["yogesh_srv_phone_v1","yogesh_srv_rates_v1","yogesh_srv_photo_v1","yogesh_srv_upi_v1","yogesh_srv_payee_v1","yogesh_srv_gallery_v1"].includes(key)) {
+      } else if (["yogesh_srv_phone_v1","yogesh_srv_rates_v1","yogesh_srv_photo_v1","yogesh_srv_upi_v1","yogesh_srv_payee_v1","yogesh_srv_owner_name_v1","yogesh_srv_business_address_v1","yogesh_srv_gallery_v1"].includes(key)) {
         window.firebaseSync.savePublic();
       }
     };
