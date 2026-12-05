@@ -1170,6 +1170,7 @@
           <h3 style="color:var(--navy);margin-bottom:8px;">📷 गैलरी में फोटो जोड़ें</h3>
           <p style="font-size:.85rem;color:var(--muted);margin-bottom:8px;">फोटो Firebase Storage में अपलोड होगी और सभी विज़िटर को दिखाई देगी।</p>
           <input type="file" id="galleryUploadInput" accept="image/*" multiple>
+          <small style="display:block;color:var(--muted);margin-top:5px;">फ्री क्लाउड सेविंग: फोटो अपने-आप छोटी होकर सेव होगी (अधिकतम 10 फोटो, हर फोटो 250 KB तक)।</small>
           <button type="button" id="galleryUploadButton" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="uploadGalleryPhotos()">फोटो अपलोड करें</button>
           <div id="galleryUploadProgressWrap" style="display:none;margin-top:12px;">
             <div style="display:flex;justify-content:space-between;gap:10px;font-size:.85rem;margin-bottom:5px;"><strong id="galleryUploadStatus">अपलोड शुरू हो रहा है…</strong><strong id="galleryUploadPercent">0%</strong></div>
@@ -1605,10 +1606,11 @@
       const status = document.getElementById("galleryUploadStatus");
       const button = document.getElementById("galleryUploadButton");
       if (!files.length) { showToast("पहले फोटो चुनें"); return; }
+      if ((state.gallery || []).length + files.length > 10) { showToast("फ्री प्लान में गैलरी में अधिकतम 10 फोटो रखें। पहले कुछ पुरानी फोटो हटाएँ।"); return; }
       try {
         for (const file of files) {
           if (!file.type.startsWith("image/")) throw new Error("कृपया JPG, PNG या WEBP फोटो चुनें।");
-          if (file.size > 10 * 1024 * 1024) throw new Error("फोटो 10 MB से बड़ी है। छोटी फोटो चुनें।");
+          if (file.size > 10 * 1024 * 1024) throw new Error("मूल फोटो 10 MB से बड़ी है। छोटी फोटो चुनें।");
         }
         wrap.style.display = "block";
         button.disabled = true;
@@ -1628,7 +1630,8 @@
           bar.value = Math.round((completedBytes / totalBytes) * 100);
           percent.textContent = bar.value + "%";
         }
-        await window.firebaseSync.savePublic();
+        const cloudSaved = await window.firebaseSync.savePublic();
+        if (!cloudSaved) throw new Error("फोटो Firebase Database में सेव नहीं हुई। Database Rules और इंटरनेट जाँचें।");
         localStorage.setItem(STORAGE_KEYS.gallery, JSON.stringify(state.gallery));
         renderGallery();
         input.value = "";
@@ -1655,7 +1658,8 @@
         await window.firebaseSync.deleteGalleryImage(item.path);
         state.gallery.splice(index, 1);
         localStorage.setItem(STORAGE_KEYS.gallery, JSON.stringify(state.gallery));
-        await window.firebaseSync.savePublic();
+        const cloudSaved = await window.firebaseSync.savePublic();
+        if (!cloudSaved) throw new Error("फोटो हटाने का बदलाव Cloud में सेव नहीं हुआ");
         renderGallery();
         showToast("फोटो गैलरी से हटा दी गई");
       } catch (err) {
@@ -2130,7 +2134,6 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, set, push, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-    import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
@@ -2147,7 +2150,6 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
     const auth = getAuth(app);
-    const storage = getStorage(app);
     // Keep the admin session on this browser until the user explicitly logs out.
     // Do not block the page's Firebase setup while persistence is being initialized.
     const persistenceReady = setPersistence(auth, browserLocalPersistence).catch(error => {
@@ -2398,20 +2400,51 @@
       },
       uploadGalleryImage: async (file, caption, onProgress) => {
         if (!adminUser || adminUser.uid !== ADMIN_UID) throw new Error("Admin only");
-        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-        const path = "gallery/" + Date.now() + "_" + safeName;
-        const target = storageRef(storage, path);
-        const task = uploadBytesResumable(target, file, {contentType: file.type});
-        await new Promise((resolve, reject) => {
-          task.on("state_changed", snapshot => {
-            if (typeof onProgress === "function") onProgress(snapshot.bytesTransferred, snapshot.totalBytes);
-          }, reject, resolve);
+        // Free-plan image storage: compress in the browser and save a small data URL
+        // inside Realtime Database. Firebase Storage / Blaze billing is not required.
+        const makeDataUrl = async (blob) => new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.onerror = () => reject(new Error("फोटो पढ़ी नहीं जा सकी"));
+          reader.readAsDataURL(blob);
         });
-        return {path, url: await getDownloadURL(target), caption};
+        let bitmap;
+        try { bitmap = await createImageBitmap(file); }
+        catch { throw new Error("यह फोटो खुल नहीं रही। JPG, PNG या WEBP फोटो चुनें।"); }
+        try {
+          let width = bitmap.width, height = bitmap.height;
+          const maxSide = 960;
+          if (Math.max(width, height) > maxSide) {
+            const scale = maxSide / Math.max(width, height);
+            width = Math.round(width * scale); height = Math.round(height * scale);
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width; canvas.height = height;
+          const ctx = canvas.getContext("2d", {alpha:false});
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(bitmap, 0, 0, width, height);
+          let blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.68));
+          if (!blob) throw new Error("फोटो कम्प्रेस नहीं हो सकी");
+          if (blob.size > 250 * 1024) {
+            const scale = 800 / Math.max(width, height);
+            const smaller = document.createElement("canvas");
+            smaller.width = Math.max(1, Math.round(width * Math.min(1, scale)));
+            smaller.height = Math.max(1, Math.round(height * Math.min(1, scale)));
+            const smallCtx = smaller.getContext("2d", {alpha:false});
+            smallCtx.fillStyle = "#ffffff"; smallCtx.fillRect(0, 0, smaller.width, smaller.height);
+            smallCtx.drawImage(canvas, 0, 0, smaller.width, smaller.height);
+            blob = await new Promise(resolve => smaller.toBlob(resolve, "image/jpeg", 0.52));
+          }
+          if (!blob || blob.size > 250 * 1024) throw new Error("फोटो 250 KB से कम नहीं हुई। कृपया छोटी फोटो चुनें।");
+          const url = await makeDataUrl(blob);
+          if (typeof onProgress === "function") onProgress(file.size, file.size);
+          return {path: "rtdb-gallery-" + Date.now() + "-" + Math.random().toString(36).slice(2,8), url, caption};
+        } finally { bitmap.close?.(); }
       },
       deleteGalleryImage: async path => {
         if (!adminUser || adminUser.uid !== ADMIN_UID) throw new Error("Admin only");
-        await deleteObject(storageRef(storage, path));
+        // Image bytes live in public/site.gallery; removing the gallery entry removes the image.
+        return true;
       },
       logout: async () => {
         // Sign out at Firebase first, then immediately clear all admin-only client state.
