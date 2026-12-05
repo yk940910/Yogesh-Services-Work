@@ -231,7 +231,6 @@
     .st-done { background: var(--green-bg); color: var(--green); }
     .st-new { background: #dbeafe; color: #1d4ed8; }
 
-    /* Modal / Panels — स्क्रॉलिंग सुधारी गई */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -594,4 +593,504 @@
 
       <div class="panel-tabs">
         <button class="panel-tab active" data-tab="price" onclick="switchPanelTab('price')">💰 रेट लिस्ट एडिट</button>
-        <button class="panel-tab" data-tab
+        <button class="panel-tab" data-tab="admin" onclick="switchPanelTab('admin')">🛡️ एडमिन व बुकिंग</button>
+        <button class="panel-tab" data-tab="helpers" onclick="switchPanelTab('helpers')">👷 हेल्पर / मेंबर</button>
+        <button class="panel-tab" data-tab="settings" onclick="switchPanelTab('settings')">⚙️ सेटिंग व गैलरी</button>
+        <button class="panel-tab" data-tab="server" onclick="switchPanelTab('server')">💾 डेटा बैकअप</button>
+        <button class="panel-tab" data-tab="media" onclick="switchPanelTab('media')">📢 Ads / सोशल लिंक</button>
+      </div>
+
+      <div id="panel-price" class="panel-section active">
+        <div class="card" style="background:#f8fafc; margin-bottom:14px;">
+          <h4 style="color:var(--navy); font-weight:800; margin-bottom:8px;">+ नया काम / रेट जोड़ें</h4>
+          <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+            <select id="newRateCat">
+              <option value="electrical">इलेक्ट्रिकल</option>
+              <option value="plumbing">प्लंबिंग</option>
+              <option value="welding">वेल्डिंग</option>
+            </select>
+            <input type="text" id="newRateName" placeholder="काम का नाम" />
+            <input type="number" id="newRatePrice" placeholder="रेट (₹)" min="0" />
+            <input type="text" id="newRateUnit" placeholder="इकाई (जैसे: विज़िट, फ़ीट)" />
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="addRateItem()">सूची में जोड़ें</button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>श्रेणी</th>
+                <th>काम का नाम</th>
+                <th>रेट (₹)</th>
+                <th>इकाई</th>
+                <th>हटाएं</th>
+              </tr>
+            </thead>
+            <tbody id="editRateTableBody"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-whatsapp" onclick="saveRateChanges()">सभी रेट सेव करें</button>
+          <button type="button" class="btn btn-outline" onclick="resetDefaultRates()">डिफ़ॉल्ट रेट रीसेट करें</button>
+        </div>
+      </div>
+
+      <div id="panel-admin" class="panel-section">
+        <div class="admin-booking-toolbar">
+          <div><strong>📥 ग्राहक की सभी बुकिंग</strong><br><small style="color:var(--muted)">यह सूची केवल एडमिन लॉगिन के बाद दिखाई देती है।</small></div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span>कुल बुकिंग</span><span id="adminBookingCount" class="admin-booking-count">0</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="setBookingView('all')">सभी बुकिंग</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="setBookingView('active')">नई / जारी</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="setBookingView('completed')">✅ पूरी हुई बुकिंग</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="refreshAdminBookings()">↻ रिफ्रेश</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>ग्राहक व फोन</th>
+                <th>काम व पता</th>
+                <th>समय व विवरण</th>
+                <th>हेल्पर असाइन</th>
+                <th>स्थिति</th>
+                <th>फोटो / एक्शन</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="panel-helpers" class="panel-section">
+        <div class="card" style="background:#f8fafc; margin-bottom:14px;">
+          <h4 style="color:var(--navy); font-weight:800; margin-bottom:8px;">+ नया हेल्पर / टीम मेंबर जोड़ें</h4>
+          <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
+            <input type="text" id="helperName" placeholder="हेल्पर का नाम *" />
+            <input type="tel" id="helperPhone" placeholder="मोबाइल नंबर *" />
+            <select id="helperRole">
+              <option value="इलेक्ट्रिकल हेल्पर">इलेक्ट्रिकल हेल्पर</option>
+              <option value="प्लंबिंग हेल्पर">प्लंबिंग हेल्पर</option>
+              <option value="वेल्डिंग हेल्पर">वेल्डिंग हेल्पर</option>
+              <option value="फील्ड कोऑर्डिनेटर">फील्ड कोऑर्डिनेटर</option>
+            </select>
+            <select id="helperStatus">
+              <option value="सक्रिय (उपलब्ध)">सक्रिय (उपलब्ध)</option>
+              <option value="ऑफलाइन">ऑफलाइन</option>
+            </select>
+            <input type="file" id="helperPhotoInput" accept="image/jpeg,image/png,image/webp" />
+          </div>
+          <button type="button" id="addHelperBtn" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="addHelper()">मेंबर जोड़ें</button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>नाम</th>
+                <th>मोबाइल</th>
+                <th>भूमिका</th>
+                <th>स्थिति</th>
+                <th>एडिट / फोटो</th>
+                <th>हटाएं</th>
+              </tr>
+            </thead>
+            <tbody id="helpersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="panel-settings" class="panel-section">
+        <div class="card" style="margin-bottom:14px;">
+          <h3 style="color:var(--navy);margin-bottom:10px;">वेबसाइट की मुख्य सेटिंग</h3>
+          <div class="form-grid" style="opacity:1;transform:none;pointer-events:auto;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+            <div class="form-group">
+              <label for="settingsOwnerName">आपका नाम</label>
+              <input id="settingsOwnerName" type="text" placeholder="पूरा नाम">
+            </div>
+            <div class="form-group" style="grid-column:1/-1;">
+              <label for="settingsAddress">आपका पूरा व्यवसाय / दुकान का पता</label>
+              <textarea id="settingsAddress" rows="2" placeholder="मोहल्ला, गांव, तहसील, जिला, राज्य और पिन कोड"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="settingsPhone">मोबाइल / WhatsApp नंबर</label>
+              <input id="settingsPhone" type="tel" maxlength="12" placeholder="10 अंकों का नंबर">
+            </div>
+            <div class="form-group">
+              <label for="settingsUpi">UPI ID</label>
+              <input id="settingsUpi" type="text" placeholder="name@bank">
+            </div>
+            <div class="form-group">
+              <label for="settingsPayee">UPI पर दिखने वाला नाम</label>
+              <input id="settingsPayee" type="text" placeholder="व्यापार का नाम">
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveWebsiteSettings()">सेटिंग सेव करें</button>
+        </div>
+        <div class="card">
+          <h3 style="color:var(--navy);margin-bottom:8px;">📷 गैलरी में फोटो जोड़ें</h3>
+          <p style="font-size:.85rem;color:var(--muted);margin-bottom:8px;">फोटो Firebase में अपलोड होगी और सभी विज़िटर को दिखाई देगी।</p>
+          <input type="file" id="galleryUploadInput" accept="image/*" multiple>
+          <small style="display:block;color:var(--muted);margin-top:5px;">फ्री क्लाउड सेविंग: फोटो अपने-आप छोटी होकर सेव होगी (अधिकतम 10 फोटो, हर फोटो 250 KB तक)।</small>
+          <button type="button" id="galleryUploadButton" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="uploadGalleryPhotos()">फोटो अपलोड करें</button>
+          <div id="galleryUploadProgressWrap" style="display:none;margin-top:12px;">
+            <div style="display:flex;justify-content:space-between;gap:10px;font-size:.85rem;margin-bottom:5px;"><strong id="galleryUploadStatus">अपलोड शुरू हो रहा है…</strong><strong id="galleryUploadPercent">0%</strong></div>
+            <progress id="galleryUploadProgress" value="0" max="100" style="width:100%;height:16px;accent-color:#16a34a;"></progress>
+          </div>
+          <div id="adminGalleryList" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <div id="panel-media" class="panel-section">
+        <div class="card" style="margin-bottom:14px;">
+          <h3>📢 विज्ञापन जोड़ें</h3>
+          <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+            <input id="mediaAdTitle" type="text" placeholder="विज्ञापन का नाम / टाइटल">
+            <input id="mediaAdUrl" type="url" placeholder="विज्ञापन का लिंक https://...">
+            <input id="mediaAdImage" type="url" placeholder="विज्ञापन फोटो URL (वैकल्पिक)">
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="addMediaItem('ad')">विज्ञापन जोड़ें</button>
+        </div>
+        <div class="card" style="margin-bottom:14px;">
+          <h3>🔗 YouTube / Facebook / Instagram लिंक जोड़ें</h3>
+          <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+            <select id="mediaSocialType"><option value="youtube">YouTube</option><option value="facebook">Facebook</option><option value="instagram">Instagram</option></select>
+            <input id="mediaSocialTitle" type="text" placeholder="लिंक का नाम / टाइटल">
+            <input id="mediaSocialUrl" type="url" placeholder="वीडियो / पोस्ट लिंक https://...">
+          </div>
+          <p style="font-size:.82rem;color:var(--muted);margin-top:4px;">यहाँ सिर्फ लिंक और नाम दिखेंगे। वीडियो थंबनेल नहीं दिखाया जाएगा।</p>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="addMediaItem('social')">सोशल लिंक जोड़ें</button>
+        </div>
+        <div class="card"><h3>मौजूदा लिंक और विज्ञापन</h3><div id="adminMediaList">लोड हो रहा है…</div></div>
+      </div>
+
+      <div id="panel-server" class="panel-section">
+        <div class="card" style="background:#ecfdf5;border:1px solid #86efac;margin-bottom:14px;padding:14px;">
+          <h4 style="color:#166534;font-weight:800;margin-bottom:6px;">पूरी वेबसाइट Firebase से कनेक्ट है</h4>
+          <p style="font-size:0.9rem;color:#14532d;line-height:1.6;">मोबाइल नंबर, हेल्पर/टीम मेंबर, सेवाएँ और उनके रेट, गैलरी, बुकिंग और विज्ञापन/सोशल लिंक—सब Firebase में रियल-टाइम सेव होते हैं।</p>
+        </div>
+        <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;">डेटा का बैकअप अपने पास रखने या जरूरत पड़ने पर वापस लाने के लिए:</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <button type="button" class="btn btn-navy btn-sm" onclick="exportBackupJSON()">⬇️ डेटा बैकअप (JSON) डाउनलोड</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('importJsonInput').click()">⬆️ JSON बैकअप रिस्टोर</button>
+          <input type="file" id="importJsonInput" accept="application/json" style="display:none;" onchange="importBackupJSON(event)" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="phoneModal" class="modal-backdrop" onclick="if(event.target===this) closePhoneModal()">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-head">
+        <h2>अपना मोबाइल / WhatsApp नंबर सेट करें</h2>
+        <button class="close-x" onclick="closePhoneModal()">✕</button>
+      </div>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;">
+        यहाँ अपना 10 अंकों का चालू नंबर डालें (बिना 0 या +91 के)। वेबसाइट के सभी कॉल और WhatsApp बटन तुरंत अपडेट हो जाएंगे।
+      </p>
+      <div class="form-group">
+        <label for="adminPhoneInput">10 अंकों का मोबाइल नंबर</label>
+        <input type="tel" id="adminPhoneInput" maxlength="12" placeholder="जैसे: 9829000000" />
+      </div>
+      <button type="button" class="btn btn-primary" onclick="savePhoneNumber()">नंबर सेव करें</button>
+    </div>
+  </div>
+
+  <div id="adminLoginModal" class="modal-backdrop" style="z-index:400;" onclick="if(event.target===this) closeAdminLogin()">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-head">
+        <h2>🔐 एडमिन लॉगिन</h2>
+        <button class="close-x" onclick="closeAdminLogin()">✕</button>
+      </div>
+      <p style="font-size:.88rem;color:var(--muted);margin-bottom:12px;">
+        एडमिन पैनल खोलने के लिए Firebase Authentication वाला ईमेल और आपका निजी PIN/पासवर्ड डालें।
+      </p>
+      <div class="form-group">
+        <label for="adminEmail">एडमिन ईमेल</label>
+        <input type="text" id="adminEmail" autocomplete="username" value="YK940910@gmail.com" placeholder="आपका Firebase admin email">
+      </div>
+      <div class="form-group">
+        <label for="adminPassword">Admin PIN / Password</label>
+        <div class="password-wrap"><input type="password" id="adminPassword" autocomplete="current-password" placeholder="अपना Firebase पासवर्ड डालें"><button class="password-toggle" type="button" onclick="toggleAdminPassword()">दिखाएं</button></div>
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="firebaseAdminLogin()">लॉगिन करें</button>
+      <p id="adminLoginError" style="color:#b91c1c;font-size:.82rem;margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEYS = {
+      phone: "yogesh_srv_phone_v1",
+      photo: "yogesh_srv_photo_v1",
+      rates: "yogesh_srv_rates_v1",
+      helpers: "yogesh_srv_helpers_v1",
+      bookings: "yogesh_srv_bookings_v1",
+      upi: "yogesh_srv_upi_v1",
+      payee: "yogesh_srv_payee_v1",
+      ownerName: "yogesh_srv_owner_name_v1",
+      businessAddress: "yogesh_srv_business_address_v1",
+      gallery: "yogesh_srv_gallery_v1"
+    };
+
+    const DEFAULT_RATES = [
+      { id: "e1", cat: "electrical", name: "सामान्य घरेलू फॉल्ट / विज़िट जांच", price: 150, unit: "विज़िट" },
+      { id: "e2", cat: "electrical", name: "स्विच बोर्ड / सॉकेट / फैन फिटिंग", price: 120, unit: "पॉइंट" },
+      { id: "e3", cat: "electrical", name: "इन्वर्टर व बैटरी कनेक्शन / सर्विस", price: 250, unit: "सेट" },
+      { id: "e4", cat: "electrical", name: "MCB बॉक्स / डिस्ट्रीब्यूशन पैनल कार्य", price: 350, unit: "बॉक्स" },
+      { id: "p1", cat: "plumbing", name: "नल / टैप / वॉश बेसिन फिटिंग या मरम्मत", price: 150, unit: "पॉइंट" },
+      { id: "p2", cat: "plumbing", name: "छत की पानी टंकी फिटिंग / फ्लोट वॉल्व", price: 400, unit: "टंकी" },
+      { id: "p3", cat: "plumbing", name: "पानी की मोटर / समर्सिबल लाइन कनेक्शन", price: 350, unit: "कार्य" },
+      { id: "p4", cat: "plumbing", name: "पाइपलाइन लीकेज सुधार", price: 200, unit: "जगह" },
+      { id: "w1", cat: "welding", name: "आर्क वेल्डिंग टांका / जॉइंट मरम्मत", price: 100, unit: "जॉइंट" },
+      { id: "w2", cat: "welding", name: "गेट / ग्रिल / कूलर स्टैंड वेल्डिंग", price: 250, unit: "कार्य" },
+      { id: "w3", cat: "welding", name: "टिन शेड / लोहे का फ्रेम कार्य", price: 30, unit: "वर्ग फ़ीट" }
+    ];
+
+    let state = {
+      phone: localStorage.getItem(STORAGE_KEYS.phone) || "9999999999",
+      photo: localStorage.getItem(STORAGE_KEYS.photo) || "",
+      rates: loadJSON(STORAGE_KEYS.rates, DEFAULT_RATES),
+      helpers: [],
+      publicTeam: null,
+      bookings: loadJSON(STORAGE_KEYS.bookings, []),
+      upi: localStorage.getItem(STORAGE_KEYS.upi) || "8058933778@ibl",
+      payee: localStorage.getItem(STORAGE_KEYS.payee) || "योगेश इलेक्ट्रिक",
+      ownerName: localStorage.getItem(STORAGE_KEYS.ownerName) || "योगेश कुमार सैनी",
+      businessAddress: localStorage.getItem(STORAGE_KEYS.businessAddress) || "बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर, जिला कोटपूतली-बहरोड़, राजस्थान - 301024",
+      gallery: loadJSON(STORAGE_KEYS.gallery, []),
+      mediaItems: [],
+      activeCat: "all"
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+      } catch {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function cleanPhone(num) {
+      const digits = String(num || "").replace(/\D/g, "");
+      if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
+      return digits || "9999999999";
+    }
+
+    function applyPhoneUI() {
+      const p = cleanPhone(state.phone);
+      state.phone = p;
+      document.getElementById("displayPhoneText").textContent = "+91 " + p;
+      document.getElementById("heroCallLink").href = "tel:+91" + p;
+      document.getElementById("heroWaLink").href = "https://wa.me/91" + p;
+      document.getElementById("adminPhoneInput").value = p;
+    }
+
+    function openPhoneModal() {
+      if (!window.firebaseSync || !window.firebaseSync.isAdmin()) {
+        window.pendingAdminTab = "price";
+        document.getElementById("adminLoginModal").classList.add("open");
+        showToast("नंबर बदलने के लिए एडमिन लॉगिन करें");
+        return;
+      }
+      document.getElementById("adminPhoneInput").value = state.phone;
+      document.getElementById("phoneModal").classList.add("open");
+    }
+
+    function closePhoneModal() { document.getElementById("phoneModal").classList.remove("open"); }
+
+    async function savePhoneNumber() {
+      const val = cleanPhone(document.getElementById("adminPhoneInput").value);
+      if (val.length < 10) { showToast("कृपया सही 10 अंकों का मोबाइल नंबर डालें"); return; }
+      state.phone = val;
+      localStorage.setItem(STORAGE_KEYS.phone, val);
+      applyPhoneUI();
+      closePhoneModal();
+      const ok = await window.firebaseSync?.savePublic();
+      showToast(ok ? "मोबाइल व WhatsApp नंबर Firebase में सेव हो गया" : "नंबर लोकल में सेव हुआ");
+    }
+
+    function applyPhotoUI() {
+      const img = document.getElementById("profilePhotoImg");
+      if (state.photo) img.src = state.photo;
+    }
+
+    function handlePhotoUpload(event) {
+      if (!window.firebaseSync || !window.firebaseSync.isAdmin()) {
+        document.getElementById("adminLoginModal").classList.add("open");
+        showToast("फ़ोटो बदलने के लिए एडमिन लॉगिन करें");
+        event.target.value = "";
+        return;
+      }
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const image = new Image();
+        image.onload = async function () {
+          const canvas = document.createElement("canvas");
+          const maxSide = 480;
+          let w = image.width, h = image.height;
+          if (w > h && w > maxSide) { h = Math.round((h * maxSide) / w); w = maxSide; }
+          else if (h >= w && h > maxSide) { w = Math.round((w * maxSide) / h); h = maxSide; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(image, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+          try {
+            localStorage.setItem(STORAGE_KEYS.photo, dataUrl);
+          } catch {}
+          state.photo = dataUrl;
+          document.getElementById("profilePhotoImg").src = dataUrl;
+          const ok = await window.firebaseSync?.savePublic();
+          showToast(ok ? "प्रोफाइल फ़ोटो Firebase में सेव हो गई" : "फ़ोटो सेट हो गई");
+        };
+        image.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function resetPhoto() {
+      if (!window.firebaseSync || !window.firebaseSync.isAdmin()) {
+        document.getElementById("adminLoginModal").classList.add("open");
+        showToast("फ़ोटो रीसेट करने के लिए एडमिन लॉगिन करें");
+        return;
+      }
+      localStorage.removeItem(STORAGE_KEYS.photo);
+      state.photo = "";
+      document.getElementById("profilePhotoImg").src = "assets/profile.png";
+      await window.firebaseSync?.savePublic();
+      showToast("डिफ़ॉल्ट फ़ोटो रीसेट कर दी गई");
+    }
+
+    function catLabel(cat) {
+      if (cat === "electrical") return "इलेक्ट्रिकल";
+      if (cat === "plumbing") return "प्लंबिंग";
+      if (cat === "welding") return "वेल्डिंग";
+      return cat;
+    }
+
+    function setCategory(cat) {
+      state.activeCat = cat;
+      document.querySelectorAll("#categoryTabs .tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.cat === cat));
+      renderServicesGrid();
+    }
+
+    function renderServicesGrid() {
+      const grid = document.getElementById("servicesGrid");
+      const cats = state.activeCat === "all" ? ["electrical", "plumbing", "welding"] : [state.activeCat];
+      const meta = {
+        electrical: { title: "⚡ इलेक्ट्रिकल सेवाएं", desc: "वायरिंग, स्विचबोर्ड, इन्वर्टर-बैटरी व MCB कार्य", formVal: "इलेक्ट्रिकल कार्य" },
+        plumbing: { title: "🚰 प्लंबिंग सेवाएं", desc: "नल, छत टंकी, मोटर व पाइपलाइन लीकेज सुधार", formVal: "प्लंबिंग कार्य" },
+        welding: { title: "🔥 आर्क वेल्डिंग व फेब्रिकेशन", desc: "गेट, ग्रिल, टिन शेड व लोहे के काम की वेल्डिंग", formVal: "वेल्डिंग व फेब्रिकेशन" }
+      };
+
+      grid.innerHTML = cats.map(c => {
+        const items = state.rates.filter(r => r.cat === c);
+        const listHtml = items.map(item => `
+          <li>
+            <span>${escapeHTML(item.name)} <small style="color:var(--muted);">(${escapeHTML(item.unit)})</small></span>
+            <span class="price-pill">₹${Number(item.price || 0)}</span>
+          </li>
+        `).join("");
+
+        return `
+          <div class="service-box">
+            <div>
+              <h3>${meta[c].title}</h3>
+              <p style="font-size:0.86rem; color:var(--muted);">${meta[c].desc}</p>
+              <ul class="rate-list-mini">${listHtml || "<li><span>कोई आइटम नहीं</span></li>"}</ul>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="quickBookCategory('${meta[c].formVal}')">
+              ${catLabel(c)} काम बुक करें →
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function quickBookCategory(val) {
+      document.getElementById("workCategory").value = val;
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("custName").focus();
+    }
+
+    function setVillage(v) {
+      const inp = document.getElementById("custAddress");
+      if (!inp.value.includes(v)) {
+        inp.value = inp.value.trim() ? `${inp.value.trim()}, ${v}` : `${v}, तहसील नारायणपुर, कोटपूतली-बहरोड़`;
+      }
+    }
+
+    function buildReceiptText(data) {
+      return [
+        "🛠️ *नई बुकिंग — योगेश सर्विस*",
+        "--------------------------------",
+        `👤 नाम: ${data.name}`,
+        `📞 मोबाइल: ${data.phone}`,
+        `🔧 श्रेणी: ${data.category}`,
+        `📍 पता: ${data.address}`,
+        `⏰ समय: ${data.time}`,
+        `📝 विवरण: ${data.details || "सामान्य कार्य"}`,
+        `🆔 बुकिंग नंबर: ${data.id || ""}`,
+        "--------------------------------",
+        "प्रोप्राइटर: योगेश कुमार सैनी (बास नरबद, नारायणपुर)"
+      ].join("\n");
+    }
+
+    async function compressImageFile(file, maxSide = 1280, maxBytes = 220 * 1024) {
+      if (!file || !file.type || !file.type.startsWith("image/")) throw new Error("कृपया JPG, PNG या WEBP फोटो चुनें।");
+      let bitmap;
+      try { bitmap = await createImageBitmap(file); } catch { throw new Error("फोटो खुल नहीं रही। दूसरी फोटो चुनें।"); }
+      try {
+        let w = bitmap.width, h = bitmap.height;
+        const scale = Math.min(1, maxSide / Math.max(w, h));
+        w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
+        const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d", {alpha:false}); ctx.fillStyle = "#fff"; ctx.fillRect(0,0,w,h); ctx.drawImage(bitmap,0,0,w,h);
+        let quality = 0.76, blob = await new Promise(resolve => canvas.toBlob(resolve,"image/jpeg",quality));
+        while (blob && blob.size > maxBytes && quality > 0.38) { quality -= 0.08; blob = await new Promise(resolve => canvas.toBlob(resolve,"image/jpeg",quality)); }
+        if (!blob || blob.size > maxBytes) throw new Error("फोटो का आकार कम नहीं हुआ। छोटी फोटो चुनें।");
+        const dataUrl = await new Promise((resolve,reject) => { const r=new FileReader(); r.onload=()=>resolve(String(r.result||"")); r.onerror=()=>reject(new Error("फोटो पढ़ी नहीं जा सकी")); r.readAsDataURL(blob); });
+        return {url:dataUrl, name:file.name || "काम की फोटो"};
+      } finally { bitmap.close?.(); }
+    }
+
+    function previewBookingPhotos(event) {
+      const files = Array.from(event.target.files || []).slice(0,3);
+      if ((event.target.files || []).length > 3) { showToast("अधिकतम 3 फोटो चुनें"); event.target.value=""; }
+      const box = document.getElementById("bookingPhotoPreview"); box.innerHTML = "";
+      files.forEach(file => { const img=document.createElement("img"); img.alt="चुनी गई फोटो"; img.style.cssText="width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid #dbe3ed"; const r=new FileReader(); r.onload=()=>img.src=r.result; r.readAsDataURL(file); box.appendChild(img); });
+    }
+
+    function openBookingPhotoViewer(index) {
+      if (!window.firebaseSync?.isAdmin?.()) { showToast("फोटो देखने के लिए एडमिन लॉगिन करें"); return; }
+      const booking = state.bookings[index]; const photos = booking?.workPhotos || [];
+      const body = document.getElementById("bookingPhotoViewerBody"); body.innerHTML = "";
+      if (!photos.length) body.textContent = "इस बुकिंग के साथ कोई फोटो नहीं है।";
+      photos.forEach((photo, photoIndex) => {
+        const wrap=document.createElement("div"); wrap.style.cssText="width:min(100%,300px);text-align:center";
+        const img=document.createElement("img"); img.src=photo.url; img.alt=photo.name||"काम की फोटो"; img.style.cssText="width:100%;max-height:360px;object-fit:contain;border-radius:12px;background:#f1f5f9";
+        const del=document.createElement("button"); del.className="btn btn-danger btn-sm"; del.style.marginTop="8px"; del.textContent="यह फोटो हटाएं"; del.onclick=()=>removeBookingPhoto(index,photoIndex);
+        wrap.append(img,del); body.appendChild(wrap);
+      });
+      document.getElementById("bookingPhotoModal").classList.add("open");
+    }
+
+    function closeBookingPhotoViewer(){ document.getElementById("bookingPhotoModal").classList.remove("open"); }
+
+    async function removeBookingPhoto(index, photoIndex) {
+      if (!window.firebaseSync?.isAdmin?.()) { showToast("केवल एडमिन फोटो हटा सकता है"); return; }
+      const
