@@ -609,7 +609,7 @@
           <h2 class="sec-title">📢 विज्ञापन और सोशल मीडिया</h2>
           <p class="sec-sub">हमारे विज्ञापन, YouTube, Facebook और Instagram लिंक</p>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" onclick="openPanel('media')">+ विज्ञापन / सोशल लिंक जोड़ें</button>
+        <button type="button" class="btn btn-primary btn-sm admin-only-ui" id="mediaManagePublicBtn" style="display:none;" onclick="openPanel('media')">+ विज्ञापन / सोशल लिंक जोड़ें</button>
       </div>
       <div id="publicMediaGrid" class="services-grid"><div class="card">लिंक जल्द जोड़े जाएंगे।</div></div>
     </div>
@@ -1099,8 +1099,7 @@
         `🆔 बुकिंग नंबर: ${data.id || ""}`,
         "--------------------------------",
         "प्रोप्राइटर: योगेश कुमार सैनी (बास नरबद, नारायणपुर)"
-      ].join("
-");
+      ].join("\n");
     }
 
     async function compressImageFile(file, maxSide = 1280, maxBytes = 220 * 1024) {
@@ -1855,17 +1854,24 @@
         ev.stopPropagation();
       }
       const field = document.getElementById("adminPassword");
-      const button = document.getElementById("togglePasswordBtn") || document.querySelector(".password-toggle");
-      if (!field) return;
+      const button = document.getElementById("togglePasswordBtn");
+      if (!field || !button) return;
       const makeVisible = field.type === "password";
       field.type = makeVisible ? "text" : "password";
-      if (button) button.textContent = makeVisible ? "छिपाएं" : "दिखाएं";
-      field.focus();
+      button.textContent = makeVisible ? "छिपाएं" : "दिखाएं";
+      button.setAttribute("aria-pressed", makeVisible ? "true" : "false");
     }
 
     function openAdminLoginModal() {
       const errorEl = document.getElementById("adminLoginError");
+      const passField = document.getElementById("adminPassword");
+      const toggleBtn = document.getElementById("togglePasswordBtn");
       if (errorEl) errorEl.textContent = "";
+      if (passField) passField.type = "password";
+      if (toggleBtn) {
+        toggleBtn.textContent = "दिखाएं";
+        toggleBtn.setAttribute("aria-pressed", "false");
+      }
       document.getElementById("adminLoginModal").classList.add("open");
     }
 
@@ -2005,14 +2011,6 @@
     function escapeAttr(str) {
       return String(str || "").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      const toggleBtn = document.getElementById("togglePasswordBtn");
-      if (toggleBtn && !toggleBtn.dataset.bound) {
-        toggleBtn.dataset.bound = "1";
-        toggleBtn.addEventListener("click", toggleAdminPassword);
-      }
-    });
 
     window.state = state;
     window.applyBusinessIdentityUI = applyBusinessIdentityUI;
