@@ -1118,6 +1118,11 @@
               <option value="सक्रिय (उपलब्ध)">सक्रिय (उपलब्ध)</option>
               <option value="ऑफलाइन">ऑफलाइन</option>
             </select>
+            <div style="grid-column:1/-1;">
+              <label for="helperPhotoFile" style="display:block;font-weight:700;margin-bottom:6px;">टीम मेंबर की फोटो (सिर्फ एडमिन)</label>
+              <input type="file" id="helperPhotoFile" accept="image/jpeg,image/png,image/webp" />
+              <small style="color:var(--muted);">फोटो वेबसाइट पर सभी को दिखेगी। छोटी/कंप्रेस फोटो चुनें।</small>
+            </div>
           </div>
           <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="addHelper()">मेंबर जोड़ें</button>
         </div>
@@ -1719,12 +1724,12 @@
         const badgeCls = h.status.includes("सक्रिय") ? "st-active" : "st-offline";
         return `
           <div class="member-card">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong>${escapeHTML(h.name)}</strong>
-              <span class="status-badge ${badgeCls}">${escapeHTML(h.status)}</span>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+              ${h.photo ? `<img src="${h.photo}" alt="${escapeHTML(h.name)}" style="width:64px;height:64px;object-fit:cover;border-radius:50%;border:3px solid #dbeafe;flex-shrink:0;">` : `<div style="width:64px;height:64px;border-radius:50%;background:#e2e8f0;display:grid;place-items:center;font-size:26px;flex-shrink:0;">👤</div>`}
+              <div style="min-width:0;flex:1;"><strong>${escapeHTML(h.name)}</strong><div style="margin-top:5px;"><span class="status-badge ${badgeCls}">${escapeHTML(h.status)}</span></div></div>
             </div>
             <div style="font-size:0.85rem; color:var(--muted);">${escapeHTML(h.role)}</div>
-            <!-- हेल्पर के निजी मोबाइल नंबर केवल एडमिन पैनल में दिखते हैं -->
+            ${h.phone ? `<a href="tel:${escapeHTML(String(h.phone).replace(/[^0-9+]/g, ""))}" style="display:inline-block;margin-top:8px;color:var(--blue);font-weight:700;text-decoration:none;">📞 ${escapeHTML(h.phone)}</a>` : ""}
           </div>
         `;
       }).join("");
@@ -1744,7 +1749,27 @@
       `).join("") || `<tr><td colspan="5" style="text-align:center;">कोई हेल्पर नहीं जुड़ा है</td></tr>`;
     }
 
-    function addHelper() {
+    async function compressHelperPhoto(file) {
+      if (!file) return "";
+      if (!file.type.startsWith("image/")) throw new Error("कृपया सही फोटो चुनें");
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+      const image = await new Promise((resolve, reject) => {
+        const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = dataUrl;
+      });
+      const maxSide = 480, scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/jpeg", 0.68);
+    }
+
+    async function addHelper() {
       const name = document.getElementById("helperName").value.trim();
       const phone = document.getElementById("helperPhone").value.trim();
       const role = document.getElementById("helperRole").value;
@@ -1753,12 +1778,17 @@
         showToast("कृपया हेल्पर का नाम और मोबाइल नंबर भरें");
         return;
       }
-      state.helpers.push({ id: "h_" + Date.now(), name, phone, role, status });
-      state.publicTeam = state.helpers.map(({id,name,role,status}) => ({id,name,role,status}));
+      if (!window.firebaseSync?.isAdmin?.()) { showToast("मेंबर जोड़ने के लिए Admin Login करें"); return; }
+      let photo = "";
+      try { photo = await compressHelperPhoto(document.getElementById("helperPhotoFile")?.files?.[0]); }
+      catch (err) { showToast(err.message || "फोटो पढ़ी नहीं जा सकी"); return; }
+      state.helpers.push({ id: "h_" + Date.now(), name, phone, role, status, photo });
+      state.publicTeam = state.helpers.map(({id,name,phone,role,status,photo}) => ({id,name,phone,role,status,photo: photo || ""}));
       localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers));
       window.firebaseSync?.saveHelpers();
       document.getElementById("helperName").value = "";
       document.getElementById("helperPhone").value = "";
+      const helperPhotoInput = document.getElementById("helperPhotoFile"); if (helperPhotoInput) helperPhotoInput.value = "";
       renderPublicTeam();
       renderHelpersTable();
       renderAdminBookings();
@@ -1767,7 +1797,7 @@
 
     function deleteHelper(idx) {
       state.helpers.splice(idx, 1);
-      state.publicTeam = state.helpers.map(({id,name,role,status}) => ({id,name,role,status}));
+      state.publicTeam = state.helpers.map(({id,name,phone,role,status,photo}) => ({id,name,phone,role,status,photo: photo || ""}));
       localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers));
       window.firebaseSync?.saveHelpers();
       renderPublicTeam();
@@ -2344,12 +2374,12 @@
           const localHelpers = Array.isArray(window.state.helpers) ? window.state.helpers : [];
           await set(helpersRef, localHelpers);
         }
-        // Publish only non-sensitive team fields so the public team remains visible after logout.
+        // Publish team name, phone, role, status and photo so visitors can contact members after logout.
         const savedHelpers = helperSnap.exists() ? (Array.isArray(helperSnap.val()) ? helperSnap.val() : Object.values(helperSnap.val() || {})) : (window.state.helpers || []);
         const publicTeamRef = ref(db, "public/site/team");
         const publicTeamSnap = await get(publicTeamRef);
         if (!publicTeamSnap.exists()) {
-          const publicTeam = savedHelpers.filter(Boolean).map(({id,name,role,status}) => ({id,name,role,status}));
+          const publicTeam = savedHelpers.filter(Boolean).map(({id,name,phone,role,status,photo}) => ({id,name,phone,role,status,photo: photo || ""}));
           await set(publicTeamRef, publicTeam);
           window.state.publicTeam = publicTeam;
           window.renderPublicTeam?.();
@@ -2394,7 +2424,7 @@
         }
         try {
           await set(helpersRef, window.state.helpers);
-          const publicTeam = (window.state.helpers || []).map(({id,name,role,status}) => ({id,name,role,status}));
+          const publicTeam = (window.state.helpers || []).map(({id,name,phone,role,status,photo}) => ({id,name,phone,role,status,photo: photo || ""}));
           await set(ref(db, "public/site/team"), publicTeam);
           window.state.publicTeam = publicTeam;
           window.renderPublicTeam?.();
