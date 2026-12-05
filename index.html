@@ -27,24 +27,24 @@
       --red-bg: #fee2e2;
       --shadow: 0 10px 25px -5px rgba(12, 35, 64, 0.12), 0 4px 10px -6px rgba(12, 35, 64, 0.08);
     }
- 
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
- 
+
     html {
       scroll-behavior: smooth;
     }
- 
+
     body {
       font-family: 'Noto Sans Devanagari', sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
- 
+
     /* Navbar */
     header {
       position: sticky;
@@ -55,7 +55,7 @@
       color: #fff;
       border-bottom: 3px solid var(--saffron);
     }
- 
+
     .nav-wrap {
       max-width: 1200px;
       margin: 0 auto;
@@ -66,7 +66,7 @@
       justify-content: space-between;
       gap: 10px;
     }
- 
+
     .brand {
       display: flex;
       align-items: center;
@@ -75,7 +75,7 @@
       font-size: 1.05rem;
       letter-spacing: 0.2px;
     }
- 
+
     .brand-badge {
       background: linear-gradient(135deg, var(--saffron), var(--gold));
       color: #0c2340;
@@ -84,14 +84,14 @@
       font-size: 0.85rem;
       font-weight: 800;
     }
- 
+
     nav {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
- 
+
     nav a, .nav-btn {
       color: #f8fafc;
       text-decoration: none;
@@ -104,26 +104,26 @@
       cursor: pointer;
       transition: 0.2s ease;
     }
- 
+
     nav a:hover, .nav-btn:hover {
       background: var(--saffron);
       border-color: var(--saffron);
       color: #fff;
     }
- 
+
     .nav-btn.admin-btn {
       display: none;
       background: #1d4ed8;
       border-color: #60a5fa;
     }
- 
+
     .nav-btn.call-pill {
       background: var(--saffron);
       border-color: #fdba74;
       color: #fff;
       font-weight: 700;
     }
- 
+
     /* Hero */
     .hero {
       background: linear-gradient(135deg, #091a30 0%, #153966 58%, #1e4d8c 100%);
@@ -131,20 +131,20 @@
       padding: 36px 16px 46px;
       border-bottom: 4px solid var(--gold);
     }
- 
+
     .container {
       max-width: 1200px;
       margin: 0 auto;
       padding: 0 16px;
     }
- 
+
     .hero-grid {
       display: grid;
       grid-template-columns: 1.35fr 0.85fr;
       gap: 24px;
       align-items: center;
     }
- 
+
     .hero-tag {
       display: inline-block;
       background: rgba(234, 88, 12, 0.25);
@@ -156,27 +156,27 @@
       font-weight: 700;
       margin-bottom: 12px;
     }
- 
+
     .hero h1 {
       font-size: clamp(1.65rem, 3.6vw, 2.55rem);
       font-weight: 800;
       line-height: 1.25;
       margin-bottom: 12px;
     }
- 
+
     .hero p.lead {
       font-size: 1rem;
       color: #e2e8f0;
       margin-bottom: 18px;
     }
- 
+
     .hero-highlights {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 20px;
     }
- 
+
     .hl-chip {
       background: rgba(255,255,255,0.1);
       border: 1px solid rgba(255,255,255,0.22);
@@ -185,13 +185,13 @@
       font-size: 0.86rem;
       font-weight: 600;
     }
- 
+
     .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
     }
- 
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -207,60 +207,60 @@
       text-decoration: none;
       transition: transform 0.15s ease, background 0.2s ease;
     }
- 
+
     .btn:active {
       transform: scale(0.98);
     }
- 
+
     .btn-primary {
       background: var(--saffron);
       color: #fff;
     }
- 
+
     .btn-primary:hover {
       background: var(--saffron-dark);
     }
- 
+
     .btn-whatsapp {
       background: #16a34a;
       color: #fff;
     }
- 
+
     .btn-whatsapp:hover {
       background: #15803d;
     }
- 
+
     .btn-navy {
       background: var(--navy);
       color: #fff;
     }
- 
+
     .btn-navy:hover {
       background: var(--navy-2);
     }
- 
+
     .btn-outline {
       background: #fff;
       color: var(--navy);
       border: 1.5px solid var(--border);
     }
- 
+
     .btn-outline:hover {
       border-color: var(--navy);
       background: #f8fafc;
     }
- 
+
     .btn-sm {
       padding: 6px 12px;
       font-size: 0.83rem;
       border-radius: 8px;
     }
- 
+
     .btn-danger {
       background: #dc2626;
       color: #fff;
     }
- 
+
     /* Profile Card */
     .profile-card {
       background: #ffffff;
@@ -271,7 +271,7 @@
       box-shadow: var(--shadow);
       border-top: 5px solid var(--gold);
     }
- 
+
     .avatar-ring {
       width: 156px;
       height: 156px;
@@ -282,7 +282,7 @@
       box-shadow: 0 8px 20px rgba(12, 35, 64, 0.22);
       position: relative;
     }
- 
+
     .avatar-ring img {
       width: 100%;
       height: 100%;
@@ -292,7 +292,7 @@
       background: #e2e8f0;
       display: block;
     }
- 
+
     .verified-pill {
       display: inline-block;
       background: #dbeafe;
@@ -303,20 +303,20 @@
       border-radius: 999px;
       margin-bottom: 6px;
     }
- 
+
     .profile-name {
       font-size: 1.35rem;
       font-weight: 800;
       color: var(--navy);
     }
- 
+
     .profile-role {
       font-size: 0.88rem;
       color: var(--muted);
       font-weight: 600;
       margin-bottom: 10px;
     }
- 
+
     .skill-badges {
       display: flex;
       flex-wrap: wrap;
@@ -324,7 +324,7 @@
       gap: 6px;
       margin-bottom: 14px;
     }
- 
+
     .skill-badges span {
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
@@ -334,12 +334,12 @@
       padding: 4px 9px;
       border-radius: 8px;
     }
- 
+
     /* Sections */
     section {
       padding: 40px 0;
     }
- 
+
     .sec-head {
       display: flex;
       flex-wrap: wrap;
@@ -348,7 +348,7 @@
       gap: 12px;
       margin-bottom: 22px;
     }
- 
+
     .sec-title {
       font-size: 1.5rem;
       font-weight: 800;
@@ -356,7 +356,7 @@
       position: relative;
       padding-bottom: 6px;
     }
- 
+
     .sec-title::after {
       content: "";
       position: absolute;
@@ -367,12 +367,12 @@
       background: var(--saffron);
       border-radius: 2px;
     }
- 
+
     .sec-sub {
       color: var(--muted);
       font-size: 0.92rem;
     }
- 
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -380,7 +380,7 @@
       padding: 20px;
       box-shadow: var(--shadow);
     }
- 
+
     /* Services Tabs & Cards */
     .filter-tabs {
       display: flex;
@@ -388,7 +388,7 @@
       gap: 8px;
       margin-bottom: 18px;
     }
- 
+
     .tab-btn {
       padding: 8px 15px;
       border-radius: 999px;
@@ -400,19 +400,19 @@
       font-size: 0.88rem;
       cursor: pointer;
     }
- 
+
     .tab-btn.active {
       background: var(--navy);
       color: #fff;
       border-color: var(--navy);
     }
- 
+
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 18px;
     }
- 
+
     .service-box {
       background: #fff;
       border: 1px solid var(--border);
@@ -424,21 +424,21 @@
       justify-content: space-between;
       gap: 14px;
     }
- 
+
     .service-box h3 {
       font-size: 1.18rem;
       color: var(--navy);
       font-weight: 800;
       margin-bottom: 6px;
     }
- 
+
     .rate-list-mini {
       list-style: none;
       margin: 8px 0 12px;
       border-top: 1px dashed var(--border);
       padding-top: 8px;
     }
- 
+
     .rate-list-mini li {
       display: flex;
       justify-content: space-between;
@@ -447,7 +447,7 @@
       border-bottom: 1px solid #f1f5f9;
       font-size: 0.9rem;
     }
- 
+
     .price-pill {
       background: #fff7ed;
       color: var(--saffron-dark);
@@ -458,29 +458,29 @@
       font-size: 0.84rem;
       white-space: nowrap;
     }
- 
+
     .two-col {
       display: grid;
       grid-template-columns: 1fr;
       gap: 22px;
       align-items: start;
     }
- 
+
     /* Form Elements */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
- 
+
     .form-group {
       margin-bottom: 12px;
     }
- 
+
     .form-group.full {
       grid-column: 1 / -1;
     }
- 
+
     .form-group label {
       display: block;
       font-size: 0.86rem;
@@ -488,7 +488,7 @@
       color: var(--navy);
       margin-bottom: 4px;
     }
- 
+
     input[type="text"],
     input[type="tel"],
     input[type="number"],
@@ -503,19 +503,19 @@
       background: #fff;
       color: var(--text);
     }
- 
+
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--saffron);
     }
- 
+
     .quick-villages {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 6px;
     }
- 
+
     .village-chip {
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
@@ -526,13 +526,13 @@
       border-radius: 999px;
       cursor: pointer;
     }
- 
+
     .village-chip:hover {
       background: var(--saffron);
       color: #fff;
       border-color: var(--saffron);
     }
- 
+
     /* Receipt Box */
     .receipt-box {
       margin-top: 16px;
@@ -542,11 +542,11 @@
       padding: 14px;
       display: none;
     }
- 
+
     .receipt-box.show {
       display: block;
     }
- 
+
     .receipt-pre {
       white-space: pre-wrap;
       font-family: inherit;
@@ -554,14 +554,14 @@
       color: #14532d;
       margin-bottom: 10px;
     }
- 
+
     /* Team / Helpers Grid */
     .team-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
     }
- 
+
     .member-card {
       background: #fff;
       border: 1px solid var(--border);
@@ -571,7 +571,7 @@
       flex-direction: column;
       gap: 6px;
     }
- 
+
     .status-badge {
       display: inline-block;
       padding: 2px 9px;
@@ -579,13 +579,13 @@
       font-size: 0.76rem;
       font-weight: 700;
     }
- 
+
     .st-active { background: var(--green-bg); color: var(--green); }
     .st-offline { background: #e2e8f0; color: #334155; }
     .st-assigned { background: var(--amber-bg); color: var(--amber); }
     .st-done { background: var(--green-bg); color: var(--green); }
     .st-new { background: #dbeafe; color: #1d4ed8; }
- 
+
     /* Modal / Panels */
     .modal-backdrop {
       position: fixed;
@@ -597,11 +597,11 @@
       justify-content: center;
       padding: 14px;
     }
- 
+
     .modal-backdrop.open {
       display: flex;
     }
- 
+
     .modal-card {
       background: #fff;
       border-radius: 16px;
@@ -612,7 +612,7 @@
       padding: 22px;
       box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);
     }
- 
+
     .modal-head {
       display: flex;
       align-items: center;
@@ -621,13 +621,13 @@
       padding-bottom: 12px;
       margin-bottom: 16px;
     }
- 
+
     .modal-head h2 {
       font-size: 1.25rem;
       color: var(--navy);
       font-weight: 800;
     }
- 
+
     .close-x {
       background: #f1f5f9;
       border: none;
@@ -638,14 +638,14 @@
       font-weight: 700;
       cursor: pointer;
     }
- 
+
     .panel-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 16px;
     }
- 
+
     .panel-tab {
       padding: 8px 14px;
       border-radius: 9px;
@@ -656,41 +656,41 @@
       font-size: 0.86rem;
       cursor: pointer;
     }
- 
+
     .panel-tab.active {
       background: var(--navy);
       color: #fff;
       border-color: var(--navy);
     }
- 
+
     .panel-section {
       display: none;
     }
- 
+
     .panel-section.active {
       display: block;
     }
- 
+
     table {
       width: 100%;
       border-collapse: collapse;
       margin-top: 10px;
       font-size: 0.86rem;
     }
- 
+
     th, td {
       border: 1px solid var(--border);
       padding: 8px;
       text-align: left;
       vertical-align: middle;
     }
- 
+
     th {
       background: #f1f5f9;
       color: var(--navy);
       font-weight: 700;
     }
- 
+
     code.source-box {
       display: block;
       background: #0f172a;
@@ -703,7 +703,7 @@
       overflow: auto;
       white-space: pre;
     }
- 
+
     footer {
       background: var(--navy);
       color: #cbd5e1;
@@ -713,7 +713,7 @@
       text-align: center;
       font-size: 0.88rem;
     }
- 
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -732,12 +732,12 @@
       transition: 0.25s ease;
       pointer-events: none;
     }
- 
+
     .toast.show {
       opacity: 1;
       transform: translateY(0);
     }
- 
+
     @media (max-width: 860px) {
       .hero-grid, .two-col {
         grid-template-columns: 1fr;
@@ -746,8 +746,8 @@
         grid-template-columns: 1fr;
       }
     }
- 
- 
+
+
     /* VERSION 3.0 — fresh emerald / indigo visual system */
     :root{--navy:#10233f;--navy-2:#174c68;--saffron:#0f9f83;--saffron-dark:#087f6b;--gold:#f5b942;--bg:#f3f7fb;--card:#ffffff;--text:#17263b;--muted:#64748b;--border:#dbe5ef;--green:#087f5b;--shadow:0 18px 45px rgba(16,35,63,.10)}
     body{background:radial-gradient(ellipse at 10% 0%,rgba(15,159,131,.08),transparent 34%),linear-gradient(180deg,#f7fafc 0%,#edf3f8 100%);color:#17263b}
@@ -774,9 +774,7 @@
     input,select,textarea{border:1px solid #d6e1ec!important;border-radius:12px!important;background:#fbfdff!important;min-height:44px;transition:border-color .18s,box-shadow .18s}
     input:focus,select:focus,textarea:focus{outline:none;border-color:#0f9f83!important;box-shadow:0 0 0 3px rgba(15,159,131,.13)!important}
     .modal-backdrop{backdrop-filter:blur(8px);background:rgba(7,19,35,.68)}
-    .modal-card{border-radius:22px!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;max-height:calc(100dvh - 28px)}
-    #mainModal .modal-card{max-height:calc(100dvh - 28px);overflow-y:auto!important}
-    @media(max-width:760px){.modal-backdrop{align-items:flex-start!important;padding:10px!important}#mainModal .modal-card{max-height:calc(100dvh - 20px)!important;padding:16px!important}.panel-tabs{position:sticky;top:0;z-index:5;background:#fff}}
+    .modal-card{border-radius:22px!important;overflow-x:hidden!important;overflow-y:auto!important;max-height:90vh}
     .modal-head{background:linear-gradient(120deg,#10233f,#087f75);color:white;padding:17px 20px}
     .panel-tabs{gap:8px;padding:12px 0}
     .panel-tab{border-radius:999px!important;padding:9px 14px!important}
@@ -795,11 +793,11 @@
     .password-wrap input{flex:1;min-width:0}
     .password-toggle{border:1px solid #d6e1ec;background:#edf5f7;color:#174c55;border-radius:12px;padding:0 13px;font-weight:800;cursor:pointer}
     @media(max-width:760px){.hero{padding:42px 12px 48px}.nav-wrap{align-items:flex-start}.brand{max-width:100%}nav{width:100%;gap:6px}nav a,.nav-btn{font-size:.78rem;padding:7px 10px}.card{padding:15px}.admin-booking-toolbar{align-items:flex-start}}
- 
+
   </style>
 </head>
 <body>
- 
+
   <!-- Header -->
   <header>
     <div class="nav-wrap">
@@ -812,6 +810,7 @@
         <a href="module-catalog/" aria-label="नए फीचर और मॉड्यूल खोलें">🧩 नए फीचर</a>
         <a href="#booking">ऑनलाइन बुकिंग</a>
         <a href="#team">टीम व हेल्पर</a>
+        <a href="#mediaHub">वीडियो / Ads</a>
         <button class="nav-btn admin-btn" onclick="openPanel('price')">रेट लिस्ट एडिट करें</button>
         <button class="nav-btn admin-btn booking-view-btn" id="bookingViewNavBtn" onclick="openPanel('admin')">📋 बुकिंग देखें <span id="navBookingCount" class="admin-booking-count">0</span></button>
         <button class="nav-btn admin-btn" onclick="openPanel('admin')">एडमिन व हेल्पर पैनल</button>
@@ -822,7 +821,7 @@
       </nav>
     </div>
   </header>
- 
+
   <!-- Hero Section -->
   <section class="hero">
     <div class="container hero-grid">
@@ -844,7 +843,7 @@
           <a id="heroWaLink" href="https://wa.me/919999999999" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp बुकिंग</a>
         </div>
       </div>
- 
+
       <!-- Proprietor Profile Card -->
       <div class="profile-card">
         <div class="avatar-ring">
@@ -866,7 +865,7 @@
       </div>
     </div>
   </section>
- 
+
   <!-- Services & Live Price List -->
   <section id="services">
     <div class="container">
@@ -877,18 +876,18 @@
         </div>
         <button class="btn btn-navy btn-sm" onclick="openPanel('price')">✏️ रेट लिस्ट एडिट करें</button>
       </div>
- 
+
       <div class="filter-tabs" id="categoryTabs">
         <button class="tab-btn active" data-cat="all" onclick="setCategory('all')">सभी सेवाएं</button>
         <button class="tab-btn" data-cat="electrical" onclick="setCategory('electrical')">⚡ इलेक्ट्रिकल</button>
         <button class="tab-btn" data-cat="plumbing" onclick="setCategory('plumbing')">🚰 प्लंबिंग</button>
         <button class="tab-btn" data-cat="welding" onclick="setCategory('welding')">🔥 वेल्डिंग</button>
       </div>
- 
+
       <div class="services-grid" id="servicesGrid"></div>
     </div>
   </section>
- 
+
   <!-- Online Booking Form -->
   <section id="booking">
     <div class="container">
@@ -898,7 +897,7 @@
           <p class="sec-sub">अपनी जानकारी भरकर काम की बुकिंग करें और रसीद WhatsApp पर भेजें।</p>
         </div>
       </div>
- 
+
       <div class="two-col" style="grid-template-columns:1fr; max-width:760px; margin:0 auto;">
         <!-- Booking Form -->
         <div class="card">
@@ -958,7 +957,7 @@
               <button type="button" class="btn btn-whatsapp" onclick="sendFormDirectToWhatsApp()">सीधे WhatsApp भेजें</button>
             </div>
           </form>
- 
+
           <div id="receiptBox" class="receipt-box">
             <div style="font-weight:800; color:#166534; margin-bottom:6px;">✅ बुकिंग रसीद तैयार है</div>
             <pre id="receiptText" class="receipt-pre"></pre>
@@ -989,7 +988,7 @@
       </div>
     </div>
   </section>
- 
+
   <!-- Team & Helpers Section -->
   <section id="team">
     <div class="container">
@@ -1003,7 +1002,7 @@
       <div class="team-grid" id="publicTeamGrid"></div>
     </div>
   </section>
- 
+
   <!-- Public Photo Gallery -->
   <section id="gallery">
     <div class="container">
@@ -1016,7 +1015,16 @@
       <div id="publicGallery" class="services-grid"></div>
     </div>
   </section>
- 
+
+
+  <!-- Admin-managed Ads & Social Media -->
+  <section id="mediaHub">
+    <div class="container">
+      <div class="sec-head"><div><h2 class="sec-title">📺 वीडियो, सोशल मीडिया और विज्ञापन</h2><p class="sec-sub">हमारे वीडियो और सोशल मीडिया लिंक यहाँ देखें।</p></div></div>
+      <div id="publicMediaGrid" class="services-grid"><div class="card">लिंक जल्द जोड़े जाएंगे।</div></div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer>
     <div class="container">
@@ -1025,14 +1033,14 @@
       <p style="margin-top:6px; font-size:0.82rem; color:#94a3b8;">© 2026 योगेश सर्विसेज • मुख्य एडमिन व सर्वर कंट्रोल: योगेश कुमार सैनी</p>
     </div>
   </footer>
- 
+
   <div id="bookingPhotoModal" class="modal-backdrop" onclick="if(event.target===this) closeBookingPhotoViewer()" style="z-index:1200;">
     <div class="modal-card" style="max-width:760px;">
       <div class="modal-head"><h2>📷 बुकिंग की काम वाली फोटो</h2><button class="close-x" onclick="closeBookingPhotoViewer()">✕</button></div>
       <div id="bookingPhotoViewerBody" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;"></div>
     </div>
   </div>
- 
+
   <!-- Main Admin / Price / Code Modal -->
   <div id="mainModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal-card">
@@ -1040,15 +1048,16 @@
         <h2 id="modalTitle">कंट्रोल पैनल</h2>
         <button class="close-x" onclick="closeModal()">✕</button>
       </div>
- 
+
       <div class="panel-tabs">
         <button class="panel-tab active" data-tab="price" onclick="switchPanelTab('price')">💰 रेट लिस्ट एडिट</button>
         <button class="panel-tab" data-tab="admin" onclick="switchPanelTab('admin')">🛡️ एडमिन व बुकिंग</button>
         <button class="panel-tab" data-tab="helpers" onclick="switchPanelTab('helpers')">👷 हेल्पर / मेंबर</button>
         <button class="panel-tab" data-tab="settings" onclick="switchPanelTab('settings')">⚙️ सेटिंग व गैलरी</button>
         <button class="panel-tab" data-tab="server" onclick="switchPanelTab('server')">💾 डेटा बैकअप</button>
+        <button class="panel-tab" data-tab="media" onclick="switchPanelTab('media')">📢 Ads / सोशल मीडिया</button>
       </div>
- 
+
       <!-- Tab 1: Price List Editor -->
       <div id="panel-price" class="panel-section active">
         <div class="card" style="background:#f8fafc; margin-bottom:14px;">
@@ -1065,7 +1074,7 @@
           </div>
           <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="addRateItem()">सूची में जोड़ें</button>
         </div>
- 
+
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -1080,13 +1089,13 @@
             <tbody id="editRateTableBody"></tbody>
           </table>
         </div>
- 
+
         <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn btn-whatsapp" onclick="saveRateChanges()">सभी रेट सेव करें</button>
           <button type="button" class="btn btn-outline" onclick="resetDefaultRates()">डिफ़ॉल्ट रेट रीसेट करें</button>
         </div>
       </div>
- 
+
       <!-- Tab 2: Admin & Bookings -->
       <div id="panel-admin" class="panel-section">
         <div class="admin-booking-toolbar">
@@ -1116,7 +1125,7 @@
           </table>
         </div>
       </div>
- 
+
       <!-- Tab 3: Helpers / Members -->
       <div id="panel-helpers" class="panel-section">
         <div class="card" style="background:#f8fafc; margin-bottom:14px;">
@@ -1138,7 +1147,7 @@
           </div>
           <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="addHelper()">मेंबर जोड़ें</button>
         </div>
- 
+
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -1154,7 +1163,7 @@
           </table>
         </div>
       </div>
- 
+
       <!-- Admin Settings and Gallery -->
       <div id="panel-settings" class="panel-section">
         <div class="card" style="margin-bottom:14px;">
@@ -1196,7 +1205,34 @@
           <div id="adminGalleryList" style="margin-top:14px;"></div>
         </div>
       </div>
- 
+
+
+      <!-- Admin-managed Ads and Social links -->
+      <div id="panel-media" class="panel-section">
+        <div class="card" style="margin-bottom:14px;">
+          <h3 style="margin-bottom:8px;">📢 नया विज्ञापन जोड़ें</h3>
+          <p class="sec-sub">विज्ञापन की फोटो का सीधा URL, शीर्षक और खोलने का लिंक डालें।</p>
+          <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+            <input id="mediaAdTitle" type="text" placeholder="विज्ञापन का नाम / टाइटल">
+            <input id="mediaAdImage" type="url" placeholder="फोटो URL (https://...)">
+            <input id="mediaAdLink" type="url" placeholder="विज्ञापन खोलने का लिंक">
+          </div>
+          <button class="btn btn-primary btn-sm" type="button" onclick="addMediaItem('ad')">विज्ञापन जोड़ें</button>
+        </div>
+        <div class="card" style="margin-bottom:14px;">
+          <h3 style="margin-bottom:8px;">▶️ YouTube / Facebook / Instagram लिंक जोड़ें</h3>
+          <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+            <select id="mediaSocialType"><option value="youtube">YouTube वीडियो</option><option value="facebook">Facebook</option><option value="instagram">Instagram</option></select>
+            <input id="mediaSocialTitle" type="text" placeholder="वीडियो / पोस्ट का टाइटल">
+            <input id="mediaSocialLink" type="url" placeholder="वीडियो या पोस्ट URL">
+            <input id="mediaSocialImage" type="url" placeholder="थंबनेल फोटो URL (वैकल्पिक)">
+          </div>
+          <p style="font-size:.82rem;color:var(--muted);margin:6px 0;">YouTube का थंबनेल लिंक से अपने-आप निकलेगा। Facebook / Instagram के लिए थंबनेल फोटो URL डालें।</p>
+          <button class="btn btn-primary btn-sm" type="button" onclick="addMediaItem('social')">लिंक जोड़ें</button>
+        </div>
+        <div class="card"><h3 style="margin-bottom:8px;">मौजूदा Ads और सोशल लिंक मैनेज करें</h3><div id="adminMediaList"></div></div>
+      </div>
+
       <!-- Tab 5: Server Backup & Source Code -->
       <div id="panel-server" class="panel-section">
         <div class="card" style="background:#ecfdf5;border:1px solid #86efac;margin-bottom:14px;padding:14px;">
@@ -1212,7 +1248,7 @@
       </div>
     </div>
   </div>
- 
+
   <!-- Phone Number Modal -->
   <div id="phoneModal" class="modal-backdrop" onclick="if(event.target===this) closePhoneModal()">
     <div class="modal-card" style="max-width:440px;">
@@ -1230,8 +1266,8 @@
       <button type="button" class="btn btn-primary" onclick="savePhoneNumber()">नंबर सेव करें</button>
     </div>
   </div>
- 
- 
+
+
   <!-- Secure Firebase Admin Login -->
   <div id="adminLoginModal" class="modal-backdrop" style="z-index:400;" onclick="if(event.target===this) closeAdminLogin()">
     <div class="modal-card" style="max-width:440px;">
@@ -1254,9 +1290,9 @@
       <p id="adminLoginError" style="color:#b91c1c;font-size:.82rem;margin-top:10px;"></p>
     </div>
   </div>
- 
+
   <div id="toast" class="toast"></div>
- 
+
   <script>
     const STORAGE_KEYS = {
       phone: "yogesh_srv_phone_v1",
@@ -1270,7 +1306,7 @@
       businessAddress: "yogesh_srv_business_address_v1",
       gallery: "yogesh_srv_gallery_v1"
     };
- 
+
     const DEFAULT_RATES = [
       { id: "e1", cat: "electrical", name: "सामान्य घरेलू फॉल्ट / विज़िट जांच", price: 150, unit: "विज़िट" },
       { id: "e2", cat: "electrical", name: "स्विच बोर्ड / सॉकेट / फैन फिटिंग", price: 120, unit: "पॉइंट" },
@@ -1284,10 +1320,10 @@
       { id: "w2", cat: "welding", name: "गेट / ग्रिल / कूलर स्टैंड वेल्डिंग", price: 250, unit: "कार्य" },
       { id: "w3", cat: "welding", name: "टिन शेड / लोहे का फ्रेम कार्य", price: 30, unit: "वर्ग फ़ीट" }
     ];
- 
+
     // शुरुआत में टीम खाली रहेगी; एडमिन बाद में सदस्य जोड़ेगा।
     const DEFAULT_HELPERS = [];
- 
+
     let state = {
       phone: localStorage.getItem(STORAGE_KEYS.phone) || "9999999999",
       photo: localStorage.getItem(STORAGE_KEYS.photo) || "",
@@ -1300,9 +1336,10 @@
       ownerName: localStorage.getItem(STORAGE_KEYS.ownerName) || "योगेश कुमार सैनी",
       businessAddress: localStorage.getItem(STORAGE_KEYS.businessAddress) || "बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर, जिला कोटपूतली-बहरोड़, राजस्थान - 301024",
       gallery: loadJSON(STORAGE_KEYS.gallery, []),
+      mediaItems: [],
       activeCat: "all"
     };
- 
+
     function loadJSON(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -1311,7 +1348,7 @@
         return JSON.parse(JSON.stringify(fallback));
       }
     }
- 
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -1319,13 +1356,13 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
     }
- 
+
     function cleanPhone(num) {
       const digits = String(num || "").replace(/\D/g, "");
       if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
       return digits || "9999999999";
     }
- 
+
     function applyPhoneUI() {
       const p = cleanPhone(state.phone);
       state.phone = p;
@@ -1334,7 +1371,7 @@
       document.getElementById("heroWaLink").href = "https://wa.me/91" + p;
       document.getElementById("adminPhoneInput").value = p;
     }
- 
+
     function openPhoneModal() {
       if (!window.firebaseSync || !window.firebaseSync.isAdmin()) {
         window.pendingAdminTab = "price";
@@ -1345,11 +1382,11 @@
       document.getElementById("adminPhoneInput").value = state.phone;
       document.getElementById("phoneModal").classList.add("open");
     }
- 
+
     function closePhoneModal() {
       document.getElementById("phoneModal").classList.remove("open");
     }
- 
+
     function savePhoneNumber() {
       const val = cleanPhone(document.getElementById("adminPhoneInput").value);
       if (val.length < 10) {
@@ -1363,14 +1400,14 @@
       closePhoneModal();
       showToast("मोबाइल व WhatsApp नंबर अपडेट हो गया");
     }
- 
+
     function applyPhotoUI() {
       const img = document.getElementById("profilePhotoImg");
       if (state.photo) {
         img.src = state.photo;
       }
     }
- 
+
     function handlePhotoUpload(event) {
       if (!window.firebaseSync || !window.firebaseSync.isAdmin()) {
         document.getElementById("adminLoginModal").classList.add("open");
@@ -1415,7 +1452,7 @@
       };
       reader.readAsDataURL(file);
     }
- 
+
     function resetPhoto() {
       if (!window.firebaseSync || !window.firebaseSync.isAdmin()) {
         document.getElementById("adminLoginModal").classList.add("open");
@@ -1428,14 +1465,14 @@
       document.getElementById("profilePhotoImg").src = "assets/profile.png";
       showToast("डिफ़ॉल्ट फ़ोटो रीसेट कर दी गई");
     }
- 
+
     function catLabel(cat) {
       if (cat === "electrical") return "इलेक्ट्रिकल";
       if (cat === "plumbing") return "प्लंबिंग";
       if (cat === "welding") return "वेल्डिंग";
       return cat;
     }
- 
+
     function setCategory(cat) {
       state.activeCat = cat;
       document.querySelectorAll("#categoryTabs .tab-btn").forEach(btn => {
@@ -1443,7 +1480,7 @@
       });
       renderServicesGrid();
     }
- 
+
     function renderServicesGrid() {
       const grid = document.getElementById("servicesGrid");
       const cats = state.activeCat === "all" ? ["electrical", "plumbing", "welding"] : [state.activeCat];
@@ -1452,7 +1489,7 @@
         plumbing: { title: "🚰 प्लंबिंग सेवाएं", desc: "नल, छत टंकी, मोटर व पाइपलाइन लीकेज सुधार", formVal: "प्लंबिंग कार्य" },
         welding: { title: "🔥 आर्क वेल्डिंग व फेब्रिकेशन", desc: "गेट, ग्रिल, टिन शेड व लोहे के काम की वेल्डिंग", formVal: "वेल्डिंग व फेब्रिकेशन" }
       };
- 
+
       grid.innerHTML = cats.map(c => {
         const items = state.rates.filter(r => r.cat === c);
         const listHtml = items.map(item => `
@@ -1461,7 +1498,7 @@
             <span class="price-pill">₹${Number(item.price || 0)}</span>
           </li>
         `).join("");
- 
+
         return `
           <div class="service-box">
             <div>
@@ -1476,20 +1513,20 @@
         `;
       }).join("");
     }
- 
+
     function quickBookCategory(val) {
       document.getElementById("workCategory").value = val;
       document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
       document.getElementById("custName").focus();
     }
- 
+
     function setVillage(v) {
       const inp = document.getElementById("custAddress");
       if (!inp.value.includes(v)) {
         inp.value = inp.value.trim() ? `${inp.value.trim()}, ${v}` : `${v}, तहसील नारायणपुर, कोटपूतली-बहरोड़`;
       }
     }
- 
+
     function buildReceiptText(data) {
       return [
         "🛠️ *नई बुकिंग — योगेश सर्विस*",
@@ -1505,7 +1542,7 @@
         "प्रोप्राइटर: योगेश कुमार सैनी (बास नरबद, नारायणपुर)"
       ].join("\n");
     }
- 
+
     async function compressImageFile(file, maxSide = 1280, maxBytes = 220 * 1024) {
       if (!file || !file.type || !file.type.startsWith("image/")) throw new Error("कृपया JPG, PNG या WEBP फोटो चुनें।");
       let bitmap;
@@ -1523,14 +1560,14 @@
         return {url:dataUrl, name:file.name || "काम की फोटो"};
       } finally { bitmap.close?.(); }
     }
- 
+
     function previewBookingPhotos(event) {
       const files = Array.from(event.target.files || []).slice(0,3);
       if ((event.target.files || []).length > 3) { showToast("अधिकतम 3 फोटो चुनें"); event.target.value=""; }
       const box = document.getElementById("bookingPhotoPreview"); box.innerHTML = "";
       files.forEach(file => { const img=document.createElement("img"); img.alt="चुनी गई फोटो"; img.style.cssText="width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid #dbe3ed"; const r=new FileReader(); r.onload=()=>img.src=r.result; r.readAsDataURL(file); box.appendChild(img); });
     }
- 
+
     function openBookingPhotoViewer(index) {
       if (!window.firebaseSync?.isAdmin?.()) { showToast("फोटो देखने के लिए एडमिन लॉगिन करें"); return; }
       const booking = state.bookings[index]; const photos = booking?.workPhotos || [];
@@ -1553,7 +1590,7 @@
       renderAdminBookings(); openBookingPhotoViewer(index);
       showToast(ok ? "बुकिंग फोटो हटा दी गई" : "फोटो हटाने का बदलाव Cloud में सेव नहीं हुआ");
     }
- 
+
     async function submitBooking(e) {
       e.preventDefault();
       const data = {
@@ -1570,7 +1607,7 @@
         trackingPin: String(Math.floor(100000 + Math.random() * 900000)),
         createdAt: new Date().toLocaleString("hi-IN")
       };
- 
+
       const photoFiles = Array.from(document.getElementById("bookingWorkPhotos")?.files || []).slice(0,3);
       try {
         for (const file of photoFiles) data.workPhotos.push(await compressImageFile(file));
@@ -1579,7 +1616,7 @@
       localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(state.bookings));
       const cloudSaved = window.firebaseSync ? await window.firebaseSync.createBooking(data) : false;
       renderAdminBookings();
- 
+
       const text = buildReceiptText(data);
       document.getElementById("receiptText").textContent = text;
       document.getElementById("receiptWaBtn").href = `https://wa.me/91${cleanPhone(state.phone)}?text=${encodeURIComponent(text)}`;
@@ -1588,7 +1625,7 @@
       document.getElementById("bookingPhotoPreview").innerHTML = "";
       showToast(cloudSaved ? "बुकिंग Cloud में सेव हो गई" : "बुकिंग इस डिवाइस पर सेव हुई; Cloud सेविंग नहीं हुई");
     }
- 
+
     function sendFormDirectToWhatsApp() {
       const name = document.getElementById("custName").value.trim() || "ग्राहक";
       const phone = document.getElementById("custPhone").value.trim() || "नहीं दिया";
@@ -1599,12 +1636,12 @@
       const text = buildReceiptText({ name, phone, category, address, time, details });
       window.open(`https://wa.me/91${cleanPhone(state.phone)}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     }
- 
+
     function copyReceipt() {
       const txt = document.getElementById("receiptText").textContent;
       navigator.clipboard.writeText(txt).then(() => showToast("रसीद कॉपी हो गई"));
     }
- 
+
     function payViaUPI() {
       const amount = Number(document.getElementById("paymentAmount").value);
       if (!Number.isFinite(amount) || amount <= 0) {
@@ -1616,7 +1653,7 @@
       const url = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(payee)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent("योगेश इलेक्ट्रिक सेवा भुगतान")}`;
       window.location.href = url;
     }
- 
+
     async function trackBookingByPhone() {
       const phone = String(document.getElementById("trackBookingPhone").value || "").replace(/\D/g, "");
       const out = document.getElementById("bookingTrackResult");
@@ -1650,7 +1687,7 @@
         console.error(err);
       }
     }
- 
+
     async function shareGalleryPhoto(url, caption) {
       const shareData = {title: "योगेश इलेक्ट्रिक", text: caption + " — योगेश इलेक्ट्रिक, बास नरबद", url};
       try {
@@ -1660,7 +1697,7 @@
         if (err?.name !== "AbortError") window.open("https://wa.me/?text=" + encodeURIComponent(shareData.text + " " + url), "_blank", "noopener");
       }
     }
- 
+
     function renderGallery() {
       const publicBox = document.getElementById("publicGallery");
       const adminBox = document.getElementById("adminGalleryList");
@@ -1681,7 +1718,7 @@
           </div>`).join("") || '<p>अभी कोई फोटो नहीं है।</p>';
       }
     }
- 
+
     async function uploadGalleryPhotos() {
       if (!window.firebaseSync?.isAdmin()) { showToast("फोटो अपलोड करने के लिए एडमिन लॉगिन करें"); return; }
       const input = document.getElementById("galleryUploadInput");
@@ -1735,7 +1772,7 @@
         button.textContent = "फोटो अपलोड करें";
       }
     }
- 
+
     async function deleteGalleryPhoto(index) {
       if (!window.firebaseSync?.isAdmin()) { showToast("केवल एडमिन फोटो हटा सकता है"); return; }
       const item = state.gallery[index];
@@ -1753,7 +1790,7 @@
         showToast("फोटो हट नहीं पाई");
       }
     }
- 
+
     async function saveWebsiteSettings() {
       if (!window.firebaseSync?.isAdmin()) { showToast("सेटिंग बदलने के लिए एडमिन लॉगिन करें"); return; }
       const phone = cleanPhone(document.getElementById("settingsPhone").value);
@@ -1776,7 +1813,7 @@
       updateUpiDisplay();
       showToast("आपका नाम और पता वेबसाइट पर सेव हो गया");
     }
- 
+
     function applyBusinessIdentityUI() {
       const name = state.ownerName || "योगेश कुमार सैनी";
       const address = state.businessAddress || "बास नरबद, नारायणपुर";
@@ -1789,12 +1826,12 @@
       const title = document.querySelector("title"); if (title) title.textContent = `${name} | इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग सेवाएं`;
       renderPublicTeam();
     }
- 
+
     function updateUpiDisplay() {
       const el = document.getElementById("upiDisplay");
       if (el) el.textContent = `UPI ID: ${state.upi || "8058933778@ibl"} • ${state.payee || "योगेश इलेक्ट्रिक"}`;
     }
- 
+
     /* Team & Helpers */
     function renderPublicTeam() {
       const grid = document.getElementById("publicTeamGrid");
@@ -1802,14 +1839,13 @@
       const adminCard = "";
       const teamMembers = Array.isArray(state.publicTeam) ? state.publicTeam : state.helpers;
       const helperCards = teamMembers.map(h => {
-        const memberStatus = String(h.status || "सक्रिय (उपलब्ध)");
-        const badgeCls = memberStatus.includes("सक्रिय") ? "st-active" : "st-offline";
+        const badgeCls = h.status.includes("सक्रिय") ? "st-active" : "st-offline";
         return `
           <div class="member-card">
             ${h.photo ? `<img src="${h.photo}" alt="${escapeAttr(h.name)}" style="width:76px;height:76px;object-fit:cover;border-radius:50%;margin:0 auto 10px;display:block;">` : ""}
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <strong>${escapeHTML(h.name)}</strong>
-              <span class="status-badge ${badgeCls}">${escapeHTML(memberStatus)}</span>
+              <span class="status-badge ${badgeCls}">${escapeHTML(h.status)}</span>
             </div>
             <div style="font-size:0.85rem; color:var(--muted);">${escapeHTML(h.role)}</div>
             <!-- हेल्पर के निजी मोबाइल नंबर केवल एडमिन पैनल में दिखते हैं -->
@@ -1818,7 +1854,7 @@
       }).join("");
       grid.innerHTML = adminCard + (helperCards || `<div class="member-card" style="text-align:center;color:var(--muted);">टीम की जानकारी जल्द जोड़ी जाएगी।</div>`);
     }
- 
+
     function renderHelpersTable() {
       const tbody = document.getElementById("helpersTableBody");
       tbody.innerHTML = state.helpers.map((h, i) => `
@@ -1832,7 +1868,7 @@
         </tr>
       `).join("") || `<tr><td colspan="5" style="text-align:center;">कोई हेल्पर नहीं जुड़ा है</td></tr>`;
     }
- 
+
     async function addHelper() {
       if (!window.firebaseSync?.isAdmin?.()) { showToast("मेंबर जोड़ने के लिए एडमिन लॉगिन जरूरी है"); return; }
       const name = document.getElementById("helperName").value.trim();
@@ -1860,7 +1896,7 @@
       renderAdminBookings();
       showToast(saved ? "नया हेल्पर/मेंबर Cloud में जुड़ गया" : "मेंबर जोड़ा गया, लेकिन Cloud सेविंग जाँचें");
     }
- 
+
     async function editHelper(idx) {
       if (!window.firebaseSync?.isAdmin?.()) { showToast("मेंबर एडिट करने के लिए एडमिन लॉगिन जरूरी है"); return; }
       const h=state.helpers[idx]; if(!h) return;
@@ -1879,7 +1915,7 @@
       try { const photo=await compressImageFile(file,800,160*1024); state.helpers[idx].photo=photo.url; localStorage.setItem(STORAGE_KEYS.helpers,JSON.stringify(state.helpers)); const ok=await window.firebaseSync.saveHelpers(); renderPublicTeam(); renderHelpersTable(); showToast(ok?"मेंबर फोटो अपडेट हो गई":"फोटो Cloud में सेव नहीं हुई"); }
       catch(err){showToast(err.message||"फोटो अपलोड नहीं हुई");} finally {event.target.value="";}
     }
- 
+
     function deleteHelper(idx) {
       if (!window.firebaseSync?.isAdmin?.()) { showToast("मेंबर हटाने के लिए एडमिन लॉगिन जरूरी है"); return; }
       state.helpers.splice(idx, 1);
@@ -1890,7 +1926,7 @@
       renderAdminBookings();
       showToast("मेंबर हटा दिया गया");
     }
- 
+
     let adminBookingView = "all";
     function isBookingCompleted(b) {
       return ["काम पूरा हुआ ✅", "पूरा हुआ", "काम पूरा हुआ"].includes(String(b.status || ""));
@@ -1913,7 +1949,7 @@
       renderAdminBookings();
       showToast(cloudSaved ? (completed ? "बुकिंग पूरी हुई और Cloud में सेव हो गई" : "बुकिंग फिर से जारी करके Cloud में सेव कर दी गई") : "स्थिति इस डिवाइस पर बदली; Cloud सेविंग की जाँच करें");
     }
- 
+
     function renderAdminBookings() {
       const tbody = document.getElementById("adminBookingsBody");
       const all = Array.isArray(state.bookings) ? state.bookings : [];
@@ -1933,7 +1969,7 @@
       const helperOpts = `<option value="">-- हेल्पर चुनें --</option>` + state.helpers.map(h =>
         `<option value="${escapeAttr(h.name)}">${escapeHTML(h.name)} (${escapeHTML(h.role)})</option>`
       ).join("");
- 
+
       tbody.innerHTML = visible.map(({b, i}) => {
         const done = isBookingCompleted(b);
         const stCls = done ? "st-done" : (b.status === "हेल्पर को सौंपा गया" ? "st-assigned" : "st-new");
@@ -1958,7 +1994,7 @@
         `;
       }).join("");
     }
- 
+
     function assignHelper(idx, helperName) {
       if (!state.bookings[idx] || isBookingCompleted(state.bookings[idx])) return;
       state.bookings[idx].assignedHelper = helperName;
@@ -1970,7 +2006,7 @@
       renderAdminBookings();
       showToast(helperName ? `${helperName} को काम सौंपा गया` : "हेल्पर हटाया गया");
     }
- 
+
     function updateBookingStatus(idx, st) {
       if (!state.bookings[idx]) return;
       state.bookings[idx].status = st;
@@ -1979,7 +2015,7 @@
       renderAdminBookings();
       showToast("बुकिंग स्थिति अपडेट हो गई");
     }
- 
+
     function deleteBooking(idx) {
       if (!state.bookings[idx]) return;
       if (isBookingCompleted(state.bookings[idx])) {
@@ -1992,7 +2028,7 @@
       renderAdminBookings();
       showToast("बुकिंग रिकॉर्ड हटाया गया");
     }
- 
+
     /* Rate Editor */
     function renderEditRateTable() {
       const tbody = document.getElementById("editRateTableBody");
@@ -2012,7 +2048,7 @@
         </tr>
       `).join("");
     }
- 
+
     function addRateItem() {
       const cat = document.getElementById("newRateCat").value;
       const name = document.getElementById("newRateName").value.trim();
@@ -2030,13 +2066,13 @@
       renderEditRateTable();
       showToast("नया आइटम जुड़ गया (सेव करना न भूलें)");
     }
- 
+
     function removeRateRow(idx) {
       collectRateInputs();
       state.rates.splice(idx, 1);
       renderEditRateTable();
     }
- 
+
     function collectRateInputs() {
       document.querySelectorAll("#editRateTableBody [data-field]").forEach(el => {
         const idx = Number(el.dataset.idx);
@@ -2045,7 +2081,7 @@
         state.rates[idx][field] = field === "price" ? Number(el.value || 0) : el.value;
       });
     }
- 
+
     function saveRateChanges() {
       collectRateInputs();
       localStorage.setItem(STORAGE_KEYS.rates, JSON.stringify(state.rates));
@@ -2053,7 +2089,7 @@
       renderServicesGrid();
       showToast("सभी नए रेट सेव और अपडेट हो गए");
     }
- 
+
     function resetDefaultRates() {
       state.rates = JSON.parse(JSON.stringify(DEFAULT_RATES));
       localStorage.setItem(STORAGE_KEYS.rates, JSON.stringify(state.rates));
@@ -2062,7 +2098,35 @@
       renderServicesGrid();
       showToast("डिफ़ॉल्ट रेट सूची रीसेट कर दी गई");
     }
- 
+
+    /* Admin-managed Ads and Social Media */
+    function youtubeId(url) {
+      try { const u = new URL(url); if (u.hostname.includes("youtu.be")) return u.pathname.split("/").filter(Boolean)[0] || ""; if (u.hostname.includes("youtube.com")) { if (u.searchParams.get("v")) return u.searchParams.get("v"); const a=u.pathname.split("/").filter(Boolean); const i=a.findIndex(x=>["embed","shorts","live"].includes(x)); return i>=0?(a[i+1]||""):""; } } catch {} return "";
+    }
+    function mediaThumb(item) { if (item.image) return item.image; const id=item.type==="youtube"?youtubeId(item.url||""):""; return id?"https://img.youtube.com/vi/"+encodeURIComponent(id)+"/hqdefault.jpg":""; }
+    function renderPublicMedia() {
+      const grid=document.getElementById("publicMediaGrid"); if(!grid)return;
+      const items=(state.mediaItems||[]).filter(x=>x&&x.active!==false);
+      if(!items.length){grid.innerHTML='<div class="card">लिंक और विज्ञापन जल्द जोड़े जाएंगे।</div>';return;}
+      grid.innerHTML=items.map(item=>{const thumb=mediaThumb(item);const title=escapeHTML(item.title||"वीडियो / लिंक");const label=item.type==="ad"?"विज्ञापन":item.type==="youtube"?"YouTube":item.type==="facebook"?"Facebook":"Instagram";return `<a class="card" href="${escapeAttr(item.url||"#")}" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;color:inherit;overflow:hidden;">${thumb?`<img src="${escapeAttr(thumb)}" alt="${title}" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:9px;">`:""}<div style="font-size:.75rem;color:var(--primary);font-weight:800;">${label}</div><div style="font-weight:800;margin-top:3px;">${title}</div><div style="font-size:.82rem;color:var(--muted);margin-top:5px;">देखें / खोलें ↗</div></a>`;}).join("");
+    }
+    function renderAdminMedia() {
+      const box=document.getElementById("adminMediaList");if(!box)return;
+      if(!window.firebaseSync?.isAdmin?.()){box.innerHTML="केवल एडमिन लॉगिन पर उपलब्ध";return;}
+      const items=state.mediaItems||[];if(!items.length){box.innerHTML='<p class="sec-sub">अभी कोई विज्ञापन या लिंक नहीं जोड़ा गया।</p>';return;}
+      box.innerHTML=items.map((item,i)=>`<div class="card" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0;"><div><strong>${escapeHTML(item.title||"बिना टाइटल")}</strong><div style="font-size:.8rem;color:var(--muted)">${escapeHTML(item.type||"")} · ${item.active===false?"बंद":"चालू"}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-outline btn-sm" onclick="toggleMediaItem(${i})">${item.active===false?"चालू करें":"बंद करें"}</button><button class="btn btn-danger btn-sm" onclick="deleteMediaItem(${i})">हटाएं</button></div></div>`).join("");
+    }
+    async function saveMediaItems(){if(!window.firebaseSync?.isAdmin?.()){showToast("यह सुविधा केवल एडमिन के लिए है");return false;}const ok=await window.firebaseSync.saveMedia(state.mediaItems||[]);if(ok){renderPublicMedia();renderAdminMedia();showToast("क्लाउड में सेव हो गया");}return !!ok;}
+    async function addMediaItem(kind){
+      if(!window.firebaseSync?.isAdmin?.()){showToast("सिर्फ एडमिन लिंक जोड़ सकता है");return;}
+      let item;
+      if(kind==="ad") {const title=document.getElementById("mediaAdTitle").value.trim(),image=document.getElementById("mediaAdImage").value.trim(),url=document.getElementById("mediaAdLink").value.trim();if(!title||!image||!url){showToast("विज्ञापन का नाम, फोटो URL और लिंक भरें");return;}if(!/^https?:\/\//i.test(image)||!/^https?:\/\//i.test(url)){showToast("सही https URL डालें");return;}item={id:"m_"+Date.now(),type:"ad",title,image,url,active:true};["mediaAdTitle","mediaAdImage","mediaAdLink"].forEach(id=>document.getElementById(id).value="");}
+      else {const type=document.getElementById("mediaSocialType").value,title=document.getElementById("mediaSocialTitle").value.trim(),url=document.getElementById("mediaSocialLink").value.trim(),image=document.getElementById("mediaSocialImage").value.trim();if(!url||!/^https?:\/\//i.test(url)){showToast("सही वीडियो / पोस्ट लिंक डालें");return;}if(type!=="youtube"&&(!image||!/^https?:\/\//i.test(image))){showToast("Facebook / Instagram के लिए थंबनेल फोटो URL डालें");return;}item={id:"m_"+Date.now(),type,title:title||type.toUpperCase(),url,image,active:true};["mediaSocialTitle","mediaSocialLink","mediaSocialImage"].forEach(id=>document.getElementById(id).value="");}
+      state.mediaItems=[...(state.mediaItems||[]),item];await saveMediaItems();
+    }
+    async function toggleMediaItem(i){if(!window.firebaseSync?.isAdmin?.()||!state.mediaItems?.[i])return;state.mediaItems[i].active=state.mediaItems[i].active===false;await saveMediaItems();}
+    async function deleteMediaItem(i){if(!window.firebaseSync?.isAdmin?.()||!confirm("क्या इसे हटाना चाहते हैं?"))return;state.mediaItems.splice(i,1);await saveMediaItems();}
+
     /* Server Backup & Code */
     function exportBackupJSON() {
       const payload = {
@@ -2070,7 +2134,8 @@
         phone: state.phone,
         rates: state.rates,
         helpers: state.helpers,
-        bookings: state.bookings
+        bookings: state.bookings,
+        mediaItems: state.mediaItems || []
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -2081,7 +2146,7 @@
       URL.revokeObjectURL(url);
       showToast("JSON बैकअप डाउनलोड हो गया");
     }
- 
+
     function importBackupJSON(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -2109,15 +2174,15 @@
       };
       reader.readAsText(file);
     }
- 
+
     function getFullHTML() {
       return "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
     }
- 
+
     function copySourceCode() {
       navigator.clipboard.writeText(getFullHTML()).then(() => showToast("पूरा index.html कोड कॉपी हो गया"));
     }
- 
+
     function downloadSourceHTML() {
       const blob = new Blob([getFullHTML()], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -2128,7 +2193,7 @@
       URL.revokeObjectURL(url);
       showToast("index.html फ़ाइल डाउनलोड हो गई");
     }
- 
+
     function toggleAdminPassword() {
       const field = document.getElementById("adminPassword");
       const button = document.querySelector(".password-toggle");
@@ -2137,7 +2202,7 @@
       field.type = show ? "text" : "password";
       if (button) button.textContent = show ? "छिपाएं" : "दिखाएं";
     }
- 
+
     async function refreshAdminBookings() {
       if (!window.firebaseSync?.isAdmin()) { showToast("बुकिंग देखने के लिए एडमिन लॉगिन करें"); return; }
       const body = document.getElementById("adminBookingsBody");
@@ -2151,11 +2216,11 @@
         if (body) body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#b91c1c;padding:20px">बुकिंग लोड नहीं हुईं। Firebase Database Rules और इंटरनेट जाँचें।</td></tr>';
       }
     }
- 
+
     function closeAdminLogin() {
       document.getElementById("adminLoginModal").classList.remove("open");
     }
- 
+
     async function adminLogout() {
       if (!window.firebaseSync) { showToast("Firebase अभी लोड हो रहा है"); return; }
       try {
@@ -2167,7 +2232,7 @@
         showToast("लॉगआउट नहीं हुआ: " + (err?.message || "कृपया दोबारा कोशिश करें"));
       }
     }
- 
+
     async function firebaseAdminLogin() {
       const email = document.getElementById("adminEmail").value.trim();
       const password = document.getElementById("adminPassword").value;
@@ -2183,7 +2248,7 @@
         errorEl.textContent = "लॉगिन नहीं हुआ: " + (err?.message || "ईमेल/PIN जाँचें");
       }
     }
- 
+
     function openPanel(tabName) {
       if (!window.firebaseSync || !window.firebaseSync.isAdmin()) {
         window.pendingAdminTab = tabName || "price";
@@ -2200,23 +2265,24 @@
       document.getElementById("settingsUpi").value = state.upi || "8058933778@ibl";
       document.getElementById("settingsPayee").value = state.payee || "योगेश इलेक्ट्रिक";
       renderGallery();
+      renderAdminMedia();
       switchPanelTab(tabName || "price");
       document.getElementById("mainModal").classList.add("open");
     }
- 
+
     function closeModal() {
       document.getElementById("mainModal").classList.remove("open");
     }
- 
+
     function switchPanelTab(tabName) {
       if (!window.firebaseSync?.isAdmin?.()) { showToast("यह पैनल केवल एडमिन के लिए है"); closeModal(); document.getElementById("adminLoginModal").classList.add("open"); return; }
       document.querySelectorAll(".panel-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
       document.querySelectorAll(".panel-section").forEach(s => s.classList.remove("active"));
       const sec = document.getElementById("panel-" + tabName);
       if (sec) sec.classList.add("active");
- 
+
     }
- 
+
     function escapeHTML(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -2224,11 +2290,11 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
- 
+
     function escapeAttr(str) {
       return String(str || "").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
- 
+
     // Init
     window.state = state;
     window.applyBusinessIdentityUI = applyBusinessIdentityUI;
@@ -2236,6 +2302,11 @@
     window.renderServicesGrid = renderServicesGrid;
     window.renderPublicTeam = renderPublicTeam;
     window.renderHelpersTable = renderHelpersTable;
+    window.renderPublicMedia = renderPublicMedia;
+    window.renderAdminMedia = renderAdminMedia;
+    window.addMediaItem = addMediaItem;
+    window.toggleMediaItem = toggleMediaItem;
+    window.deleteMediaItem = deleteMediaItem;
     window.renderAdminBookings = renderAdminBookings;
     window.renderHelpersTable = renderHelpersTable;
     window.refreshAdminBookings = refreshAdminBookings;
@@ -2250,12 +2321,12 @@
     renderGallery();
     updateUpiDisplay();
   </script>
- 
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, set, push, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
- 
+
     const firebaseConfig = {
       apiKey: "AIzaSyD6ERCd-1_fCJsDDIcDpycN2ZY2pvyTy18",
       authDomain: "yogesh-services-d5af1.firebaseapp.com",
@@ -2266,7 +2337,7 @@
       appId: "1:366293994897:web:f8e23ba3bb2c49b5949e30",
       measurementId: "G-HJQ7PN0BW4"
     };
- 
+
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
     const auth = getAuth(app);
@@ -2281,12 +2352,12 @@
     let adminUser = null;
     let stopBookingsListener = null;
     let stopHelpersListener = null;
- 
+
     const publicRef = ref(db, "public/site");
     const bookingsRef = ref(db, "public/bookingRequests");
     const legacyBookingsRef = ref(db, "private/bookings");
     const helpersRef = ref(db, "private/helpers");
- 
+
     // Admin-only data is kept in memory only while an authorized admin is signed in.
     // This does not delete any records from Firebase.
     function clearAdminOnlyState() {
@@ -2294,27 +2365,27 @@
       if (typeof stopHelpersListener === "function") stopHelpersListener();
       stopBookingsListener = null;
       stopHelpersListener = null;
- 
+
       if (window.state) {
         window.state.bookings = [];
         window.state.helpers = [];
       }
- 
+
       window.__cloudApplying = true;
       localStorage.removeItem("yogesh_srv_bookings_v1");
       localStorage.setItem("yogesh_srv_helpers_v1", "[]");
       window.__cloudApplying = false;
- 
+
       window.renderAdminBookings?.();
       window.renderHelpersTable?.();
       window.renderPublicTeam?.();
- 
+
       const passwordInput = document.getElementById("adminPassword");
       const loginError = document.getElementById("adminLoginError");
       if (passwordInput) passwordInput.value = "";
       if (loginError) loginError.textContent = "";
     }
- 
+
     function applyPublicData(data) {
       if (!data || !window.state) return;
       window.__cloudApplying = true;
@@ -2336,6 +2407,7 @@
       if (typeof data.ownerName === "string") window.state.ownerName = data.ownerName;
       if (typeof data.businessAddress === "string") window.state.businessAddress = data.businessAddress;
       if (Array.isArray(data.gallery)) window.state.gallery = data.gallery;
+      if (Array.isArray(data.mediaItems)) window.state.mediaItems = data.mediaItems;
       if (Array.isArray(data.team)) window.state.publicTeam = data.team;
       window.__cloudApplying = false;
       window.applyPhoneUI?.();
@@ -2344,10 +2416,12 @@
       window.renderHelpersTable?.();
       window.renderAdminBookings?.();
       window.renderGallery?.();
+      window.renderPublicMedia?.();
+      window.renderAdminMedia?.();
       window.updateUpiDisplay?.();
       window.applyBusinessIdentityUI?.();
     }
- 
+
     onValue(publicRef, snapshot => {
       if (snapshot.exists()) {
         applyPublicData(snapshot.val());
@@ -2356,7 +2430,7 @@
         console.info("Firebase public/site is empty. Admin login will initialize it.");
       }
     }, error => console.error("Firebase public data read failed:", error));
- 
+
     onAuthStateChanged(auth, user => {
       adminUser = (user && user.uid === ADMIN_UID) ? user : null;
       const loginBtn = document.getElementById("adminLoginNavBtn");
@@ -2369,20 +2443,20 @@
       document.querySelectorAll(".admin-only-ui").forEach(el => {
         el.style.display = adminUser ? (el.id === "profileAdminControls" ? "flex" : "inline-flex") : "none";
       });
- 
+
       if (user && user.uid !== ADMIN_UID) {
         signOut(auth).catch(console.error);
         console.warn("Unauthorized Firebase account signed out.");
         return;
       }
- 
+
       if (!adminUser) {
         clearAdminOnlyState();
         closeModal();
         closeAdminLogin();
         return;
       }
- 
+
       if (!stopHelpersListener) {
         stopHelpersListener = onValue(helpersRef, snapshot => {
           const rawHelpers = snapshot.val();
@@ -2411,7 +2485,7 @@
         }, error => console.error("Firebase bookings read failed:", error));
       }
     });
- 
+
     window.firebaseSync = {
       isAdmin: () => !!adminUser && adminUser.uid === ADMIN_UID,
       getBookings: async () => {
@@ -2456,25 +2530,14 @@
           ownerName: window.state.ownerName || "योगेश कुमार सैनी",
           businessAddress: window.state.businessAddress || "बास नरबद, नारायणपुर",
           gallery: window.state.gallery || [],
+          mediaItems: window.state.mediaItems || [],
           team: (window.state.helpers || []).map(({id,name,role,status,photo}) => ({id,name,role,status,photo:photo||""}))
         });
         const helperSnap = await get(helpersRef);
-        let cloudHelpers;
         if (!helperSnap.exists()) {
-          cloudHelpers = Array.isArray(window.state.helpers) ? window.state.helpers : [];
-          await set(helpersRef, cloudHelpers);
-        } else {
-          const raw = helperSnap.val();
-          cloudHelpers = Array.isArray(raw) ? raw.filter(Boolean) : (raw && typeof raw === "object" ? Object.values(raw).filter(Boolean) : []);
+          const localHelpers = Array.isArray(window.state.helpers) ? window.state.helpers : [];
+          await set(helpersRef, localHelpers);
         }
-        // हर admin login पर private helper records से public safe team list sync करें,
-        // ताकि पुराने helpers भी logout के बाद visitors को दिखाई दें। फोन नंबर public नहीं होगा।
-        const publicTeam = cloudHelpers.map(({id,name,role,status,photo}) => ({id:id||("h_"+Date.now()),name:name||"",role:role||"टीम मेंबर",status:status||"सक्रिय (उपलब्ध)",photo:photo||""}));
-        await set(ref(db, "public/site/team"), publicTeam);
-        window.state.helpers = cloudHelpers;
-        window.state.publicTeam = publicTeam;
-        window.renderPublicTeam?.();
-        window.renderHelpersTable?.();
       },
       savePublic: async () => {
         if (!adminUser || window.__cloudApplying) return;
@@ -2488,10 +2551,16 @@
             ownerName: window.state.ownerName || "योगेश कुमार सैनी",
             businessAddress: window.state.businessAddress || "बास नरबद, नारायणपुर",
             gallery: window.state.gallery || [],
+            mediaItems: window.state.mediaItems || [],
             team: (window.state.helpers || []).map(({id,name,role,status,photo}) => ({id,name,role,status,photo:photo||""}))
           });
           return true;
         } catch (e) { console.error("Firebase public save failed:", e); window.showToast?.("Cloud सेव नहीं हुआ: " + (e?.message || "Firebase error")); return false; }
+      },
+      saveMedia: async items => {
+        if (!adminUser || adminUser.uid !== ADMIN_UID) { window.showToast?.("Ads / सोशल मीडिया बदलने के लिए एडमिन लॉगिन जरूरी है"); return false; }
+        try { await set(ref(db, "public/site/mediaItems"), Array.isArray(items) ? items : []); return true; }
+        catch (e) { console.error("Firebase media save failed:", e); window.showToast?.("Ads / लिंक Cloud में सेव नहीं हुए: " + (e?.message || "Firebase Rules जाँचें")); return false; }
       },
       createBooking: async booking => {
         try {
@@ -2614,7 +2683,7 @@
         closeAdminLogin();
       }
     };
- 
+
     // Sync ordinary localStorage updates (phone, rates, helpers) after this module loads.
     const originalSetItem = Storage.prototype.setItem;
     Storage.prototype.setItem = function(key, value) {
@@ -2627,6 +2696,6 @@
       }
     };
   </script>
- 
+
 </body>
 </html>
