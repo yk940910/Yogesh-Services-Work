@@ -774,7 +774,9 @@
     input,select,textarea{border:1px solid #d6e1ec!important;border-radius:12px!important;background:#fbfdff!important;min-height:44px;transition:border-color .18s,box-shadow .18s}
     input:focus,select:focus,textarea:focus{outline:none;border-color:#0f9f83!important;box-shadow:0 0 0 3px rgba(15,159,131,.13)!important}
     .modal-backdrop{backdrop-filter:blur(8px);background:rgba(7,19,35,.68)}
-    .modal-card{border-radius:22px!important;overflow:hidden}
+    .modal-card{border-radius:22px!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;max-height:calc(100dvh - 28px)}
+    #mainModal .modal-card{max-height:calc(100dvh - 28px);overflow-y:auto!important}
+    @media(max-width:760px){.modal-backdrop{align-items:flex-start!important;padding:10px!important}#mainModal .modal-card{max-height:calc(100dvh - 20px)!important;padding:16px!important}.panel-tabs{position:sticky;top:0;z-index:5;background:#fff}}
     .modal-head{background:linear-gradient(120deg,#10233f,#087f75);color:white;padding:17px 20px}
     .panel-tabs{gap:8px;padding:12px 0}
     .panel-tab{border-radius:999px!important;padding:9px 14px!important}
@@ -1800,13 +1802,14 @@
       const adminCard = "";
       const teamMembers = Array.isArray(state.publicTeam) ? state.publicTeam : state.helpers;
       const helperCards = teamMembers.map(h => {
-        const badgeCls = h.status.includes("सक्रिय") ? "st-active" : "st-offline";
+        const memberStatus = String(h.status || "सक्रिय (उपलब्ध)");
+        const badgeCls = memberStatus.includes("सक्रिय") ? "st-active" : "st-offline";
         return `
           <div class="member-card">
             ${h.photo ? `<img src="${h.photo}" alt="${escapeAttr(h.name)}" style="width:76px;height:76px;object-fit:cover;border-radius:50%;margin:0 auto 10px;display:block;">` : ""}
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <strong>${escapeHTML(h.name)}</strong>
-              <span class="status-badge ${badgeCls}">${escapeHTML(h.status)}</span>
+              <span class="status-badge ${badgeCls}">${escapeHTML(memberStatus)}</span>
             </div>
             <div style="font-size:0.85rem; color:var(--muted);">${escapeHTML(h.role)}</div>
             <!-- हेल्पर के निजी मोबाइल नंबर केवल एडमिन पैनल में दिखते हैं -->
@@ -2456,10 +2459,22 @@
           team: (window.state.helpers || []).map(({id,name,role,status,photo}) => ({id,name,role,status,photo:photo||""}))
         });
         const helperSnap = await get(helpersRef);
+        let cloudHelpers;
         if (!helperSnap.exists()) {
-          const localHelpers = Array.isArray(window.state.helpers) ? window.state.helpers : [];
-          await set(helpersRef, localHelpers);
+          cloudHelpers = Array.isArray(window.state.helpers) ? window.state.helpers : [];
+          await set(helpersRef, cloudHelpers);
+        } else {
+          const raw = helperSnap.val();
+          cloudHelpers = Array.isArray(raw) ? raw.filter(Boolean) : (raw && typeof raw === "object" ? Object.values(raw).filter(Boolean) : []);
         }
+        // हर admin login पर private helper records से public safe team list sync करें,
+        // ताकि पुराने helpers भी logout के बाद visitors को दिखाई दें। फोन नंबर public नहीं होगा।
+        const publicTeam = cloudHelpers.map(({id,name,role,status,photo}) => ({id:id||("h_"+Date.now()),name:name||"",role:role||"टीम मेंबर",status:status||"सक्रिय (उपलब्ध)",photo:photo||""}));
+        await set(ref(db, "public/site/team"), publicTeam);
+        window.state.helpers = cloudHelpers;
+        window.state.publicTeam = publicTeam;
+        window.renderPublicTeam?.();
+        window.renderHelpersTable?.();
       },
       savePublic: async () => {
         if (!adminUser || window.__cloudApplying) return;
