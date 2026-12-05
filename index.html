@@ -856,7 +856,7 @@
           <span>आर्क वेल्डिंग</span>
         </div>
         <input type="file" id="photoFileInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
-        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <div id="profilePhotoAdminControls" class="admin-photo-controls" style="display:none;gap:8px;justify-content:center;flex-wrap:wrap;">
           <button type="button" class="btn btn-navy btn-sm" onclick="document.getElementById('photoFileInput').click()">📷 फ़ोटो बदलें / अपलोड करें</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="resetPhoto()">रीसेट</button>
         </div>
@@ -1276,6 +1276,7 @@
       photo: localStorage.getItem(STORAGE_KEYS.photo) || "",
       rates: loadJSON(STORAGE_KEYS.rates, DEFAULT_RATES),
       helpers: [],
+      publicTeam: [],
       bookings: loadJSON(STORAGE_KEYS.bookings, []),
       upi: localStorage.getItem(STORAGE_KEYS.upi) || "8058933778@ibl",
       payee: localStorage.getItem(STORAGE_KEYS.payee) || "योगेश इलेक्ट्रिक",
@@ -1714,7 +1715,7 @@
       const grid = document.getElementById("publicTeamGrid");
       // टीम सेक्शन में कोई डिफॉल्ट/एडमिन नाम नहीं दिखेगा।
       const adminCard = "";
-      const helperCards = state.helpers.map(h => {
+      const helperCards = (state.publicTeam || []).map(h => {
         const badgeCls = h.status.includes("सक्रिय") ? "st-active" : "st-offline";
         return `
           <div class="member-card">
@@ -1753,6 +1754,7 @@
         return;
       }
       state.helpers.push({ id: "h_" + Date.now(), name, phone, role, status });
+      state.publicTeam = state.helpers.map(({id,name,role,status}) => ({id,name,role,status}));
       localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers));
       window.firebaseSync?.saveHelpers();
       document.getElementById("helperName").value = "";
@@ -1765,6 +1767,7 @@
 
     function deleteHelper(idx) {
       state.helpers.splice(idx, 1);
+      state.publicTeam = state.helpers.map(({id,name,role,status}) => ({id,name,role,status}));
       localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers));
       window.firebaseSync?.saveHelpers();
       renderPublicTeam();
@@ -2216,6 +2219,7 @@
       if (typeof data.ownerName === "string") window.state.ownerName = data.ownerName;
       if (typeof data.businessAddress === "string") window.state.businessAddress = data.businessAddress;
       if (Array.isArray(data.gallery)) window.state.gallery = data.gallery;
+      if (Array.isArray(data.team)) window.state.publicTeam = data.team.filter(Boolean);
       window.__cloudApplying = false;
       window.applyPhoneUI?.();
       window.renderServicesGrid?.();
@@ -2241,6 +2245,8 @@
       const loginBtn = document.getElementById("adminLoginNavBtn");
       const logoutBtn = document.getElementById("adminLogoutNavBtn");
       const phoneSetBtn = document.getElementById("phoneSetNavBtn");
+      const photoAdminControls = document.getElementById("profilePhotoAdminControls");
+      if (photoAdminControls) photoAdminControls.style.display = adminUser ? "flex" : "none";
       document.querySelectorAll(".admin-btn").forEach(btn => btn.style.display = adminUser ? "inline-flex" : "none");
       if (loginBtn) loginBtn.style.display = adminUser ? "none" : "inline-flex";
       if (logoutBtn) logoutBtn.style.display = adminUser ? "inline-flex" : "none";
@@ -2330,12 +2336,23 @@
           payee: window.state.payee || "योगेश इलेक्ट्रिक",
           ownerName: window.state.ownerName || "योगेश कुमार सैनी",
           businessAddress: window.state.businessAddress || "बास नरबद, नारायणपुर",
-          gallery: window.state.gallery || []
+          gallery: window.state.gallery || [],
+          team: window.state.publicTeam || []
         });
         const helperSnap = await get(helpersRef);
         if (!helperSnap.exists()) {
           const localHelpers = Array.isArray(window.state.helpers) ? window.state.helpers : [];
           await set(helpersRef, localHelpers);
+        }
+        // Publish only non-sensitive team fields so the public team remains visible after logout.
+        const savedHelpers = helperSnap.exists() ? (Array.isArray(helperSnap.val()) ? helperSnap.val() : Object.values(helperSnap.val() || {})) : (window.state.helpers || []);
+        const publicTeamRef = ref(db, "public/site/team");
+        const publicTeamSnap = await get(publicTeamRef);
+        if (!publicTeamSnap.exists()) {
+          const publicTeam = savedHelpers.filter(Boolean).map(({id,name,role,status}) => ({id,name,role,status}));
+          await set(publicTeamRef, publicTeam);
+          window.state.publicTeam = publicTeam;
+          window.renderPublicTeam?.();
         }
       },
       savePublic: async () => {
@@ -2349,7 +2366,8 @@
             payee: window.state.payee || "योगेश इलेक्ट्रिक",
             ownerName: window.state.ownerName || "योगेश कुमार सैनी",
             businessAddress: window.state.businessAddress || "बास नरबद, नारायणपुर",
-            gallery: window.state.gallery || []
+            gallery: window.state.gallery || [],
+            team: window.state.publicTeam || []
           });
           return true;
         } catch (e) { console.error("Firebase public save failed:", e); window.showToast?.("Cloud सेव नहीं हुआ: " + (e?.message || "Firebase error")); return false; }
@@ -2374,7 +2392,14 @@
           window.showToast?.("हेल्पर सेव करने के लिए एडमिन लॉगिन करें");
           return false;
         }
-        try { await set(helpersRef, window.state.helpers); return true; }
+        try {
+          await set(helpersRef, window.state.helpers);
+          const publicTeam = (window.state.helpers || []).map(({id,name,role,status}) => ({id,name,role,status}));
+          await set(ref(db, "public/site/team"), publicTeam);
+          window.state.publicTeam = publicTeam;
+          window.renderPublicTeam?.();
+          return true;
+        }
         catch (e) { console.error("Firebase helper save failed:", e); window.showToast?.("हेल्पर Cloud में सेव नहीं हुए: " + (e?.message || "Firebase error")); return false; }
       },
       saveBookings: async list => {
