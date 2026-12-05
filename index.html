@@ -944,6 +944,12 @@
                 <label for="workDetails">काम का विवरण</label>
                 <textarea id="workDetails" rows="3" placeholder="काम की समस्या या जानकारी लिखें..."></textarea>
               </div>
+              <div class="form-group full">
+                <label for="bookingWorkPhotos">काम की फोटो (वैकल्पिक, अधिकतम 3 फोटो)</label>
+                <input type="file" id="bookingWorkPhotos" accept="image/jpeg,image/png,image/webp" multiple onchange="previewBookingPhotos(event)" />
+                <small style="color:var(--muted);">समस्या/काम की साफ फोटो चुनें। फोटो अपने आप छोटी करके सुरक्षित सेव होगी।</small>
+                <div id="bookingPhotoPreview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"></div>
+              </div>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <button type="submit" class="btn btn-primary">बुकिंग रसीद बनाएं व सेव करें</button>
@@ -1017,6 +1023,13 @@
       <p style="margin-top:6px; font-size:0.82rem; color:#94a3b8;">© 2026 योगेश सर्विसेज • मुख्य एडमिन व सर्वर कंट्रोल: योगेश कुमार सैनी</p>
     </div>
   </footer>
+ 
+  <div id="bookingPhotoModal" class="modal-backdrop" onclick="if(event.target===this) closeBookingPhotoViewer()" style="z-index:1200;">
+    <div class="modal-card" style="max-width:760px;">
+      <div class="modal-head"><h2>📷 बुकिंग की काम वाली फोटो</h2><button class="close-x" onclick="closeBookingPhotoViewer()">✕</button></div>
+      <div id="bookingPhotoViewerBody" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;"></div>
+    </div>
+  </div>
  
   <!-- Main Admin / Price / Code Modal -->
   <div id="mainModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
@@ -1093,6 +1106,7 @@
                 <th>समय व विवरण</th>
                 <th>हेल्पर असाइन</th>
                 <th>स्थिति</th>
+                <th>फोटो / एडिट</th>
                 <th>हटाएं</th>
               </tr>
             </thead>
@@ -1118,6 +1132,7 @@
               <option value="सक्रिय (उपलब्ध)">सक्रिय (उपलब्ध)</option>
               <option value="ऑफलाइन">ऑफलाइन</option>
             </select>
+            <input type="file" id="helperPhotoInput" accept="image/jpeg,image/png,image/webp" />
           </div>
           <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="addHelper()">मेंबर जोड़ें</button>
         </div>
@@ -1276,6 +1291,7 @@
       photo: localStorage.getItem(STORAGE_KEYS.photo) || "",
       rates: loadJSON(STORAGE_KEYS.rates, DEFAULT_RATES),
       helpers: [],
+      publicTeam: null,
       bookings: loadJSON(STORAGE_KEYS.bookings, []),
       upi: localStorage.getItem(STORAGE_KEYS.upi) || "8058933778@ibl",
       payee: localStorage.getItem(STORAGE_KEYS.payee) || "योगेश इलेक्ट्रिक",
@@ -1488,6 +1504,54 @@
       ].join("\n");
     }
  
+    async function compressImageFile(file, maxSide = 1280, maxBytes = 220 * 1024) {
+      if (!file || !file.type || !file.type.startsWith("image/")) throw new Error("कृपया JPG, PNG या WEBP फोटो चुनें।");
+      let bitmap;
+      try { bitmap = await createImageBitmap(file); } catch { throw new Error("फोटो खुल नहीं रही। दूसरी फोटो चुनें।"); }
+      try {
+        let w = bitmap.width, h = bitmap.height;
+        const scale = Math.min(1, maxSide / Math.max(w, h));
+        w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
+        const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d", {alpha:false}); ctx.fillStyle = "#fff"; ctx.fillRect(0,0,w,h); ctx.drawImage(bitmap,0,0,w,h);
+        let quality = 0.76, blob = await new Promise(resolve => canvas.toBlob(resolve,"image/jpeg",quality));
+        while (blob && blob.size > maxBytes && quality > 0.38) { quality -= 0.08; blob = await new Promise(resolve => canvas.toBlob(resolve,"image/jpeg",quality)); }
+        if (!blob || blob.size > maxBytes) throw new Error("फोटो का आकार कम नहीं हुआ। छोटी फोटो चुनें।");
+        const dataUrl = await new Promise((resolve,reject) => { const r=new FileReader(); r.onload=()=>resolve(String(r.result||"")); r.onerror=()=>reject(new Error("फोटो पढ़ी नहीं जा सकी")); r.readAsDataURL(blob); });
+        return {url:dataUrl, name:file.name || "काम की फोटो"};
+      } finally { bitmap.close?.(); }
+    }
+ 
+    function previewBookingPhotos(event) {
+      const files = Array.from(event.target.files || []).slice(0,3);
+      if ((event.target.files || []).length > 3) { showToast("अधिकतम 3 फोटो चुनें"); event.target.value=""; }
+      const box = document.getElementById("bookingPhotoPreview"); box.innerHTML = "";
+      files.forEach(file => { const img=document.createElement("img"); img.alt="चुनी गई फोटो"; img.style.cssText="width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid #dbe3ed"; const r=new FileReader(); r.onload=()=>img.src=r.result; r.readAsDataURL(file); box.appendChild(img); });
+    }
+ 
+    function openBookingPhotoViewer(index) {
+      if (!window.firebaseSync?.isAdmin?.()) { showToast("फोटो देखने के लिए एडमिन लॉगिन करें"); return; }
+      const booking = state.bookings[index]; const photos = booking?.workPhotos || [];
+      const body = document.getElementById("bookingPhotoViewerBody"); body.innerHTML = "";
+      if (!photos.length) body.textContent = "इस बुकिंग के साथ कोई फोटो नहीं है।";
+      photos.forEach((photo, photoIndex) => {
+        const wrap=document.createElement("div"); wrap.style.cssText="width:min(100%,300px);text-align:center";
+        const img=document.createElement("img"); img.src=photo.url; img.alt=photo.name||"काम की फोटो"; img.style.cssText="width:100%;max-height:360px;object-fit:contain;border-radius:12px;background:#f1f5f9";
+        const del=document.createElement("button"); del.className="btn btn-danger btn-sm"; del.style.marginTop="8px"; del.textContent="यह फोटो हटाएं"; del.onclick=()=>removeBookingPhoto(index,photoIndex);
+        wrap.append(img,del); body.appendChild(wrap);
+      });
+      document.getElementById("bookingPhotoModal").classList.add("open");
+    }
+    function closeBookingPhotoViewer(){ document.getElementById("bookingPhotoModal").classList.remove("open"); }
+    async function removeBookingPhoto(index, photoIndex) {
+      if (!window.firebaseSync?.isAdmin?.()) { showToast("केवल एडमिन फोटो हटा सकता है"); return; }
+      const booking=state.bookings[index]; if(!booking || !Array.isArray(booking.workPhotos)) return;
+      booking.workPhotos.splice(photoIndex,1);
+      const ok=await window.firebaseSync.saveBookings(state.bookings);
+      renderAdminBookings(); openBookingPhotoViewer(index);
+      showToast(ok ? "बुकिंग फोटो हटा दी गई" : "फोटो हटाने का बदलाव Cloud में सेव नहीं हुआ");
+    }
+ 
     async function submitBooking(e) {
       e.preventDefault();
       const data = {
@@ -1498,12 +1562,17 @@
         address: document.getElementById("custAddress").value.trim(),
         time: document.getElementById("preferredTime").value,
         details: document.getElementById("workDetails").value.trim(),
+        workPhotos: [],
         assignedHelper: "",
         status: "नई बुकिंग",
         trackingPin: String(Math.floor(100000 + Math.random() * 900000)),
         createdAt: new Date().toLocaleString("hi-IN")
       };
  
+      const photoFiles = Array.from(document.getElementById("bookingWorkPhotos")?.files || []).slice(0,3);
+      try {
+        for (const file of photoFiles) data.workPhotos.push(await compressImageFile(file));
+      } catch (photoError) { showToast(photoError.message || "फोटो तैयार नहीं हुई"); return; }
       state.bookings.unshift(data);
       localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(state.bookings));
       const cloudSaved = window.firebaseSync ? await window.firebaseSync.createBooking(data) : false;
@@ -1513,6 +1582,8 @@
       document.getElementById("receiptText").textContent = text;
       document.getElementById("receiptWaBtn").href = `https://wa.me/91${cleanPhone(state.phone)}?text=${encodeURIComponent(text)}`;
       document.getElementById("receiptBox").classList.add("show");
+      document.getElementById("bookingForm").reset();
+      document.getElementById("bookingPhotoPreview").innerHTML = "";
       showToast(cloudSaved ? "बुकिंग Cloud में सेव हो गई" : "बुकिंग इस डिवाइस पर सेव हुई; Cloud सेविंग नहीं हुई");
     }
  
@@ -1727,10 +1798,12 @@
       const grid = document.getElementById("publicTeamGrid");
       // टीम सेक्शन में कोई डिफॉल्ट/एडमिन नाम नहीं दिखेगा।
       const adminCard = "";
-      const helperCards = state.helpers.map(h => {
+      const teamMembers = Array.isArray(state.publicTeam) ? state.publicTeam : state.helpers;
+      const helperCards = teamMembers.map(h => {
         const badgeCls = h.status.includes("सक्रिय") ? "st-active" : "st-offline";
         return `
           <div class="member-card">
+            ${h.photo ? `<img src="${h.photo}" alt="${escapeAttr(h.name)}" style="width:76px;height:76px;object-fit:cover;border-radius:50%;margin:0 auto 10px;display:block;">` : ""}
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <strong>${escapeHTML(h.name)}</strong>
               <span class="status-badge ${badgeCls}">${escapeHTML(h.status)}</span>
@@ -1751,12 +1824,14 @@
           <td>${escapeHTML(h.phone)}</td>
           <td>${escapeHTML(h.role)}</td>
           <td>${escapeHTML(h.status)}</td>
+          <td><button type="button" class="btn btn-outline btn-sm" onclick="editHelper(${i})">✏️ एडिट</button> <label class="btn btn-outline btn-sm" style="display:inline-block;cursor:pointer">📷 फोटो<input type="file" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="updateHelperPhoto(${i},event)"></label></td>
           <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteHelper(${i})">हटाएं</button></td>
         </tr>
       `).join("") || `<tr><td colspan="5" style="text-align:center;">कोई हेल्पर नहीं जुड़ा है</td></tr>`;
     }
  
-    function addHelper() {
+    async function addHelper() {
+      if (!window.firebaseSync?.isAdmin?.()) { showToast("मेंबर जोड़ने के लिए एडमिन लॉगिन जरूरी है"); return; }
       const name = document.getElementById("helperName").value.trim();
       const phone = document.getElementById("helperPhone").value.trim();
       const role = document.getElementById("helperRole").value;
@@ -1765,18 +1840,45 @@
         showToast("कृपया हेल्पर का नाम और मोबाइल नंबर भरें");
         return;
       }
-      state.helpers.push({ id: "h_" + Date.now(), name, phone, role, status });
+      let memberPhoto = "";
+      const memberPhotoFile = document.getElementById("helperPhotoInput")?.files?.[0];
+      if (memberPhotoFile) {
+        try { memberPhoto = (await compressImageFile(memberPhotoFile, 800, 160 * 1024)).url; }
+        catch (err) { showToast(err.message || "मेंबर फोटो तैयार नहीं हुई"); return; }
+      }
+      state.helpers.push({ id: "h_" + Date.now(), name, phone, role, status, photo: memberPhoto });
       localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers));
-      window.firebaseSync?.saveHelpers();
+      const saved = await window.firebaseSync.saveHelpers();
       document.getElementById("helperName").value = "";
       document.getElementById("helperPhone").value = "";
+      const photoInput=document.getElementById("helperPhotoInput"); if(photoInput) photoInput.value="";
       renderPublicTeam();
       renderHelpersTable();
       renderAdminBookings();
-      showToast("नया हेल्पर/मेंबर जुड़ गया");
+      showToast(saved ? "नया हेल्पर/मेंबर Cloud में जुड़ गया" : "मेंबर जोड़ा गया, लेकिन Cloud सेविंग जाँचें");
+    }
+ 
+    async function editHelper(idx) {
+      if (!window.firebaseSync?.isAdmin?.()) { showToast("मेंबर एडिट करने के लिए एडमिन लॉगिन जरूरी है"); return; }
+      const h=state.helpers[idx]; if(!h) return;
+      const name=prompt("मेंबर का नाम",h.name||""); if(name===null) return;
+      const phone=prompt("मोबाइल नंबर",h.phone||""); if(phone===null) return;
+      const role=prompt("भूमिका",h.role||""); if(role===null) return;
+      const status=prompt("स्थिति (सक्रिय (उपलब्ध) / ऑफलाइन)",h.status||""); if(status===null) return;
+      Object.assign(h,{name:name.trim(),phone:phone.trim(),role:role.trim(),status:status.trim()});
+      localStorage.setItem(STORAGE_KEYS.helpers,JSON.stringify(state.helpers));
+      const ok=await window.firebaseSync.saveHelpers(); renderPublicTeam(); renderHelpersTable();
+      showToast(ok?"मेंबर की जानकारी अपडेट हो गई":"अपडेट Cloud में सेव नहीं हुआ");
+    }
+    async function updateHelperPhoto(idx,event) {
+      if (!window.firebaseSync?.isAdmin?.()) { showToast("फोटो बदलने के लिए एडमिन लॉगिन जरूरी है"); return; }
+      const file=event.target.files?.[0]; if(!file) return;
+      try { const photo=await compressImageFile(file,800,160*1024); state.helpers[idx].photo=photo.url; localStorage.setItem(STORAGE_KEYS.helpers,JSON.stringify(state.helpers)); const ok=await window.firebaseSync.saveHelpers(); renderPublicTeam(); renderHelpersTable(); showToast(ok?"मेंबर फोटो अपडेट हो गई":"फोटो Cloud में सेव नहीं हुई"); }
+      catch(err){showToast(err.message||"फोटो अपलोड नहीं हुई");} finally {event.target.value="";}
     }
  
     function deleteHelper(idx) {
+      if (!window.firebaseSync?.isAdmin?.()) { showToast("मेंबर हटाने के लिए एडमिन लॉगिन जरूरी है"); return; }
       state.helpers.splice(idx, 1);
       localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers));
       window.firebaseSync?.saveHelpers();
@@ -1836,7 +1938,7 @@
           <tr>
             <td><strong>${escapeHTML(b.name)}</strong><br><small>${escapeHTML(b.phone)}</small><br><small style="color:var(--muted);">${escapeHTML(b.createdAt || "")}</small></td>
             <td><strong>${escapeHTML(b.category)}</strong><br><small>${escapeHTML(b.address)}</small></td>
-            <td><small><strong>समय:</strong> ${escapeHTML(b.time)}</small><br><small>${escapeHTML(b.details || "-")}</small></td>
+            <td><small><strong>समय:</strong> ${escapeHTML(b.time)}</small><br><small>${escapeHTML(b.details || "-")}</small><br><button type="button" class="btn btn-outline btn-sm" style="margin-top:6px" onclick="openBookingPhotoViewer(${i})">📷 फोटो (${(b.workPhotos || []).length}) देखें / मैनेज करें</button></td>
             <td>
               <select ${done ? "disabled" : ""} onchange="assignHelper(${i}, this.value)">
                 ${helperOpts.replace(`value="${escapeAttr(b.assignedHelper || "")}"`, `value="${escapeAttr(b.assignedHelper || "")}" selected`)}
@@ -2104,6 +2206,7 @@
     }
  
     function switchPanelTab(tabName) {
+      if (!window.firebaseSync?.isAdmin?.()) { showToast("यह पैनल केवल एडमिन के लिए है"); closeModal(); document.getElementById("adminLoginModal").classList.add("open"); return; }
       document.querySelectorAll(".panel-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
       document.querySelectorAll(".panel-section").forEach(s => s.classList.remove("active"));
       const sec = document.getElementById("panel-" + tabName);
@@ -2131,6 +2234,7 @@
     window.renderPublicTeam = renderPublicTeam;
     window.renderHelpersTable = renderHelpersTable;
     window.renderAdminBookings = renderAdminBookings;
+    window.renderHelpersTable = renderHelpersTable;
     window.refreshAdminBookings = refreshAdminBookings;
     window.toggleAdminPassword = toggleAdminPassword;
     window.showToast = showToast;
@@ -2229,6 +2333,7 @@
       if (typeof data.ownerName === "string") window.state.ownerName = data.ownerName;
       if (typeof data.businessAddress === "string") window.state.businessAddress = data.businessAddress;
       if (Array.isArray(data.gallery)) window.state.gallery = data.gallery;
+      if (Array.isArray(data.team)) window.state.publicTeam = data.team;
       window.__cloudApplying = false;
       window.applyPhoneUI?.();
       window.renderServicesGrid?.();
@@ -2281,6 +2386,7 @@
           window.__cloudApplying = true;
           localStorage.setItem("yogesh_srv_helpers_v1", JSON.stringify(window.state.helpers));
           window.__cloudApplying = false;
+          window.state.publicTeam = window.state.helpers.map(({id,name,role,status,photo}) => ({id,name,role,status,photo:photo||""}));
           window.renderPublicTeam?.();
           window.renderHelpersTable?.();
           window.renderAdminBookings?.();
@@ -2343,7 +2449,8 @@
           payee: window.state.payee || "योगेश इलेक्ट्रिक",
           ownerName: window.state.ownerName || "योगेश कुमार सैनी",
           businessAddress: window.state.businessAddress || "बास नरबद, नारायणपुर",
-          gallery: window.state.gallery || []
+          gallery: window.state.gallery || [],
+          team: (window.state.helpers || []).map(({id,name,role,status,photo}) => ({id,name,role,status,photo:photo||""}))
         });
         const helperSnap = await get(helpersRef);
         if (!helperSnap.exists()) {
@@ -2362,7 +2469,8 @@
             payee: window.state.payee || "योगेश इलेक्ट्रिक",
             ownerName: window.state.ownerName || "योगेश कुमार सैनी",
             businessAddress: window.state.businessAddress || "बास नरबद, नारायणपुर",
-            gallery: window.state.gallery || []
+            gallery: window.state.gallery || [],
+            team: (window.state.helpers || []).map(({id,name,role,status,photo}) => ({id,name,role,status,photo:photo||""}))
           });
           return true;
         } catch (e) { console.error("Firebase public save failed:", e); window.showToast?.("Cloud सेव नहीं हुआ: " + (e?.message || "Firebase error")); return false; }
@@ -2391,7 +2499,13 @@
           window.showToast?.("हेल्पर सेव करने के लिए एडमिन लॉगिन करें");
           return false;
         }
-        try { await set(helpersRef, window.state.helpers); return true; }
+        try {
+          await set(helpersRef, window.state.helpers);
+          await set(ref(db, "public/site/team"), window.state.helpers.map(({id,name,role,status,photo}) => ({id,name,role,status,photo:photo||""})));
+          window.state.publicTeam = window.state.helpers.map(({id,name,role,status,photo}) => ({id,name,role,status,photo:photo||""}));
+          window.renderPublicTeam?.();
+          return true;
+        }
         catch (e) { console.error("Firebase helper save failed:", e); window.showToast?.("हेल्पर Cloud में सेव नहीं हुए: " + (e?.message || "Firebase error")); return false; }
       },
       saveBookings: async list => {
