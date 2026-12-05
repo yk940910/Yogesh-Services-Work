@@ -27,24 +27,24 @@
       --red-bg: #fee2e2;
       --shadow: 0 10px 25px -5px rgba(12, 35, 64, 0.12), 0 4px 10px -6px rgba(12, 35, 64, 0.08);
     }
-
+ 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-
+ 
     html {
       scroll-behavior: smooth;
     }
-
+ 
     body {
       font-family: 'Noto Sans Devanagari', sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
-
+ 
     /* Navbar */
     header {
       position: sticky;
@@ -55,7 +55,7 @@
       color: #fff;
       border-bottom: 3px solid var(--saffron);
     }
-
+ 
     .nav-wrap {
       max-width: 1200px;
       margin: 0 auto;
@@ -66,7 +66,7 @@
       justify-content: space-between;
       gap: 10px;
     }
-
+ 
     .brand {
       display: flex;
       align-items: center;
@@ -75,7 +75,7 @@
       font-size: 1.05rem;
       letter-spacing: 0.2px;
     }
-
+ 
     .brand-badge {
       background: linear-gradient(135deg, var(--saffron), var(--gold));
       color: #0c2340;
@@ -84,14 +84,14 @@
       font-size: 0.85rem;
       font-weight: 800;
     }
-
+ 
     nav {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
-
+ 
     nav a, .nav-btn {
       color: #f8fafc;
       text-decoration: none;
@@ -104,26 +104,26 @@
       cursor: pointer;
       transition: 0.2s ease;
     }
-
+ 
     nav a:hover, .nav-btn:hover {
       background: var(--saffron);
       border-color: var(--saffron);
       color: #fff;
     }
-
+ 
     .nav-btn.admin-btn {
       display: none;
       background: #1d4ed8;
       border-color: #60a5fa;
     }
-
+ 
     .nav-btn.call-pill {
       background: var(--saffron);
       border-color: #fdba74;
       color: #fff;
       font-weight: 700;
     }
-
+ 
     /* Hero */
     .hero {
       background: linear-gradient(135deg, #091a30 0%, #153966 58%, #1e4d8c 100%);
@@ -131,20 +131,20 @@
       padding: 36px 16px 46px;
       border-bottom: 4px solid var(--gold);
     }
-
+ 
     .container {
       max-width: 1200px;
       margin: 0 auto;
       padding: 0 16px;
     }
-
+ 
     .hero-grid {
       display: grid;
       grid-template-columns: 1.35fr 0.85fr;
       gap: 24px;
       align-items: center;
     }
-
+ 
     .hero-tag {
       display: inline-block;
       background: rgba(234, 88, 12, 0.25);
@@ -156,27 +156,27 @@
       font-weight: 700;
       margin-bottom: 12px;
     }
-
+ 
     .hero h1 {
       font-size: clamp(1.65rem, 3.6vw, 2.55rem);
       font-weight: 800;
       line-height: 1.25;
       margin-bottom: 12px;
     }
-
+ 
     .hero p.lead {
       font-size: 1rem;
       color: #e2e8f0;
       margin-bottom: 18px;
     }
-
+ 
     .hero-highlights {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 20px;
     }
-
+ 
     .hl-chip {
       background: rgba(255,255,255,0.1);
       border: 1px solid rgba(255,255,255,0.22);
@@ -185,13 +185,13 @@
       font-size: 0.86rem;
       font-weight: 600;
     }
-
+ 
     .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
     }
-
+ 
     .btn {
       display: inline-flex;
       align-items: center;
@@ -207,60 +207,60 @@
       text-decoration: none;
       transition: transform 0.15s ease, background 0.2s ease;
     }
-
+ 
     .btn:active {
       transform: scale(0.98);
     }
-
+ 
     .btn-primary {
       background: var(--saffron);
       color: #fff;
     }
-
+ 
     .btn-primary:hover {
       background: var(--saffron-dark);
     }
-
+ 
     .btn-whatsapp {
       background: #16a34a;
       color: #fff;
     }
-
+ 
     .btn-whatsapp:hover {
       background: #15803d;
     }
-
+ 
     .btn-navy {
       background: var(--navy);
       color: #fff;
     }
-
+ 
     .btn-navy:hover {
       background: var(--navy-2);
     }
-
+ 
     .btn-outline {
       background: #fff;
       color: var(--navy);
       border: 1.5px solid var(--border);
     }
-
+ 
     .btn-outline:hover {
       border-color: var(--navy);
       background: #f8fafc;
     }
-
+ 
     .btn-sm {
       padding: 6px 12px;
       font-size: 0.83rem;
       border-radius: 8px;
     }
-
+ 
     .btn-danger {
       background: #dc2626;
       color: #fff;
     }
-
+ 
     /* Profile Card */
     .profile-card {
       background: #ffffff;
@@ -271,7 +271,7 @@
       box-shadow: var(--shadow);
       border-top: 5px solid var(--gold);
     }
-
+ 
     .avatar-ring {
       width: 156px;
       height: 156px;
@@ -282,7 +282,7 @@
       box-shadow: 0 8px 20px rgba(12, 35, 64, 0.22);
       position: relative;
     }
-
+ 
     .avatar-ring img {
       width: 100%;
       height: 100%;
@@ -292,7 +292,7 @@
       background: #e2e8f0;
       display: block;
     }
-
+ 
     .verified-pill {
       display: inline-block;
       background: #dbeafe;
@@ -303,20 +303,20 @@
       border-radius: 999px;
       margin-bottom: 6px;
     }
-
+ 
     .profile-name {
       font-size: 1.35rem;
       font-weight: 800;
       color: var(--navy);
     }
-
+ 
     .profile-role {
       font-size: 0.88rem;
       color: var(--muted);
       font-weight: 600;
       margin-bottom: 10px;
     }
-
+ 
     .skill-badges {
       display: flex;
       flex-wrap: wrap;
@@ -324,7 +324,7 @@
       gap: 6px;
       margin-bottom: 14px;
     }
-
+ 
     .skill-badges span {
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
@@ -334,12 +334,12 @@
       padding: 4px 9px;
       border-radius: 8px;
     }
-
+ 
     /* Sections */
     section {
       padding: 40px 0;
     }
-
+ 
     .sec-head {
       display: flex;
       flex-wrap: wrap;
@@ -348,7 +348,7 @@
       gap: 12px;
       margin-bottom: 22px;
     }
-
+ 
     .sec-title {
       font-size: 1.5rem;
       font-weight: 800;
@@ -356,7 +356,7 @@
       position: relative;
       padding-bottom: 6px;
     }
-
+ 
     .sec-title::after {
       content: "";
       position: absolute;
@@ -367,12 +367,12 @@
       background: var(--saffron);
       border-radius: 2px;
     }
-
+ 
     .sec-sub {
       color: var(--muted);
       font-size: 0.92rem;
     }
-
+ 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -380,7 +380,7 @@
       padding: 20px;
       box-shadow: var(--shadow);
     }
-
+ 
     /* Services Tabs & Cards */
     .filter-tabs {
       display: flex;
@@ -388,7 +388,7 @@
       gap: 8px;
       margin-bottom: 18px;
     }
-
+ 
     .tab-btn {
       padding: 8px 15px;
       border-radius: 999px;
@@ -400,19 +400,19 @@
       font-size: 0.88rem;
       cursor: pointer;
     }
-
+ 
     .tab-btn.active {
       background: var(--navy);
       color: #fff;
       border-color: var(--navy);
     }
-
+ 
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 18px;
     }
-
+ 
     .service-box {
       background: #fff;
       border: 1px solid var(--border);
@@ -424,21 +424,21 @@
       justify-content: space-between;
       gap: 14px;
     }
-
+ 
     .service-box h3 {
       font-size: 1.18rem;
       color: var(--navy);
       font-weight: 800;
       margin-bottom: 6px;
     }
-
+ 
     .rate-list-mini {
       list-style: none;
       margin: 8px 0 12px;
       border-top: 1px dashed var(--border);
       padding-top: 8px;
     }
-
+ 
     .rate-list-mini li {
       display: flex;
       justify-content: space-between;
@@ -447,7 +447,7 @@
       border-bottom: 1px solid #f1f5f9;
       font-size: 0.9rem;
     }
-
+ 
     .price-pill {
       background: #fff7ed;
       color: var(--saffron-dark);
@@ -458,29 +458,29 @@
       font-size: 0.84rem;
       white-space: nowrap;
     }
-
+ 
     .two-col {
       display: grid;
       grid-template-columns: 1fr;
       gap: 22px;
       align-items: start;
     }
-
+ 
     /* Form Elements */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
-
+ 
     .form-group {
       margin-bottom: 12px;
     }
-
+ 
     .form-group.full {
       grid-column: 1 / -1;
     }
-
+ 
     .form-group label {
       display: block;
       font-size: 0.86rem;
@@ -488,7 +488,7 @@
       color: var(--navy);
       margin-bottom: 4px;
     }
-
+ 
     input[type="text"],
     input[type="tel"],
     input[type="number"],
@@ -503,19 +503,19 @@
       background: #fff;
       color: var(--text);
     }
-
+ 
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--saffron);
     }
-
+ 
     .quick-villages {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 6px;
     }
-
+ 
     .village-chip {
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
@@ -526,13 +526,13 @@
       border-radius: 999px;
       cursor: pointer;
     }
-
+ 
     .village-chip:hover {
       background: var(--saffron);
       color: #fff;
       border-color: var(--saffron);
     }
-
+ 
     /* Receipt Box */
     .receipt-box {
       margin-top: 16px;
@@ -542,11 +542,11 @@
       padding: 14px;
       display: none;
     }
-
+ 
     .receipt-box.show {
       display: block;
     }
-
+ 
     .receipt-pre {
       white-space: pre-wrap;
       font-family: inherit;
@@ -554,14 +554,14 @@
       color: #14532d;
       margin-bottom: 10px;
     }
-
+ 
     /* Team / Helpers Grid */
     .team-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
     }
-
+ 
     .member-card {
       background: #fff;
       border: 1px solid var(--border);
@@ -571,7 +571,7 @@
       flex-direction: column;
       gap: 6px;
     }
-
+ 
     .status-badge {
       display: inline-block;
       padding: 2px 9px;
@@ -579,13 +579,13 @@
       font-size: 0.76rem;
       font-weight: 700;
     }
-
+ 
     .st-active { background: var(--green-bg); color: var(--green); }
     .st-offline { background: #e2e8f0; color: #334155; }
     .st-assigned { background: var(--amber-bg); color: var(--amber); }
     .st-done { background: var(--green-bg); color: var(--green); }
     .st-new { background: #dbeafe; color: #1d4ed8; }
-
+ 
     /* Modal / Panels */
     .modal-backdrop {
       position: fixed;
@@ -597,11 +597,11 @@
       justify-content: center;
       padding: 14px;
     }
-
+ 
     .modal-backdrop.open {
       display: flex;
     }
-
+ 
     .modal-card {
       background: #fff;
       border-radius: 16px;
@@ -612,7 +612,7 @@
       padding: 22px;
       box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);
     }
-
+ 
     .modal-head {
       display: flex;
       align-items: center;
@@ -621,13 +621,13 @@
       padding-bottom: 12px;
       margin-bottom: 16px;
     }
-
+ 
     .modal-head h2 {
       font-size: 1.25rem;
       color: var(--navy);
       font-weight: 800;
     }
-
+ 
     .close-x {
       background: #f1f5f9;
       border: none;
@@ -638,14 +638,14 @@
       font-weight: 700;
       cursor: pointer;
     }
-
+ 
     .panel-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 16px;
     }
-
+ 
     .panel-tab {
       padding: 8px 14px;
       border-radius: 9px;
@@ -656,41 +656,41 @@
       font-size: 0.86rem;
       cursor: pointer;
     }
-
+ 
     .panel-tab.active {
       background: var(--navy);
       color: #fff;
       border-color: var(--navy);
     }
-
+ 
     .panel-section {
       display: none;
     }
-
+ 
     .panel-section.active {
       display: block;
     }
-
+ 
     table {
       width: 100%;
       border-collapse: collapse;
       margin-top: 10px;
       font-size: 0.86rem;
     }
-
+ 
     th, td {
       border: 1px solid var(--border);
       padding: 8px;
       text-align: left;
       vertical-align: middle;
     }
-
+ 
     th {
       background: #f1f5f9;
       color: var(--navy);
       font-weight: 700;
     }
-
+ 
     code.source-box {
       display: block;
       background: #0f172a;
@@ -703,7 +703,7 @@
       overflow: auto;
       white-space: pre;
     }
-
+ 
     footer {
       background: var(--navy);
       color: #cbd5e1;
@@ -713,7 +713,7 @@
       text-align: center;
       font-size: 0.88rem;
     }
-
+ 
     .toast {
       position: fixed;
       bottom: 20px;
@@ -732,12 +732,12 @@
       transition: 0.25s ease;
       pointer-events: none;
     }
-
+ 
     .toast.show {
       opacity: 1;
       transform: translateY(0);
     }
-
+ 
     @media (max-width: 860px) {
       .hero-grid, .two-col {
         grid-template-columns: 1fr;
@@ -746,19 +746,8 @@
         grid-template-columns: 1fr;
       }
     }
-
-
-
-    @media (max-width: 640px){
-      .modal-backdrop{align-items:flex-start;padding:8px;}
-      .modal-card{max-height:calc(100dvh - 16px);padding:14px!important;width:100%;}
-      .panel-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:10px 0;scrollbar-width:thin;}
-      .panel-tab{flex:0 0 auto;white-space:nowrap;}
-      #panel-helpers{padding-bottom:18px;}
-      #panel-helpers .card{padding:14px;}
-      #panel-helpers table{min-width:620px;}
-    }
-
+ 
+ 
     /* VERSION 3.0 — fresh emerald / indigo visual system */
     :root{--navy:#10233f;--navy-2:#174c68;--saffron:#0f9f83;--saffron-dark:#087f6b;--gold:#f5b942;--bg:#f3f7fb;--card:#ffffff;--text:#17263b;--muted:#64748b;--border:#dbe5ef;--green:#087f5b;--shadow:0 18px 45px rgba(16,35,63,.10)}
     body{background:radial-gradient(ellipse at 10% 0%,rgba(15,159,131,.08),transparent 34%),linear-gradient(180deg,#f7fafc 0%,#edf3f8 100%);color:#17263b}
@@ -785,9 +774,9 @@
     input,select,textarea{border:1px solid #d6e1ec!important;border-radius:12px!important;background:#fbfdff!important;min-height:44px;transition:border-color .18s,box-shadow .18s}
     input:focus,select:focus,textarea:focus{outline:none;border-color:#0f9f83!important;box-shadow:0 0 0 3px rgba(15,159,131,.13)!important}
     .modal-backdrop{backdrop-filter:blur(8px);background:rgba(7,19,35,.68)}
-    .modal-card{border-radius:22px!important;overflow-x:hidden!important;overflow-y:auto!important;max-height:calc(100vh - 28px);overscroll-behavior:contain}
+    .modal-card{border-radius:22px!important;overflow:hidden}
     .modal-head{background:linear-gradient(120deg,#10233f,#087f75);color:white;padding:17px 20px}
-    .panel-tabs{gap:8px;padding:12px 0;position:sticky;top:0;z-index:5;background:#fff;flex-shrink:0}
+    .panel-tabs{gap:8px;padding:12px 0}
     .panel-tab{border-radius:999px!important;padding:9px 14px!important}
     .panel-tab.active{background:#0f9f83!important;color:#fff!important;border-color:#0f9f83!important}
     table{border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px;width:100%}
@@ -804,11 +793,11 @@
     .password-wrap input{flex:1;min-width:0}
     .password-toggle{border:1px solid #d6e1ec;background:#edf5f7;color:#174c55;border-radius:12px;padding:0 13px;font-weight:800;cursor:pointer}
     @media(max-width:760px){.hero{padding:42px 12px 48px}.nav-wrap{align-items:flex-start}.brand{max-width:100%}nav{width:100%;gap:6px}nav a,.nav-btn{font-size:.78rem;padding:7px 10px}.card{padding:15px}.admin-booking-toolbar{align-items:flex-start}}
-
+ 
   </style>
 </head>
 <body>
-
+ 
   <!-- Header -->
   <header>
     <div class="nav-wrap">
@@ -818,6 +807,7 @@
       </div>
       <nav>
         <a href="#services">सेवाएं व रेट</a>
+        <a href="module-catalog/" aria-label="नए फीचर और मॉड्यूल खोलें">🧩 नए फीचर</a>
         <a href="#booking">ऑनलाइन बुकिंग</a>
         <a href="#team">टीम व हेल्पर</a>
         <button class="nav-btn admin-btn" onclick="openPanel('price')">रेट लिस्ट एडिट करें</button>
@@ -830,12 +820,12 @@
       </nav>
     </div>
   </header>
-
+ 
   <!-- Hero Section -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="hero-tag" id="siteHeroAddress"> बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर (कोटपूतली-बहरोड़), पिन 301024</span>
+        <span class="hero-tag" id="siteHeroAddress">मोहल्ला नरगड़ी, वार्ड नं. 5, बास नरबद, ग्राम पंचायत पृथ्वीपुरा, तहसील नारायणपुर (कोटपूतली-बहरोड़), पिन 301024</span>
         <h1>योगेश इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग सेवाएं</h1>
         <p class="lead">
           घरेलू वायरिंग, एमसीबी/पैनल, इन्वर्टर व बैटरी सर्विसिंग, नल/टंकी/मोटर/पाइपलाइन प्लंबिंग और आर्क वेल्डिंग (गेट, ग्रिल, टिन शेड व लोहे के काम) के लिए भरोसेमंद, साफ और टिकाऊ सेवा।
@@ -843,8 +833,8 @@
         <div class="hero-highlights">
           <div class="hl-chip">⚡ इलेक्ट्रिकल कार्य</div>
           <div class="hl-chip">🚰 प्लंबिंग व मोटर</div>
-          <div class="hl-chip">🔥 250A आर्क वेल्डिंग</div>
-          <div class="hl-chip">📍 बास नरबद व 20 kilometer आसपास</div>
+          <div class="hl-chip">🔥 300A आर्क वेल्डिंग</div>
+          <div class="hl-chip">📍 बास नरबद व आसपास</div>
         </div>
         <div class="btn-row">
           <a href="#booking" class="btn btn-primary">अभी ऑनलाइन बुकिंग करें</a>
@@ -852,7 +842,7 @@
           <a id="heroWaLink" href="https://wa.me/919999999999" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp बुकिंग</a>
         </div>
       </div>
-
+ 
       <!-- Proprietor Profile Card -->
       <div class="profile-card">
         <div class="avatar-ring">
@@ -867,14 +857,14 @@
           <span>आर्क वेल्डिंग</span>
         </div>
         <input type="file" id="photoFileInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
-        <div id="profilePhotoAdminControls" class="admin-photo-controls" style="display:none;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
           <button type="button" class="btn btn-navy btn-sm" onclick="document.getElementById('photoFileInput').click()">📷 फ़ोटो बदलें / अपलोड करें</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="resetPhoto()">रीसेट</button>
         </div>
       </div>
     </div>
   </section>
-
+ 
   <!-- Services & Live Price List -->
   <section id="services">
     <div class="container">
@@ -885,18 +875,18 @@
         </div>
         <button class="btn btn-navy btn-sm" onclick="openPanel('price')">✏️ रेट लिस्ट एडिट करें</button>
       </div>
-
+ 
       <div class="filter-tabs" id="categoryTabs">
         <button class="tab-btn active" data-cat="all" onclick="setCategory('all')">सभी सेवाएं</button>
         <button class="tab-btn" data-cat="electrical" onclick="setCategory('electrical')">⚡ इलेक्ट्रिकल</button>
         <button class="tab-btn" data-cat="plumbing" onclick="setCategory('plumbing')">🚰 प्लंबिंग</button>
         <button class="tab-btn" data-cat="welding" onclick="setCategory('welding')">🔥 वेल्डिंग</button>
       </div>
-
+ 
       <div class="services-grid" id="servicesGrid"></div>
     </div>
   </section>
-
+ 
   <!-- Online Booking Form -->
   <section id="booking">
     <div class="container">
@@ -906,7 +896,7 @@
           <p class="sec-sub">अपनी जानकारी भरकर काम की बुकिंग करें और रसीद WhatsApp पर भेजें।</p>
         </div>
       </div>
-
+ 
       <div class="two-col" style="grid-template-columns:1fr; max-width:760px; margin:0 auto;">
         <!-- Booking Form -->
         <div class="card">
@@ -960,7 +950,7 @@
               <button type="button" class="btn btn-whatsapp" onclick="sendFormDirectToWhatsApp()">सीधे WhatsApp भेजें</button>
             </div>
           </form>
-
+ 
           <div id="receiptBox" class="receipt-box">
             <div style="font-weight:800; color:#166534; margin-bottom:6px;">✅ बुकिंग रसीद तैयार है</div>
             <pre id="receiptText" class="receipt-pre"></pre>
@@ -980,19 +970,18 @@
           </div>
           <div class="card" style="margin-top:16px;">
             <h3 style="color:var(--navy);margin-bottom:8px;">🔎 बुकिंग का स्टेटस देखें</h3>
-            <p style="font-size:.88rem;color:var(--muted);margin-bottom:8px;">अपनी रसीद पर मिले बुकिंग नंबर और ट्रैकिंग PIN से स्थिति देखें।</p>
-            <div class="form-grid" style="opacity:1;transform:none;pointer-events:auto;grid-template-columns:1fr 1fr;">
-              <input id="trackBookingId" placeholder="बुकिंग नंबर (जैसे BK-123456)" />
-              <input id="trackBookingPin" inputmode="numeric" placeholder="ट्रैकिंग PIN" />
+            <p style="font-size:.88rem;color:var(--muted);margin-bottom:8px;">अपनी बुकिंग में दिया हुआ मोबाइल नंबर दर्ज करें। उसी नंबर से जुड़ी बुकिंग का स्टेटस दिखेगा।</p>
+            <div class="form-grid" style="opacity:1;transform:none;pointer-events:auto;grid-template-columns:1fr;">
+              <input id="trackBookingPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" autocomplete="tel" />
             </div>
-            <button type="button" class="btn btn-navy btn-sm" style="margin-top:8px;" onclick="trackBooking()">स्थिति देखें</button>
+            <button type="button" class="btn btn-navy btn-sm" style="margin-top:8px;" onclick="trackBookingByPhone()">मोबाइल नंबर से स्टेटस देखें</button>
             <p id="bookingTrackResult" style="margin-top:8px;font-weight:700;"></p>
           </div>
         </div>
       </div>
     </div>
   </section>
-
+ 
   <!-- Team & Helpers Section -->
   <section id="team">
     <div class="container">
@@ -1006,7 +995,7 @@
       <div class="team-grid" id="publicTeamGrid"></div>
     </div>
   </section>
-
+ 
   <!-- Public Photo Gallery -->
   <section id="gallery">
     <div class="container">
@@ -1019,7 +1008,7 @@
       <div id="publicGallery" class="services-grid"></div>
     </div>
   </section>
-
+ 
   <!-- Footer -->
   <footer>
     <div class="container">
@@ -1028,7 +1017,7 @@
       <p style="margin-top:6px; font-size:0.82rem; color:#94a3b8;">© 2026 योगेश सर्विसेज • मुख्य एडमिन व सर्वर कंट्रोल: योगेश कुमार सैनी</p>
     </div>
   </footer>
-
+ 
   <!-- Main Admin / Price / Code Modal -->
   <div id="mainModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal-card">
@@ -1036,7 +1025,7 @@
         <h2 id="modalTitle">कंट्रोल पैनल</h2>
         <button class="close-x" onclick="closeModal()">✕</button>
       </div>
-
+ 
       <div class="panel-tabs">
         <button class="panel-tab active" data-tab="price" onclick="switchPanelTab('price')">💰 रेट लिस्ट एडिट</button>
         <button class="panel-tab" data-tab="admin" onclick="switchPanelTab('admin')">🛡️ एडमिन व बुकिंग</button>
@@ -1044,7 +1033,7 @@
         <button class="panel-tab" data-tab="settings" onclick="switchPanelTab('settings')">⚙️ सेटिंग व गैलरी</button>
         <button class="panel-tab" data-tab="server" onclick="switchPanelTab('server')">💾 डेटा बैकअप</button>
       </div>
-
+ 
       <!-- Tab 1: Price List Editor -->
       <div id="panel-price" class="panel-section active">
         <div class="card" style="background:#f8fafc; margin-bottom:14px;">
@@ -1061,7 +1050,7 @@
           </div>
           <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="addRateItem()">सूची में जोड़ें</button>
         </div>
-
+ 
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -1076,13 +1065,13 @@
             <tbody id="editRateTableBody"></tbody>
           </table>
         </div>
-
+ 
         <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" class="btn btn-whatsapp" onclick="saveRateChanges()">सभी रेट सेव करें</button>
           <button type="button" class="btn btn-outline" onclick="resetDefaultRates()">डिफ़ॉल्ट रेट रीसेट करें</button>
         </div>
       </div>
-
+ 
       <!-- Tab 2: Admin & Bookings -->
       <div id="panel-admin" class="panel-section">
         <div class="admin-booking-toolbar">
@@ -1104,15 +1093,14 @@
                 <th>समय व विवरण</th>
                 <th>हेल्पर असाइन</th>
                 <th>स्थिति</th>
-                <th>फोटो</th>
-                <th>एडिट / हटाएं</th>
+                <th>हटाएं</th>
               </tr>
             </thead>
             <tbody id="adminBookingsBody"></tbody>
           </table>
         </div>
       </div>
-
+ 
       <!-- Tab 3: Helpers / Members -->
       <div id="panel-helpers" class="panel-section">
         <div class="card" style="background:#f8fafc; margin-bottom:14px;">
@@ -1130,15 +1118,10 @@
               <option value="सक्रिय (उपलब्ध)">सक्रिय (उपलब्ध)</option>
               <option value="ऑफलाइन">ऑफलाइन</option>
             </select>
-            <div style="grid-column:1/-1;">
-              <label for="helperPhotoFile" style="display:block;font-weight:700;margin-bottom:6px;">टीम मेंबर की फोटो (सिर्फ एडमिन)</label>
-              <input type="file" id="helperPhotoFile" accept="image/jpeg,image/png,image/webp" />
-              <small style="color:var(--muted);">फोटो वेबसाइट पर सभी को दिखेगी। छोटी/कंप्रेस फोटो चुनें।</small>
-            </div>
           </div>
-          <button type="button" id="helperSaveBtn" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="addHelper()">मेंबर जोड़ें</button> <button type="button" id="helperCancelEditBtn" class="btn btn-secondary btn-sm" style="margin-top:8px;display:none;" onclick="cancelHelperEdit()">एडिट रद्द करें</button>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="addHelper()">मेंबर जोड़ें</button>
         </div>
-
+ 
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -1147,15 +1130,14 @@
                 <th>मोबाइल</th>
                 <th>भूमिका</th>
                 <th>स्थिति</th>
-                <th>फोटो</th>
-                <th>एडिट / हटाएं</th>
+                <th>हटाएं</th>
               </tr>
             </thead>
             <tbody id="helpersTableBody"></tbody>
           </table>
         </div>
       </div>
-
+ 
       <!-- Admin Settings and Gallery -->
       <div id="panel-settings" class="panel-section">
         <div class="card" style="margin-bottom:14px;">
@@ -1197,7 +1179,7 @@
           <div id="adminGalleryList" style="margin-top:14px;"></div>
         </div>
       </div>
-
+ 
       <!-- Tab 5: Server Backup & Source Code -->
       <div id="panel-server" class="panel-section">
         <div class="card" style="background:#ecfdf5;border:1px solid #86efac;margin-bottom:14px;padding:14px;">
@@ -1213,7 +1195,7 @@
       </div>
     </div>
   </div>
-
+ 
   <!-- Phone Number Modal -->
   <div id="phoneModal" class="modal-backdrop" onclick="if(event.target===this) closePhoneModal()">
     <div class="modal-card" style="max-width:440px;">
@@ -1231,8 +1213,8 @@
       <button type="button" class="btn btn-primary" onclick="savePhoneNumber()">नंबर सेव करें</button>
     </div>
   </div>
-
-
+ 
+ 
   <!-- Secure Firebase Admin Login -->
   <div id="adminLoginModal" class="modal-backdrop" style="z-index:400;" onclick="if(event.target===this) closeAdminLogin()">
     <div class="modal-card" style="max-width:440px;">
@@ -1255,9 +1237,9 @@
       <p id="adminLoginError" style="color:#b91c1c;font-size:.82rem;margin-top:10px;"></p>
     </div>
   </div>
-
+ 
   <div id="toast" class="toast"></div>
-
+ 
   <script>
     const STORAGE_KEYS = {
       phone: "yogesh_srv_phone_v1",
@@ -1271,7 +1253,7 @@
       businessAddress: "yogesh_srv_business_address_v1",
       gallery: "yogesh_srv_gallery_v1"
     };
-
+ 
     const DEFAULT_RATES = [
       { id: "e1", cat: "electrical", name: "सामान्य घरेलू फॉल्ट / विज़िट जांच", price: 150, unit: "विज़िट" },
       { id: "e2", cat: "electrical", name: "स्विच बोर्ड / सॉकेट / फैन फिटिंग", price: 120, unit: "पॉइंट" },
@@ -1285,16 +1267,15 @@
       { id: "w2", cat: "welding", name: "गेट / ग्रिल / कूलर स्टैंड वेल्डिंग", price: 250, unit: "कार्य" },
       { id: "w3", cat: "welding", name: "टिन शेड / लोहे का फ्रेम कार्य", price: 30, unit: "वर्ग फ़ीट" }
     ];
-
+ 
     // शुरुआत में टीम खाली रहेगी; एडमिन बाद में सदस्य जोड़ेगा।
     const DEFAULT_HELPERS = [];
-
+ 
     let state = {
       phone: localStorage.getItem(STORAGE_KEYS.phone) || "9999999999",
       photo: localStorage.getItem(STORAGE_KEYS.photo) || "",
       rates: loadJSON(STORAGE_KEYS.rates, DEFAULT_RATES),
       helpers: [],
-      publicTeam: [],
       bookings: loadJSON(STORAGE_KEYS.bookings, []),
       upi: localStorage.getItem(STORAGE_KEYS.upi) || "8058933778@ibl",
       payee: localStorage.getItem(STORAGE_KEYS.payee) || "योगेश इलेक्ट्रिक",
@@ -1303,7 +1284,7 @@
       gallery: loadJSON(STORAGE_KEYS.gallery, []),
       activeCat: "all"
     };
-
+ 
     function loadJSON(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -1312,7 +1293,7 @@
         return JSON.parse(JSON.stringify(fallback));
       }
     }
-
+ 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -1320,13 +1301,13 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
     }
-
+ 
     function cleanPhone(num) {
       const digits = String(num || "").replace(/\D/g, "");
       if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
       return digits || "9999999999";
     }
-
+ 
     function applyPhoneUI() {
       const p = cleanPhone(state.phone);
       state.phone = p;
@@ -1335,7 +1316,7 @@
       document.getElementById("heroWaLink").href = "https://wa.me/91" + p;
       document.getElementById("adminPhoneInput").value = p;
     }
-
+ 
     function openPhoneModal() {
       if (!window.firebaseSync || !window.firebaseSync.isAdmin()) {
         window.pendingAdminTab = "price";
@@ -1346,11 +1327,11 @@
       document.getElementById("adminPhoneInput").value = state.phone;
       document.getElementById("phoneModal").classList.add("open");
     }
-
+ 
     function closePhoneModal() {
       document.getElementById("phoneModal").classList.remove("open");
     }
-
+ 
     function savePhoneNumber() {
       const val = cleanPhone(document.getElementById("adminPhoneInput").value);
       if (val.length < 10) {
@@ -1364,14 +1345,14 @@
       closePhoneModal();
       showToast("मोबाइल व WhatsApp नंबर अपडेट हो गया");
     }
-
+ 
     function applyPhotoUI() {
       const img = document.getElementById("profilePhotoImg");
       if (state.photo) {
         img.src = state.photo;
       }
     }
-
+ 
     function handlePhotoUpload(event) {
       if (!window.firebaseSync || !window.firebaseSync.isAdmin()) {
         document.getElementById("adminLoginModal").classList.add("open");
@@ -1416,7 +1397,7 @@
       };
       reader.readAsDataURL(file);
     }
-
+ 
     function resetPhoto() {
       if (!window.firebaseSync || !window.firebaseSync.isAdmin()) {
         document.getElementById("adminLoginModal").classList.add("open");
@@ -1429,14 +1410,14 @@
       document.getElementById("profilePhotoImg").src = "assets/profile.png";
       showToast("डिफ़ॉल्ट फ़ोटो रीसेट कर दी गई");
     }
-
+ 
     function catLabel(cat) {
       if (cat === "electrical") return "इलेक्ट्रिकल";
       if (cat === "plumbing") return "प्लंबिंग";
       if (cat === "welding") return "वेल्डिंग";
       return cat;
     }
-
+ 
     function setCategory(cat) {
       state.activeCat = cat;
       document.querySelectorAll("#categoryTabs .tab-btn").forEach(btn => {
@@ -1444,7 +1425,7 @@
       });
       renderServicesGrid();
     }
-
+ 
     function renderServicesGrid() {
       const grid = document.getElementById("servicesGrid");
       const cats = state.activeCat === "all" ? ["electrical", "plumbing", "welding"] : [state.activeCat];
@@ -1453,7 +1434,7 @@
         plumbing: { title: "🚰 प्लंबिंग सेवाएं", desc: "नल, छत टंकी, मोटर व पाइपलाइन लीकेज सुधार", formVal: "प्लंबिंग कार्य" },
         welding: { title: "🔥 आर्क वेल्डिंग व फेब्रिकेशन", desc: "गेट, ग्रिल, टिन शेड व लोहे के काम की वेल्डिंग", formVal: "वेल्डिंग व फेब्रिकेशन" }
       };
-
+ 
       grid.innerHTML = cats.map(c => {
         const items = state.rates.filter(r => r.cat === c);
         const listHtml = items.map(item => `
@@ -1462,7 +1443,7 @@
             <span class="price-pill">₹${Number(item.price || 0)}</span>
           </li>
         `).join("");
-
+ 
         return `
           <div class="service-box">
             <div>
@@ -1477,20 +1458,20 @@
         `;
       }).join("");
     }
-
+ 
     function quickBookCategory(val) {
       document.getElementById("workCategory").value = val;
       document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
       document.getElementById("custName").focus();
     }
-
+ 
     function setVillage(v) {
       const inp = document.getElementById("custAddress");
       if (!inp.value.includes(v)) {
         inp.value = inp.value.trim() ? `${inp.value.trim()}, ${v}` : `${v}, तहसील नारायणपुर, कोटपूतली-बहरोड़`;
       }
     }
-
+ 
     function buildReceiptText(data) {
       return [
         "🛠️ *नई बुकिंग — योगेश सर्विस*",
@@ -1502,12 +1483,11 @@
         `⏰ समय: ${data.time}`,
         `📝 विवरण: ${data.details || "सामान्य कार्य"}`,
         `🆔 बुकिंग नंबर: ${data.id || ""}`,
-        `🔐 ट्रैकिंग PIN: ${data.trackingPin || ""}`,
         "--------------------------------",
         "प्रोप्राइटर: योगेश कुमार सैनी (बास नरबद, नारायणपुर)"
       ].join("\n");
     }
-
+ 
     async function submitBooking(e) {
       e.preventDefault();
       const data = {
@@ -1523,19 +1503,19 @@
         trackingPin: String(Math.floor(100000 + Math.random() * 900000)),
         createdAt: new Date().toLocaleString("hi-IN")
       };
-
+ 
       state.bookings.unshift(data);
       localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(state.bookings));
       const cloudSaved = window.firebaseSync ? await window.firebaseSync.createBooking(data) : false;
       renderAdminBookings();
-
+ 
       const text = buildReceiptText(data);
       document.getElementById("receiptText").textContent = text;
       document.getElementById("receiptWaBtn").href = `https://wa.me/91${cleanPhone(state.phone)}?text=${encodeURIComponent(text)}`;
       document.getElementById("receiptBox").classList.add("show");
       showToast(cloudSaved ? "बुकिंग Cloud में सेव हो गई" : "बुकिंग इस डिवाइस पर सेव हुई; Cloud सेविंग नहीं हुई");
     }
-
+ 
     function sendFormDirectToWhatsApp() {
       const name = document.getElementById("custName").value.trim() || "ग्राहक";
       const phone = document.getElementById("custPhone").value.trim() || "नहीं दिया";
@@ -1546,12 +1526,12 @@
       const text = buildReceiptText({ name, phone, category, address, time, details });
       window.open(`https://wa.me/91${cleanPhone(state.phone)}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     }
-
+ 
     function copyReceipt() {
       const txt = document.getElementById("receiptText").textContent;
       navigator.clipboard.writeText(txt).then(() => showToast("रसीद कॉपी हो गई"));
     }
-
+ 
     function payViaUPI() {
       const amount = Number(document.getElementById("paymentAmount").value);
       if (!Number.isFinite(amount) || amount <= 0) {
@@ -1563,27 +1543,41 @@
       const url = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(payee)}&am=${amount.toFixed(2)}&cu=INR&tn=${encodeURIComponent("योगेश इलेक्ट्रिक सेवा भुगतान")}`;
       window.location.href = url;
     }
-
-    async function trackBooking() {
-      const id = document.getElementById("trackBookingId").value.trim().toUpperCase();
-      const pin = document.getElementById("trackBookingPin").value.trim();
+ 
+    async function trackBookingByPhone() {
+      const phone = String(document.getElementById("trackBookingPhone").value || "").replace(/\D/g, "");
       const out = document.getElementById("bookingTrackResult");
-      out.textContent = "स्थिति जाँची जा रही है...";
-      if (!id || !pin) { out.textContent = "बुकिंग नंबर और PIN दोनों भरें।"; return; }
+      out.textContent = "बुकिंग की स्थिति जाँची जा रही है...";
+      if (!/^[0-9]{10}$/.test(phone)) { out.textContent = "कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।"; return; }
       try {
-        if (!window.firebaseSync?.getBookingStatus) throw new Error("सर्वर अभी उपलब्ध नहीं है");
-        const record = await window.firebaseSync.getBookingStatus(id, pin);
-        if (!record) {
-          out.textContent = "बुकिंग नहीं मिली। नंबर और PIN जाँचें।";
+        if (!window.firebaseSync?.getBookingStatusByPhone) throw new Error("सर्वर अभी उपलब्ध नहीं है");
+        const records = await window.firebaseSync.getBookingStatusByPhone(phone);
+        if (!records || !Object.keys(records).length) {
+          out.textContent = "इस मोबाइल नंबर से कोई बुकिंग नहीं मिली। यदि बुकिंग पुरानी है तो एडमिन से रिकॉर्ड अपडेट करवाएँ।";
           return;
         }
-        out.textContent = `वर्तमान स्थिति: ${record.status || "नई बुकिंग"}`;
+        const items = Object.entries(records).sort((a,b) => Number(b[1]?.createdAtMs || 0) - Number(a[1]?.createdAtMs || 0));
+        out.innerHTML = "";
+        const heading = document.createElement("div");
+        heading.textContent = `इस नंबर से मिली बुकिंग: ${items.length}`;
+        heading.style.marginBottom = "8px";
+        out.appendChild(heading);
+        items.forEach(([bookingId, record]) => {
+          const card = document.createElement("div");
+          card.style.cssText = "background:#fff;border:1px solid #dbeafe;border-radius:10px;padding:10px;margin:8px 0;font-weight:500;";
+          const id = document.createElement("div"); id.textContent = `बुकिंग: ${bookingId}`; id.style.fontWeight = "800";
+          const status = document.createElement("div"); status.textContent = `स्थिति: ${record.status || "नई बुकिंग"}`;
+          card.append(id, status);
+          if (record.category) { const cat = document.createElement("div"); cat.textContent = `काम: ${record.category}`; card.appendChild(cat); }
+          if (record.createdAt) { const date = document.createElement("div"); date.textContent = `तारीख: ${record.createdAt}`; card.appendChild(date); }
+          out.appendChild(card);
+        });
       } catch (err) {
         out.textContent = "स्थिति नहीं मिल सकी। कुछ देर बाद फिर कोशिश करें।";
         console.error(err);
       }
     }
-
+ 
     async function shareGalleryPhoto(url, caption) {
       const shareData = {title: "योगेश इलेक्ट्रिक", text: caption + " — योगेश इलेक्ट्रिक, बास नरबद", url};
       try {
@@ -1593,7 +1587,7 @@
         if (err?.name !== "AbortError") window.open("https://wa.me/?text=" + encodeURIComponent(shareData.text + " " + url), "_blank", "noopener");
       }
     }
-
+ 
     function renderGallery() {
       const publicBox = document.getElementById("publicGallery");
       const adminBox = document.getElementById("adminGalleryList");
@@ -1614,7 +1608,7 @@
           </div>`).join("") || '<p>अभी कोई फोटो नहीं है।</p>';
       }
     }
-
+ 
     async function uploadGalleryPhotos() {
       if (!window.firebaseSync?.isAdmin()) { showToast("फोटो अपलोड करने के लिए एडमिन लॉगिन करें"); return; }
       const input = document.getElementById("galleryUploadInput");
@@ -1668,7 +1662,7 @@
         button.textContent = "फोटो अपलोड करें";
       }
     }
-
+ 
     async function deleteGalleryPhoto(index) {
       if (!window.firebaseSync?.isAdmin()) { showToast("केवल एडमिन फोटो हटा सकता है"); return; }
       const item = state.gallery[index];
@@ -1686,7 +1680,7 @@
         showToast("फोटो हट नहीं पाई");
       }
     }
-
+ 
     async function saveWebsiteSettings() {
       if (!window.firebaseSync?.isAdmin()) { showToast("सेटिंग बदलने के लिए एडमिन लॉगिन करें"); return; }
       const phone = cleanPhone(document.getElementById("settingsPhone").value);
@@ -1709,7 +1703,7 @@
       updateUpiDisplay();
       showToast("आपका नाम और पता वेबसाइट पर सेव हो गया");
     }
-
+ 
     function applyBusinessIdentityUI() {
       const name = state.ownerName || "योगेश कुमार सैनी";
       const address = state.businessAddress || "बास नरबद, नारायणपुर";
@@ -1722,33 +1716,33 @@
       const title = document.querySelector("title"); if (title) title.textContent = `${name} | इलेक्ट्रिक, प्लंबिंग एवं वेल्डिंग सेवाएं`;
       renderPublicTeam();
     }
-
+ 
     function updateUpiDisplay() {
       const el = document.getElementById("upiDisplay");
       if (el) el.textContent = `UPI ID: ${state.upi || "8058933778@ibl"} • ${state.payee || "योगेश इलेक्ट्रिक"}`;
     }
-
+ 
     /* Team & Helpers */
     function renderPublicTeam() {
       const grid = document.getElementById("publicTeamGrid");
       // टीम सेक्शन में कोई डिफॉल्ट/एडमिन नाम नहीं दिखेगा।
       const adminCard = "";
-      const helperCards = (state.publicTeam || []).map(h => {
+      const helperCards = state.helpers.map(h => {
         const badgeCls = h.status.includes("सक्रिय") ? "st-active" : "st-offline";
         return `
           <div class="member-card">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
-              ${h.photo ? `<img src="${h.photo}" alt="${escapeHTML(h.name)}" style="width:64px;height:64px;object-fit:cover;border-radius:50%;border:3px solid #dbeafe;flex-shrink:0;">` : `<div style="width:64px;height:64px;border-radius:50%;background:#e2e8f0;display:grid;place-items:center;font-size:26px;flex-shrink:0;">👤</div>`}
-              <div style="min-width:0;flex:1;"><strong>${escapeHTML(h.name)}</strong><div style="margin-top:5px;"><span class="status-badge ${badgeCls}">${escapeHTML(h.status)}</span></div></div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>${escapeHTML(h.name)}</strong>
+              <span class="status-badge ${badgeCls}">${escapeHTML(h.status)}</span>
             </div>
             <div style="font-size:0.85rem; color:var(--muted);">${escapeHTML(h.role)}</div>
-            ${h.phone ? `<a href="tel:${escapeHTML(String(h.phone).replace(/[^0-9+]/g, ""))}" style="display:inline-block;margin-top:8px;color:var(--blue);font-weight:700;text-decoration:none;">📞 ${escapeHTML(h.phone)}</a>` : ""}
+            <!-- हेल्पर के निजी मोबाइल नंबर केवल एडमिन पैनल में दिखते हैं -->
           </div>
         `;
       }).join("");
       grid.innerHTML = adminCard + (helperCards || `<div class="member-card" style="text-align:center;color:var(--muted);">टीम की जानकारी जल्द जोड़ी जाएगी।</div>`);
     }
-
+ 
     function renderHelpersTable() {
       const tbody = document.getElementById("helpersTableBody");
       tbody.innerHTML = state.helpers.map((h, i) => `
@@ -1757,96 +1751,41 @@
           <td>${escapeHTML(h.phone)}</td>
           <td>${escapeHTML(h.role)}</td>
           <td>${escapeHTML(h.status)}</td>
-          <td>${h.photo ? '✅ लगी है' : 'बाद में लगा सकते हैं'}</td>
-          <td><button type="button" class="btn btn-primary btn-sm" onclick="editHelper(${i})">एडिट</button> <button type="button" class="btn btn-danger btn-sm" onclick="deleteHelper(${i})">हटाएं</button></td>
+          <td><button type="button" class="btn btn-danger btn-sm" onclick="deleteHelper(${i})">हटाएं</button></td>
         </tr>
-      `).join("") || `<tr><td colspan="6" style="text-align:center;">कोई हेल्पर नहीं जुड़ा है</td></tr>`;
+      `).join("") || `<tr><td colspan="5" style="text-align:center;">कोई हेल्पर नहीं जुड़ा है</td></tr>`;
     }
-
-    async function compressHelperPhoto(file) {
-      if (!file) return "";
-      if (!file.type.startsWith("image/")) throw new Error("कृपया सही फोटो चुनें");
-      const dataUrl = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-      const image = await new Promise((resolve, reject) => {
-        const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = dataUrl;
-      });
-      const maxSide = 480, scale = Math.min(1, maxSide / Math.max(image.width, image.height));
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.round(image.width * scale));
-      canvas.height = Math.max(1, Math.round(image.height * scale));
-      canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
-      return canvas.toDataURL("image/jpeg", 0.68);
-    }
-
-    let editingHelperId = null;
-
-    function editHelper(idx) {
-      if (!window.firebaseSync?.isAdmin?.()) { showToast("एडिट करने के लिए Admin Login करें"); return; }
-      const h = state.helpers[idx]; if (!h) return;
-      // पुराने रिकॉर्ड में ID न हो तो इसी मेंबर को स्थायी ID दें, ताकि एडिट करने पर नया मेंबर न बने।
-      if (!h.id) h.id = "h_" + Date.now() + "_" + idx;
-      editingHelperId = h.id;
-      document.getElementById("helperName").value = h.name || "";
-      document.getElementById("helperPhone").value = h.phone || "";
-      document.getElementById("helperRole").value = h.role || "इलेक्ट्रिकल हेल्पर";
-      document.getElementById("helperStatus").value = h.status || "सक्रिय (उपलब्ध)";
-      const photoInput = document.getElementById("helperPhotoFile"); if (photoInput) photoInput.value = "";
-      document.getElementById("helperSaveBtn").textContent = "मेंबर अपडेट करें";
-      document.getElementById("helperCancelEditBtn").style.display = "inline-block";
-      showToast("जानकारी बदलें। फोटो अभी न चुनें तो पुरानी फोटो बनी रहेगी; बाद में भी लगा सकते हैं।");
-      document.getElementById("helperName").scrollIntoView({behavior:"smooth",block:"center"});
-    }
-
-    function cancelHelperEdit() {
-      editingHelperId = null;
-      ["helperName","helperPhone"].forEach(id => document.getElementById(id).value = "");
-      document.getElementById("helperPhotoFile").value = "";
-      document.getElementById("helperSaveBtn").textContent = "मेंबर जोड़ें";
-      document.getElementById("helperCancelEditBtn").style.display = "none";
-    }
-
-    async function addHelper() {
+ 
+    function addHelper() {
       const name = document.getElementById("helperName").value.trim();
       const phone = document.getElementById("helperPhone").value.trim();
       const role = document.getElementById("helperRole").value;
       const status = document.getElementById("helperStatus").value;
-      if (!name || !phone) { showToast("कृपया हेल्पर का नाम और मोबाइल नंबर भरें"); return; }
-      if (!window.firebaseSync?.isAdmin?.()) { showToast("मेंबर बदलने के लिए Admin Login करें"); return; }
-      let selectedPhoto = "";
-      try { selectedPhoto = await compressHelperPhoto(document.getElementById("helperPhotoFile")?.files?.[0]); }
-      catch (err) { showToast(err.message || "फोटो पढ़ी नहीं जा सकी"); return; }
-      if (editingHelperId) {
-        const idx = state.helpers.findIndex(h => h.id === editingHelperId);
-        if (idx < 0) { showToast("मेंबर नहीं मिला"); cancelHelperEdit(); return; }
-        const old = state.helpers[idx];
-        state.helpers[idx] = {...old, name, phone, role, status, photo: selectedPhoto || old.photo || ""};
-      } else {
-        state.helpers.push({ id: "h_" + Date.now(), name, phone, role, status, photo: selectedPhoto || "" });
+      if (!name || !phone) {
+        showToast("कृपया हेल्पर का नाम और मोबाइल नंबर भरें");
+        return;
       }
-      state.publicTeam = state.helpers.map(({id,name,phone,role,status,photo}) => ({id,name,phone,role,status,photo: photo || ""}));
+      state.helpers.push({ id: "h_" + Date.now(), name, phone, role, status });
       localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers));
-      const saved = await window.firebaseSync?.saveHelpers?.();
-      renderPublicTeam(); renderHelpersTable(); renderAdminBookings();
-      cancelHelperEdit();
-      showToast(saved === true ? "टीम मेंबर की जानकारी Cloud में सेव हो गई" : "जानकारी इस डिवाइस पर बदली, लेकिन Cloud में सेव नहीं हुई। इंटरनेट/Firebase जाँचें।");
+      window.firebaseSync?.saveHelpers();
+      document.getElementById("helperName").value = "";
+      document.getElementById("helperPhone").value = "";
+      renderPublicTeam();
+      renderHelpersTable();
+      renderAdminBookings();
+      showToast("नया हेल्पर/मेंबर जुड़ गया");
     }
-
-    async function deleteHelper(idx) {
-      if (!window.firebaseSync?.isAdmin?.()) { showToast("हटाने के लिए Admin Login करें"); return; }
-      if (!confirm("क्या इस टीम मेंबर को हटाना चाहते हैं?")) return;
+ 
+    function deleteHelper(idx) {
       state.helpers.splice(idx, 1);
-      state.publicTeam = state.helpers.map(({id,name,phone,role,status,photo}) => ({id,name,phone,role,status,photo: photo || ""}));
       localStorage.setItem(STORAGE_KEYS.helpers, JSON.stringify(state.helpers));
-      const saved = await window.firebaseSync?.saveHelpers?.();
-      renderPublicTeam(); renderHelpersTable(); renderAdminBookings();
-      showToast(saved === true ? "मेंबर हटाकर Cloud में सेव कर दिया गया" : "मेंबर इस डिवाइस से हटाया, लेकिन Cloud में सेव नहीं हुआ। इंटरनेट/Firebase जाँचें।");
+      window.firebaseSync?.saveHelpers();
+      renderPublicTeam();
+      renderHelpersTable();
+      renderAdminBookings();
+      showToast("मेंबर हटा दिया गया");
     }
-
+ 
     let adminBookingView = "all";
     function isBookingCompleted(b) {
       return ["काम पूरा हुआ ✅", "पूरा हुआ", "काम पूरा हुआ"].includes(String(b.status || ""));
@@ -1869,7 +1808,7 @@
       renderAdminBookings();
       showToast(cloudSaved ? (completed ? "बुकिंग पूरी हुई और Cloud में सेव हो गई" : "बुकिंग फिर से जारी करके Cloud में सेव कर दी गई") : "स्थिति इस डिवाइस पर बदली; Cloud सेविंग की जाँच करें");
     }
-
+ 
     function renderAdminBookings() {
       const tbody = document.getElementById("adminBookingsBody");
       const all = Array.isArray(state.bookings) ? state.bookings : [];
@@ -1889,7 +1828,7 @@
       const helperOpts = `<option value="">-- हेल्पर चुनें --</option>` + state.helpers.map(h =>
         `<option value="${escapeAttr(h.name)}">${escapeHTML(h.name)} (${escapeHTML(h.role)})</option>`
       ).join("");
-
+ 
       tbody.innerHTML = visible.map(({b, i}) => {
         const done = isBookingCompleted(b);
         const stCls = done ? "st-done" : (b.status === "हेल्पर को सौंपा गया" ? "st-assigned" : "st-new");
@@ -1914,7 +1853,7 @@
         `;
       }).join("");
     }
-
+ 
     function assignHelper(idx, helperName) {
       if (!state.bookings[idx] || isBookingCompleted(state.bookings[idx])) return;
       state.bookings[idx].assignedHelper = helperName;
@@ -1926,7 +1865,7 @@
       renderAdminBookings();
       showToast(helperName ? `${helperName} को काम सौंपा गया` : "हेल्पर हटाया गया");
     }
-
+ 
     function updateBookingStatus(idx, st) {
       if (!state.bookings[idx]) return;
       state.bookings[idx].status = st;
@@ -1935,7 +1874,7 @@
       renderAdminBookings();
       showToast("बुकिंग स्थिति अपडेट हो गई");
     }
-
+ 
     function deleteBooking(idx) {
       if (!state.bookings[idx]) return;
       if (isBookingCompleted(state.bookings[idx])) {
@@ -1948,7 +1887,7 @@
       renderAdminBookings();
       showToast("बुकिंग रिकॉर्ड हटाया गया");
     }
-
+ 
     /* Rate Editor */
     function renderEditRateTable() {
       const tbody = document.getElementById("editRateTableBody");
@@ -1968,7 +1907,7 @@
         </tr>
       `).join("");
     }
-
+ 
     function addRateItem() {
       const cat = document.getElementById("newRateCat").value;
       const name = document.getElementById("newRateName").value.trim();
@@ -1986,13 +1925,13 @@
       renderEditRateTable();
       showToast("नया आइटम जुड़ गया (सेव करना न भूलें)");
     }
-
+ 
     function removeRateRow(idx) {
       collectRateInputs();
       state.rates.splice(idx, 1);
       renderEditRateTable();
     }
-
+ 
     function collectRateInputs() {
       document.querySelectorAll("#editRateTableBody [data-field]").forEach(el => {
         const idx = Number(el.dataset.idx);
@@ -2001,7 +1940,7 @@
         state.rates[idx][field] = field === "price" ? Number(el.value || 0) : el.value;
       });
     }
-
+ 
     function saveRateChanges() {
       collectRateInputs();
       localStorage.setItem(STORAGE_KEYS.rates, JSON.stringify(state.rates));
@@ -2009,7 +1948,7 @@
       renderServicesGrid();
       showToast("सभी नए रेट सेव और अपडेट हो गए");
     }
-
+ 
     function resetDefaultRates() {
       state.rates = JSON.parse(JSON.stringify(DEFAULT_RATES));
       localStorage.setItem(STORAGE_KEYS.rates, JSON.stringify(state.rates));
@@ -2018,7 +1957,7 @@
       renderServicesGrid();
       showToast("डिफ़ॉल्ट रेट सूची रीसेट कर दी गई");
     }
-
+ 
     /* Server Backup & Code */
     function exportBackupJSON() {
       const payload = {
@@ -2037,7 +1976,7 @@
       URL.revokeObjectURL(url);
       showToast("JSON बैकअप डाउनलोड हो गया");
     }
-
+ 
     function importBackupJSON(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -2065,15 +2004,15 @@
       };
       reader.readAsText(file);
     }
-
+ 
     function getFullHTML() {
       return "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
     }
-
+ 
     function copySourceCode() {
       navigator.clipboard.writeText(getFullHTML()).then(() => showToast("पूरा index.html कोड कॉपी हो गया"));
     }
-
+ 
     function downloadSourceHTML() {
       const blob = new Blob([getFullHTML()], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
@@ -2084,7 +2023,7 @@
       URL.revokeObjectURL(url);
       showToast("index.html फ़ाइल डाउनलोड हो गई");
     }
-
+ 
     function toggleAdminPassword() {
       const field = document.getElementById("adminPassword");
       const button = document.querySelector(".password-toggle");
@@ -2093,7 +2032,7 @@
       field.type = show ? "text" : "password";
       if (button) button.textContent = show ? "छिपाएं" : "दिखाएं";
     }
-
+ 
     async function refreshAdminBookings() {
       if (!window.firebaseSync?.isAdmin()) { showToast("बुकिंग देखने के लिए एडमिन लॉगिन करें"); return; }
       const body = document.getElementById("adminBookingsBody");
@@ -2107,11 +2046,11 @@
         if (body) body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#b91c1c;padding:20px">बुकिंग लोड नहीं हुईं। Firebase Database Rules और इंटरनेट जाँचें।</td></tr>';
       }
     }
-
+ 
     function closeAdminLogin() {
       document.getElementById("adminLoginModal").classList.remove("open");
     }
-
+ 
     async function adminLogout() {
       if (!window.firebaseSync) { showToast("Firebase अभी लोड हो रहा है"); return; }
       try {
@@ -2123,7 +2062,7 @@
         showToast("लॉगआउट नहीं हुआ: " + (err?.message || "कृपया दोबारा कोशिश करें"));
       }
     }
-
+ 
     async function firebaseAdminLogin() {
       const email = document.getElementById("adminEmail").value.trim();
       const password = document.getElementById("adminPassword").value;
@@ -2139,7 +2078,7 @@
         errorEl.textContent = "लॉगिन नहीं हुआ: " + (err?.message || "ईमेल/PIN जाँचें");
       }
     }
-
+ 
     function openPanel(tabName) {
       if (!window.firebaseSync || !window.firebaseSync.isAdmin()) {
         window.pendingAdminTab = tabName || "price";
@@ -2159,19 +2098,19 @@
       switchPanelTab(tabName || "price");
       document.getElementById("mainModal").classList.add("open");
     }
-
+ 
     function closeModal() {
       document.getElementById("mainModal").classList.remove("open");
     }
-
+ 
     function switchPanelTab(tabName) {
       document.querySelectorAll(".panel-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
       document.querySelectorAll(".panel-section").forEach(s => s.classList.remove("active"));
       const sec = document.getElementById("panel-" + tabName);
       if (sec) sec.classList.add("active");
-
+ 
     }
-
+ 
     function escapeHTML(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -2179,11 +2118,11 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
-
+ 
     function escapeAttr(str) {
       return String(str || "").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
-
+ 
     // Init
     window.state = state;
     window.applyBusinessIdentityUI = applyBusinessIdentityUI;
@@ -2204,12 +2143,12 @@
     renderGallery();
     updateUpiDisplay();
   </script>
-
+ 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, set, push, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
+ 
     const firebaseConfig = {
       apiKey: "AIzaSyD6ERCd-1_fCJsDDIcDpycN2ZY2pvyTy18",
       authDomain: "yogesh-services-d5af1.firebaseapp.com",
@@ -2220,7 +2159,7 @@
       appId: "1:366293994897:web:f8e23ba3bb2c49b5949e30",
       measurementId: "G-HJQ7PN0BW4"
     };
-
+ 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
     const auth = getAuth(app);
@@ -2235,12 +2174,12 @@
     let adminUser = null;
     let stopBookingsListener = null;
     let stopHelpersListener = null;
-
+ 
     const publicRef = ref(db, "public/site");
     const bookingsRef = ref(db, "public/bookingRequests");
     const legacyBookingsRef = ref(db, "private/bookings");
     const helpersRef = ref(db, "private/helpers");
-
+ 
     // Admin-only data is kept in memory only while an authorized admin is signed in.
     // This does not delete any records from Firebase.
     function clearAdminOnlyState() {
@@ -2248,27 +2187,27 @@
       if (typeof stopHelpersListener === "function") stopHelpersListener();
       stopBookingsListener = null;
       stopHelpersListener = null;
-
+ 
       if (window.state) {
         window.state.bookings = [];
         window.state.helpers = [];
       }
-
+ 
       window.__cloudApplying = true;
       localStorage.removeItem("yogesh_srv_bookings_v1");
       localStorage.setItem("yogesh_srv_helpers_v1", "[]");
       window.__cloudApplying = false;
-
+ 
       window.renderAdminBookings?.();
       window.renderHelpersTable?.();
       window.renderPublicTeam?.();
-
+ 
       const passwordInput = document.getElementById("adminPassword");
       const loginError = document.getElementById("adminLoginError");
       if (passwordInput) passwordInput.value = "";
       if (loginError) loginError.textContent = "";
     }
-
+ 
     function applyPublicData(data) {
       if (!data || !window.state) return;
       window.__cloudApplying = true;
@@ -2290,7 +2229,6 @@
       if (typeof data.ownerName === "string") window.state.ownerName = data.ownerName;
       if (typeof data.businessAddress === "string") window.state.businessAddress = data.businessAddress;
       if (Array.isArray(data.gallery)) window.state.gallery = data.gallery;
-      if (Array.isArray(data.team)) window.state.publicTeam = data.team.filter(Boolean);
       window.__cloudApplying = false;
       window.applyPhoneUI?.();
       window.renderServicesGrid?.();
@@ -2301,7 +2239,7 @@
       window.updateUpiDisplay?.();
       window.applyBusinessIdentityUI?.();
     }
-
+ 
     onValue(publicRef, snapshot => {
       if (snapshot.exists()) {
         applyPublicData(snapshot.val());
@@ -2310,39 +2248,36 @@
         console.info("Firebase public/site is empty. Admin login will initialize it.");
       }
     }, error => console.error("Firebase public data read failed:", error));
-
+ 
     onAuthStateChanged(auth, user => {
       adminUser = (user && user.uid === ADMIN_UID) ? user : null;
       const loginBtn = document.getElementById("adminLoginNavBtn");
       const logoutBtn = document.getElementById("adminLogoutNavBtn");
       const phoneSetBtn = document.getElementById("phoneSetNavBtn");
-      const photoAdminControls = document.getElementById("profilePhotoAdminControls");
-      if (photoAdminControls) photoAdminControls.style.display = adminUser ? "flex" : "none";
       document.querySelectorAll(".admin-btn").forEach(btn => btn.style.display = adminUser ? "inline-flex" : "none");
       if (loginBtn) loginBtn.style.display = adminUser ? "none" : "inline-flex";
       if (logoutBtn) logoutBtn.style.display = adminUser ? "inline-flex" : "none";
       if (phoneSetBtn) phoneSetBtn.style.display = adminUser ? "inline-flex" : "none";
-
+ 
       if (user && user.uid !== ADMIN_UID) {
         signOut(auth).catch(console.error);
         console.warn("Unauthorized Firebase account signed out.");
         return;
       }
-
+ 
       if (!adminUser) {
         clearAdminOnlyState();
         closeModal();
         closeAdminLogin();
         return;
       }
-
+ 
       if (!stopHelpersListener) {
         stopHelpersListener = onValue(helpersRef, snapshot => {
           const rawHelpers = snapshot.val();
-          window.state.helpers = (Array.isArray(rawHelpers)
+          window.state.helpers = Array.isArray(rawHelpers)
             ? rawHelpers.filter(Boolean)
-            : (rawHelpers && typeof rawHelpers === "object" ? Object.values(rawHelpers).filter(Boolean) : []))
-            .map((helper, index) => ({ ...helper, id: helper.id || ("h_legacy_" + index + "_" + Date.now()) }));
+            : (rawHelpers && typeof rawHelpers === "object" ? Object.values(rawHelpers).filter(Boolean) : []);
           window.__cloudApplying = true;
           localStorage.setItem("yogesh_srv_helpers_v1", JSON.stringify(window.state.helpers));
           window.__cloudApplying = false;
@@ -2364,7 +2299,7 @@
         }, error => console.error("Firebase bookings read failed:", error));
       }
     });
-
+ 
     window.firebaseSync = {
       isAdmin: () => !!adminUser && adminUser.uid === ADMIN_UID,
       getBookings: async () => {
@@ -2408,23 +2343,12 @@
           payee: window.state.payee || "योगेश इलेक्ट्रिक",
           ownerName: window.state.ownerName || "योगेश कुमार सैनी",
           businessAddress: window.state.businessAddress || "बास नरबद, नारायणपुर",
-          gallery: window.state.gallery || [],
-          team: window.state.publicTeam || []
+          gallery: window.state.gallery || []
         });
         const helperSnap = await get(helpersRef);
         if (!helperSnap.exists()) {
           const localHelpers = Array.isArray(window.state.helpers) ? window.state.helpers : [];
           await set(helpersRef, localHelpers);
-        }
-        // Publish team name, phone, role, status and photo so visitors can contact members after logout.
-        const savedHelpers = helperSnap.exists() ? (Array.isArray(helperSnap.val()) ? helperSnap.val() : Object.values(helperSnap.val() || {})) : (window.state.helpers || []);
-        const publicTeamRef = ref(db, "public/site/team");
-        const publicTeamSnap = await get(publicTeamRef);
-        if (!publicTeamSnap.exists()) {
-          const publicTeam = savedHelpers.filter(Boolean).map(({id,name,phone,role,status,photo}) => ({id,name,phone,role,status,photo: photo || ""}));
-          await set(publicTeamRef, publicTeam);
-          window.state.publicTeam = publicTeam;
-          window.renderPublicTeam?.();
         }
       },
       savePublic: async () => {
@@ -2438,8 +2362,7 @@
             payee: window.state.payee || "योगेश इलेक्ट्रिक",
             ownerName: window.state.ownerName || "योगेश कुमार सैनी",
             businessAddress: window.state.businessAddress || "बास नरबद, नारायणपुर",
-            gallery: window.state.gallery || [],
-            team: window.state.publicTeam || []
+            gallery: window.state.gallery || []
           });
           return true;
         } catch (e) { console.error("Firebase public save failed:", e); window.showToast?.("Cloud सेव नहीं हुआ: " + (e?.message || "Firebase error")); return false; }
@@ -2451,6 +2374,10 @@
           await set(itemRef, {...booking, createdAtMs: Date.now()});
           await set(ref(db, "public/tracking/" + booking.id + "/" + booking.trackingPin), {
             status: booking.status || "नई बुकिंग"
+          });
+          const phoneKey = String(booking.phone || "").replace(/\D/g, "");
+          if (phoneKey.length === 10) await set(ref(db, "public/phoneTracking/" + phoneKey + "/" + booking.id), {
+            status: booking.status || "नई बुकिंग", category: booking.category || "", createdAt: booking.createdAt || "", createdAtMs: Date.now()
           });
           return true;
         } catch (e) {
@@ -2464,14 +2391,7 @@
           window.showToast?.("हेल्पर सेव करने के लिए एडमिन लॉगिन करें");
           return false;
         }
-        try {
-          await set(helpersRef, window.state.helpers);
-          const publicTeam = (window.state.helpers || []).map(({id,name,phone,role,status,photo}) => ({id,name,phone,role,status,photo: photo || ""}));
-          await set(ref(db, "public/site/team"), publicTeam);
-          window.state.publicTeam = publicTeam;
-          window.renderPublicTeam?.();
-          return true;
-        }
+        try { await set(helpersRef, window.state.helpers); return true; }
         catch (e) { console.error("Firebase helper save failed:", e); window.showToast?.("हेल्पर Cloud में सेव नहीं हुए: " + (e?.message || "Firebase error")); return false; }
       },
       saveBookings: async list => {
@@ -2487,12 +2407,22 @@
             if (b.id && b.trackingPin) await set(ref(db, "public/tracking/" + b.id + "/" + b.trackingPin), {
               status: b.status || "नई बुकिंग"
             });
+            const phoneKey = String(b.phone || "").replace(/\D/g, "");
+            if (b.id && phoneKey.length === 10) await set(ref(db, "public/phoneTracking/" + phoneKey + "/" + b.id), {
+              status: b.status || "नई बुकिंग", category: b.category || "", createdAt: b.createdAt || "", createdAtMs: b.createdAtMs || Date.now()
+            });
           }
           return true;
         } catch (e) { console.error("Firebase bookings save failed:", e); window.showToast?.("बुकिंग अपडेट Cloud में सेव नहीं हुआ: " + (e?.message || "Firebase Rules जाँचें")); return false; }
       },
       getBookingStatus: async (bookingId, trackingPin) => {
         const snap = await get(ref(db, "public/tracking/" + bookingId + "/" + trackingPin));
+        return snap.exists() ? snap.val() : null;
+      },
+      getBookingStatusByPhone: async phone => {
+        const phoneKey = String(phone || "").replace(/\D/g, "");
+        if (!/^[0-9]{10}$/.test(phoneKey)) return null;
+        const snap = await get(ref(db, "public/phoneTracking/" + phoneKey));
         return snap.exists() ? snap.val() : null;
       },
       uploadGalleryImage: async (file, caption, onProgress) => {
@@ -2552,7 +2482,7 @@
         closeAdminLogin();
       }
     };
-
+ 
     // Sync ordinary localStorage updates (phone, rates, helpers) after this module loads.
     const originalSetItem = Storage.prototype.setItem;
     Storage.prototype.setItem = function(key, value) {
@@ -2565,6 +2495,6 @@
       }
     };
   </script>
-
+ 
 </body>
 </html>
